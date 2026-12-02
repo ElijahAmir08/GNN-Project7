@@ -27,7 +27,8 @@ from torch_geometric.loader import DataLoader
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.data import NUM_NODE_FEATURES, load_split_datasets  # noqa: E402
+from src.data import NUM_NODE_FEATURES, record_to_data  # noqa: E402
+from src.localize import localize_record, pad_record, resistance_features  # noqa: E402
 from src.models import ALL_MODELS, build_model as _build, shortcut_features  # noqa: E402
 
 
@@ -47,7 +48,55 @@ def build_model(args):
 def logits_for(model, batch, kind):
     if kind == "features":
         return model(batch.feats)
+    if getattr(model, "readout", None) == "rgate":
+        return model(batch.x, batch.edge_index, batch.batch, batch.candidate, res=batch.res)
     return model(batch.x, batch.edge_index, batch.batch, batch.candidate)
+
+
+def prepare(rec, args):
+    """Record-level transforms (Experiment 6): exact block localization and resistance features."""
+    if args.localize:
+        rec = localize_record(rec)
+        if rec is None:  # u, v share no block: provably independent; handled outside the network
+            return None
+    if args.readout == "rgate":
+        rec = dict(rec, res=resistance_features(rec))
+    return rec
+
+
+class PaddedTrainSet(torch.utils.data.Dataset):
+    """Experiment 6 arms B/F: with probability p, replace an example by a 1-sum padded copy (about U[4, pad_max]
+    extra vertices, resampled every epoch). Same number of examples per epoch as without augmentation."""
+
+    def __init__(self, recs, args, seed):
+        self.recs, self.args, self.rng = recs, args, random.Random(seed + 7919)
+
+    def __len__(self):
+        return len(self.recs)
+
+    def __getitem__(self, i):
+        rec = self.recs[i]
+        if self.rng.random() < self.args.pad_aug:
+            rec = pad_record(rec, self.rng, self.rng.randint(4, self.args.pad_max))
+        return record_to_data(prepare(rec, self.args))
+
+
+def load_splits(args):
+    blob = json.loads(Path(args.data).read_text(encoding="utf-8"))
+    recs = {"train": [], "val": [], "test": []}
+    dropped = 0
+    for r in blob["records"]:
+        if args.pad_aug > 0 and r["split"] == "train":
+            recs["train"].append(r)  # transformed on the fly
+            continue
+        pr = prepare(r, args)
+        if pr is None:
+            dropped += 1
+            continue
+        recs[r["split"]].append(pr)
+    if dropped:
+        print(f"localization: {dropped} records with no common block dropped (label provably 0)")
+    return recs
 
 
 @torch.no_grad()
@@ -75,7 +124,13 @@ def run_seed(args, splits, seed: int, out_dir: Path) -> dict:
         s: DataLoader(splits[s], batch_size=args.batch_size, shuffle=(s == "train"))
         for s in ("train", "val", "test")
     }
+    if args.pad_aug > 0:
+        loaders["train"] = DataLoader(PaddedTrainSet(splits["train_records"], args, seed),
+                                      batch_size=args.batch_size, shuffle=True)
     model = build_model(args)
+    if args.init_from:  # Experiment 5 D3 supplementary: start from an existing checkpoint (same architecture)
+        init = Path(str(args.init_from).replace("{seed}", str(seed)))
+        model.load_state_dict(torch.load(init, weights_only=False)["state_dict"])
     opt = torch.optim.Adam(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     recurrent = hasattr(model, "rounds")
     round_rng = random.Random(seed)
@@ -91,6 +146,13 @@ def run_seed(args, splits, seed: int, out_dir: Path) -> dict:
                 model.rounds = round_rng.randint(args.rounds_min, args.rounds_max)
             opt.zero_grad()
             loss = F.cross_entropy(logits_for(model, batch, args.model), batch.y)
+            if args.model == "bottleneck":  # Experiment 7: sparse selection, optional certificate supervision
+                loss = loss + args.sparsity * model.last_prob.mean()
+                if args.cert_weight > 0:
+                    has = batch.has_cert[batch.batch[batch.edge_index[0, ::2]]] > 0
+                    if has.any():
+                        loss = loss + args.cert_weight * F.binary_cross_entropy_with_logits(
+                            model.last_scores[has], batch.cert_mask[has])
             if args.aux_weight > 0 and batch.aux_index.numel():
                 loss = loss + args.aux_weight * F.binary_cross_entropy_with_logits(
                     model.aux_logits(batch.aux_index), batch.aux_y)
@@ -138,7 +200,7 @@ def main() -> None:
     p.add_argument("--hidden", type=int, default=64)
     p.add_argument("--layers", type=int, default=4)
     p.add_argument("--dropout", type=float, default=0.1)
-    p.add_argument("--readout", choices=["sum", "pair", "mean"], default="sum",
+    p.add_argument("--readout", choices=["sum", "pair", "mean", "rgate"], default="sum",
                    help="sum: candidate pair + whole-graph sum pool; mean: + mean pool (size-normalized); "
                         "pair: candidate pair only")
     p.add_argument("--rounds-min", type=int, default=4, help="recurrent models: fewest rounds per training batch")
@@ -147,6 +209,16 @@ def main() -> None:
                    help="recurrent models: rounds for validation/test and saved default (default: --rounds-max)")
     p.add_argument("--aux-weight", type=float, default=0.0,
                    help="Experiment 3: weight of the auxiliary pairwise loss (records need aux_pairs/aux_labels)")
+    p.add_argument("--localize", action="store_true",
+                   help="Experiment 6: run the network on the candidate's 2-connected block only")
+    p.add_argument("--pad-aug", type=float, default=0.0,
+                   help="Experiment 6: probability of replacing a training example by a 1-sum padded copy")
+    p.add_argument("--pad-max", type=int, default=40, help="most extra vertices added by --pad-aug")
+    p.add_argument("--sparsity", type=float, default=0.05, help="Experiment 7 bottleneck: weight of mean selection prob")
+    p.add_argument("--cert-weight", type=float, default=0.0,
+                   help="Experiment 7 bottleneck: weight of certificate-membership BCE on redundant examples")
+    p.add_argument("--init-from", type=str, default=None,
+                   help="initialize from results/.../seed{seed}/model.pt ({seed} is replaced per seed)")
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--weight-decay", type=float, default=0.0)
     p.add_argument("--batch-size", type=int, default=64)
@@ -156,12 +228,17 @@ def main() -> None:
     args = p.parse_args()
 
     torch.set_num_threads(args.threads)
-    splits = load_split_datasets(args.data)
+    recs = load_splits(args)
+    splits = {s: ([] if (s == "train" and args.pad_aug > 0) else [record_to_data(r) for r in v]) for s, v in recs.items()}
+    if args.pad_aug > 0:
+        splits["train_records"] = recs["train"]
+        # unpadded train set for the per-epoch train-accuracy log only
+        splits["train"] = [record_to_data(pr) for r in recs["train"] if (pr := prepare(r, args)) is not None]
     if args.model == "features":
-        for s in splits.values():
+        for s in (splits[k] for k in ("train", "val", "test")):
             for d in s:
                 d.feats = shortcut_features(d)  # [1, F]; concatenated per batch
-    print({s: len(v) for s, v in splits.items()})
+    print({s: len(v) for s, v in splits.items() if s != "train_records"})
 
     name = args.name or f"{args.model}_{args.data.stem}"
     out_dir = ROOT / "results" / name

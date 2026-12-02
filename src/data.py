@@ -57,6 +57,12 @@ def record_to_data(rec: dict) -> EdgeTaskData:
     if "aux_pairs" in rec:  # Experiment 3 auxiliary pairwise targets
         extra["aux_index"] = torch.tensor(rec["aux_pairs"], dtype=torch.long).reshape(-1, 2).t().contiguous()
         extra["aux_y"] = torch.tensor(rec["aux_labels"], dtype=torch.float)
+    if "cert_edges" in rec:  # Experiment 7: certificate membership per undirected edge (training target only)
+        cert = {tuple(c) for c in rec["cert_edges"]}
+        extra["cert_mask"] = torch.tensor([e in cert for e in edges], dtype=torch.float)
+        extra["has_cert"] = torch.tensor([float(len(cert) > 0)])
+    if "res" in rec:  # Experiment 6 arm D: effective-resistance node features (src/localize.py)
+        extra["res"] = torch.tensor(rec["res"], dtype=torch.float).reshape(n, 3)
 
     return EdgeTaskData(
         **extra,

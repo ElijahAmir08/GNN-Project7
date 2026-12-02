@@ -106,7 +106,7 @@ def test_models_batch_matches_single(name):
     assert torch.allclose(out_b, out_1, atol=1e-5)
 
 
-@pytest.mark.parametrize("name", list(GRAPH_MODELS))
+@pytest.mark.parametrize("name", [m for m in GRAPH_MODELS if m not in ("pairstate", "bottleneck")])  # dense pair models
 def test_explainer_masks_reach_model(name):
     from torch_geometric.explain import Explainer, GNNExplainer
     torch.manual_seed(0)

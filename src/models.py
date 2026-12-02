@@ -39,7 +39,7 @@ def mlp(dims: list[int], dropout: float = 0.0) -> nn.Sequential:
     return nn.Sequential(*layers)
 
 
-READOUTS = ("sum", "pair", "mean")
+READOUTS = ("sum", "pair", "mean", "rgate")
 
 
 class CandidateReadout(nn.Module):
@@ -63,6 +63,8 @@ class CandidateReadout(nn.Module):
         self.readout = readout
         self.emb_dim = emb_dim
         self.head = mlp([(2 if readout == "pair" else 3) * emb_dim, hidden, 2], dropout=dropout)
+        if readout == "rgate":  # Experiment 6 arm D: pool weighted by a gate on effective resistances
+            self.gate = mlp([3, hidden, 1])
 
     def enable_aux(self, hidden: int):
         """Experiment 3: symmetric pairwise head on node embeddings,
@@ -78,7 +80,7 @@ class CandidateReadout(nn.Module):
     def node_embeddings(self, x, edge_index, batch):
         raise NotImplementedError
 
-    def forward(self, x, edge_index, batch=None, candidate=None):
+    def forward(self, x, edge_index, batch=None, candidate=None, res=None):
         if batch is None:
             batch = torch.zeros(x.size(0), dtype=torch.long, device=x.device)
         h = self.node_embeddings(x, edge_index, batch)
@@ -89,6 +91,8 @@ class CandidateReadout(nn.Module):
             parts.append(global_add_pool(h, batch))
         elif self.readout == "mean":
             parts.append(global_mean_pool(h, batch))
+        elif self.readout == "rgate":
+            parts.append(global_add_pool(torch.sigmoid(self.gate(res)) * h, batch))
         return self.head(torch.cat(parts, dim=-1))
 
 
@@ -333,7 +337,17 @@ class FeatureMLP(nn.Module):
 
 GRAPH_MODELS = {"gcn": EdgeGCN, "mpnn": EdgeMPNN, "gin": EdgeGIN, "dsgin": EdgeDSGIN,
                 "recmpnn": EdgeRecMPNN, "recdsgin": EdgeRecDSGIN}
-RECURRENT = ("recmpnn", "recdsgin")
+RECURRENT = ("recmpnn", "recdsgin", "pairstate", "bottleneck")
+
+
+def _register_pairstate():
+    from src.pairstate import PairStateReasoner  # local import avoids a cycle
+    GRAPH_MODELS["pairstate"] = PairStateReasoner
+    from src.bottleneck import CertBottleneck  # Experiment 7 Task 2
+    GRAPH_MODELS["bottleneck"] = CertBottleneck
+
+
+_register_pairstate()
 ALL_MODELS = ["features", *GRAPH_MODELS]
 
 
