@@ -774,3 +774,156 @@ Task 3 decision (pre-registered mapping, per model):
 Limits: probes are linear and descriptive; ablation removes one direction (F's inert result cannot separate "unused"
 from "distributed"); patching is intervention on in-distribution sources only; BN-C has 3 seeds and one architecture;
 the threshold analysis is post-hoc. No new architecture or supervision target is proposed by this section.
+
+### Discovery pipeline: discovery-stage outcome (fixed Dec 3, BEFORE the confirm split was run)
+Results: results/discovery/*.md. Verdicts by the pre-registered rules; exploratory until confirmed.
+- H-A6 (witness complexity governs failure): NOT supported by the rule. Observationally, witness size beats log n by
+  >= 0.05 only for F (0.83 vs 0.67; radius 0.82); MPNN 0.42 vs 0.72, A' 0.84 vs 0.86. Controlled (block size fixed),
+  large - small witness pair accuracy: F -0.81, A' -0.62, MPNN -0.13 (the drop half of the rule holds). Not
+  disconfirmed (log n does not predict as well and the controlled drop is large). Greedy witness = exact minimum
+  98.4%, rank correlation 0.991.
+- M3 (unique witness contribution): NOT supported: drop-witness CI includes 0 for MPNN, A', F (VIF witness 5.3, log n 6.6).
+  For MPNN / GIN / recurrent, block nullity predicts errors on independent candidates (AUROC 0.74-0.86, +0.31-0.46
+  over log n): they err where the block is over-braced.
+- H-A3 (cheap shortcuts): supported for MPNN (surrogate fidelity 0.84 vs truth 0.74, exactly +0.10), localized MPNN C
+  (+0.15), recurrent MPNN (+0.13); not for GIN (+0.04), A' (+0.04), F (-0.02), BN-C (+0.06). "Rule changes with size"
+  (root feature type differs, n <= 34 vs > 34): yes for A' (block dof -> n), F (block dof -> lam), BN-C (block slack
+  -> block dof); no for MPNN, GIN, C, recurrent (block slack at both sizes). The truth's root is block dof at both.
+- M2 (follows the rule where rule and truth disagree): supported only for BN-C (0.75 [0.74, 0.77]); all others follow
+  the truth (0.63-0.80). Caveat: surrogates fit on n <= 34 reproduce MPNN / GIN / C / recurrent at chance on the test
+  pool (fidelity 0.48-0.53), so the test is weak for them.
+- H-A4 (invariance and reasoning dissociate, F): block axis supported (F at a = 0: 1.00 -> 0.00 from b = 12 to 64);
+  attachment axis supported at b = 12 (1.00 -> 1.00) and b = 16 (0.99 -> 0.93, drop 0.06 just over 0.05) but not at
+  b >= 24 (0.81 -> 0.27). Read: F's attachment invariance is conditional on a small block. MPNN fails both axes
+  (0.00-0.13 everywhere); A' fails both.
+- M4 (where attachments enter): MPNN supported (flip AUROC pool 0.70 vs candidate pair 0.59, +0.11); GIN +0.06;
+  pair-state: z_uv drift predicts flips (A' 0.98, F 0.88) better than core-block drift (0.80 / 0.77); F drift 0.61 vs
+  A' 1.04 at a = 64, flip rate 0.04 vs 0.24.
+- M5 (pair-state represents edge independence, MPNN does not): REFUTED, reversed. D4L: MPNN 0.89, GIN 0.82 vs
+  structural baseline 0.79; A' 0.77, F 0.80 (below baseline + 0.05).
+- M1 (matroid consistency; single test, no discovery stage): circuit sequences, premature - late: MPNN +0.47, GIN
+  +0.45 (density heuristic); A' -0.05, F -0.25 (late; size collapse); C perfect (the localization lemma decides
+  circuit prefixes); BN-C highest violation rate 0.37. Over-braced: MPNN / GIN / recurrent premature 0.34-0.56,
+  pair-states 0.00.
+Confirmation (pre-registered): a6_confirm controlled drop, a4_confirm surface pattern, a4_confirm drift flip AUROC,
+same scripts and settings. M1 / M2 / M3 / M5 have no confirm split and stay as reported.
+
+## Representation geometry and matroid consistency, A10-A14 (pre-registered Dec 3, before any code or result)
+Prompted by review. No training. Frozen checkpoints only. Data: discovery-side and Experiment 7 sets, plus a new
+factorial set (seed 303). The held-back confirm splits (a6_confirm, a4_confirm) are NEVER read by A10-A14, and none of
+their design or tuning looks at confirm results. Models: MPNN (exp3C), GIN (exp3D), pair-state A', pair-state F, plus
+same-architecture untrained networks (5 seeds) as controls; A13 / A14 also use localized MPNN C and BN-C (behaviour only).
+Representation per record: the head-space candidate vector (MPNN / GIN: [h_u + h_v, h_u * h_v] per layer and all layers;
+pair-state: z_uv per round) and the mean-pooled state. All descriptive unless stated.
+
+A10 RSA. Sets (<= 400 records each, D4 pairs kept whole): hard_eval test (small, mixed), D4 (counterexamples, n 10-34),
+  ctx40 (D4 + 40 attached vertices), blk40 (D4 + 40 vertices grown in the block), D4L 51+ (large).
+  D_neural(i, j) = 1 - cos(z_i, z_j). Mathematical RDMs: |d log n|, |d m| (edge count), |d m/n| (density), degree
+  histogram L1, |d nullity|, |d dof|, |d block dof|, |d rigid components|, dependency label 1[y_i != y_j], |d witness|
+  (redundant pairs only). Closure relations exist only within nested sequences, so they are tested in A12 / A13.
+  Statistics: Spearman rho over upper triangles; partial rho controlling size + density + degree (rank residuals);
+  matched rho over entries with |d log n| < 0.05 and |d m/n| < 0.05; Mantel permutation p (200 perms) for the label
+  RDM; mean ± std over seeds; untrained-network rho as the floor.
+  H-A10 (from the review): pair-state geometry follows rigidity on small graphs and reorganizes around simpler
+  quantities as size grows. Supported for a model if partial rho(label) on D4 exceeds partial rho(label) on blk40 AND
+  on D4L 51+ by >= 0.10, AND the largest structural rho (size / density / degree) on those sets is >= the label rho.
+  Competing: (a) the geometry never followed rigidity (D4 partial label rho within 0.05 of untrained); (b) geometry is
+  stable but the readout fails (label rho on blk40 / D4L within 0.05 of D4). MPNN / GIN expectation: structural rho >
+  label rho on every set.
+A11 CKA, A' vs F (same architecture). Linear CKA between round-t states of two runs on identical inputs. Primary unit:
+  all pair states z_ij (i < j) of 60 graphs per input set; secondary: candidate z_uv only. Input sets: D4, ctx40,
+  blk40. Rounds 1-10 for every run. Between-condition = 25 A' x F seed pairs; within = 10 A' pairs and 10 F pairs.
+  Round t is "diverged" if the mean between-condition CKA(t, t) is below the smallest within-condition CKA(t, t).
+  Decision: "early divergence" if diverged at any t <= 3; "late only" if not diverged at t <= 3 and diverged at some
+  t >= 7; "none" otherwise. Reported per input set. Cannot conclude: similarity is not mechanism.
+A12 trajectories under controlled edits (D4 / hard_eval sources; 40 trajectories per type; labels checked by oracle at
+  every step). Types: T1 irrelevant attachment (one tree vertex per step at one original vertex, 40 steps, label fixed);
+  T2 relevant growth (one Henneberg-I vertex in the block per step, 40 steps, label fixed); T3 independent edges added
+  to truth-redundant records (oracle-checked independent edges, up to 10 steps, label fixed redundant by closure
+  monotonicity); T4 circuit closing (discovery matroid sequences, families circuit and laman; label flips at k*);
+  T5 certificate edges removed one at a time from truth-redundant records (up to 5 steps; label from the oracle).
+  Directions fit on the D4 training split of head vectors: decision direction (logistic, label), density direction
+  (ridge, m/n), size direction (ridge, log n); unit vectors. Per step: relative change ||z_t - z_{t-1}|| / ||z_0||
+  and change of projection onto each direction, in units of the D4 class-mean separation along that direction.
+  H-A12: (i) T4: the pair-state's decision projection jumps at k* (the change at k* exceeds the 90th percentile of
+  the other steps' changes in >= 50% of sequences), MPNN's does not (rate lower by >= 0.20), and MPNN's decision
+  projection crosses the class midpoint before k* (premature) more often than the pair-state's; (ii) T1 / T2 / T3:
+  label-preserving edits move the decision projection; drift reported as cumulative change toward the wrong class at
+  the last step; expectation: A' drifts on T1 and T2, F on T2 only; MPNN drifts with density on T3.
+A13 matroid consistency (behaviour; models MPNN, GIN, A', F, C, BN-C).
+  (1) closure monotonicity under additions: truth-redundant records (D4, hard_eval, D4L) predicted redundant; add
+      k in {1, 2, 4, 8} random non-edges (truth stays redundant); flip rate to independent.
+  (2) basis exchange: Laman graph B (n in {10, 20, 40}), random non-edge e (redundant: B spans). For f in B, f is
+      redundant in B - f + e iff f is in the fundamental circuit C(e, B) (oracle). Accuracy for f in C and f not in C;
+      consistency = agreement with C-membership among records where the model calls e redundant in B.
+  (3) circuit elimination: circuits C1, C2 glued along a shared edge e; G = (C1 u C2) - e is a circuit (2-sum).
+      Candidate f in C1 - e on G - f: redundant; candidate f on G - f - g, g in C2 - e: independent; candidate f in C1
+      on C1 - f alone: redundant (single-circuit baseline). Elimination cost = baseline accuracy - 2-sum accuracy.
+  (4) rank via a probe: ridge probe of dof = 2n - 3 - rank from the pooled state (fit on D4, D4L, hard_eval, D1, v2
+      deep; held-out R^2 reported next to a structural-feature probe [n, m, degree statistics]). On matroid sequences:
+      increment test = AUROC of -d(dof_pred) for whether the added edge is independent (the diagnostic test; a counting
+      rule is monotone by construction, so monotonicity alone is not diagnostic); monotonicity violations (dof_pred
+      rises by > 0.5); submodularity on triples (G, e1, e2): dof(G+e1) + dof(G+e2) <= dof(G) + dof(G+e1+e2) + 0.5.
+      A probe whose held-out R^2 does not exceed the structural probe's is reported as a probe failure, not a model one.
+      Rank increments for the classifier itself are the task; basis exchange and elimination are matroid-specific.
+  Expectation committed: C is perfect on (3) because the localization lemma decides it. Nothing else is pre-committed
+  for (1)-(4); this is a benchmark, reported per property.
+A14 certificate x context factorial (new set, seed 303, oracle-checked; disjoint from training and all discovery
+  sets by signature). A6 construction at fixed block size b in {24, 36, 48}, certificate small vs large, then one
+  1-sum tree attachment at a random vertex of size a in {0, 16, 64}; 40 pairs per (b, certificate) cell, the same
+  base pair under all three a. Models: MPNN, GIN, A', F, C, BN-C. Primary metric: margin AUROC (logit_red - logit_ind)
+  per cell (not floored at 0 like pair accuracy); secondary: pair accuracy.
+  H-A14: certificate size raises sensitivity to irrelevant context. Interaction = [AUROC(a=0) - AUROC(a=64)] at large
+  certificate minus the same at small certificate, mean over b, cluster bootstrap over base pairs and seeds.
+  Supported for F (primary model) if interaction >= 0.05 with 95% CI excluding 0. Reported for all models.
+
+Claim wording for the paper (adopted Dec 3, from review; replaces stronger phrasings in earlier sections of this log):
+  "MPNN has no rigidity representation" -> its rigidity probes do not outperform simple structural baselines.
+  "pair-state learns the real rule" -> it learns and uses rigidity-related representations on the tested small graphs.
+  "information is lost" -> the information is no longer recoverable from the tested logits or linear probes.
+  "irrelevant context is solved" -> exact localization solves attachment invariance; learned invariance is conditional
+  (A4: F holds only for small blocks).
+  "certificate size drives failure" -> controlled sets show sensitivity to certificate size (no unique observational
+  contribution).
+  "decision trees reveal the learned rule" -> surrogates identify candidate rules consistent with model behaviour.
+
+### A10-A14 outcome (Dec 3; results/discovery/A10_rsa.md, A11_cka.md, A12_trajectories.md, A13_matroid.md, A14_factorial.md)
+Deviations: T3 trajectories have 1-3 steps, not up to 10 (D4 graphs have dof 1-3, so only 1-3 independent edges
+exist); A14 overlap was checked against training and the discovery A6 set only (the confirm splits stay unread);
+A12 "rel change", density and size drift for MPNN / GIN are not interpretable (standardization by near-zero D4
+variances inflates them to 10^2-10^5); decision-direction metrics are unaffected and are the ones reported.
+- A10 (partial label rho, decision layer; D4 -> blk40 -> D4L 51+): A' 0.84 -> 0.08 -> 0.04; F 0.85 -> 0.73 -> 0.44;
+  MPNN 0.18 -> 0.05 -> 0.04; GIN 0.12 -> 0.01 -> 0.02; untrained ~0.00. Verdicts by the rule: MPNN, GIN "supported"
+  (weak: their D4 alignment is small); A' "mixed": rigidity geometry collapses but structure does not take over
+  (max structural rho 0.08 blk40, 0.19 D4L), i.e. disorganized rather than reorganized; F "mixed": graded loss.
+  Untrained pair-state geometry follows size (rho log n 0.73); trained follows the label (0.84) and not size (0.05).
+- A11: D4 inputs: no divergence at any round (all pair states, between 0.88-0.94 vs within 0.82-0.96). ctx40 and
+  blk40: "early divergence" from round 2 (between 0.86 -> 0.70 and 0.79 -> 0.55 over rounds 2-10; within >= 0.80);
+  candidate z_uv on blk40: "late only" (diverged from round 4). Padding training leaves the computation on ordinary
+  graphs unchanged and changes how early rounds handle added vertices.
+- A12 (i) supported. T4 circuit: decision projection jumps at k* in A' 0.83, F 0.88 vs MPNN 0.03, GIN 0.06; crosses
+  to the redundant side before k*: MPNN 0.93, GIN 0.90 vs A' 0.14, F 0.10 (laman: jumps 0.91 / 0.97 vs 0.57 / 0.23;
+  premature 0.01 / 0.03 vs 0.80 / 0.82). T5: jump at the label change A' 0.99, F 0.99, MPNN 0.37, GIN 0.18.
+  (ii) label-preserving drift toward the wrong class (separations; share ending on the wrong side): T1 A' 0.52
+  (0.57), F 0.11 (0.04), MPNN 0.14 (0.22); T2 A' 0.52 (0.57), F 0.17 (0.10), MPNN 0.25 (0.40); T3 MPNN 0.13 (0.16),
+  GIN 0.13 (0.21), pair-states ~0.00. Matches the expectations (A' drifts on T1 and T2, F little, MPNN with density).
+- A13: (1) closure monotonicity: all GNNs <= 0.04 flips (not diagnostic: a density rule is monotone); BN-C violates
+  (0.16-0.53, rising with k). (2) basis exchange: pair-state consistency 0.98 at n = 10, predictions collapse to
+  independent at n = 40 (acc f in C 0.00); MPNN at n = 10 calls 35% of f not in C redundant; BN-C most size-stable
+  (0.73-0.80 at n = 40). (3) elimination, 12-vertex circuits: MPNN / GIN pass the 2-sum (0.99 / 0.89) but fail its
+  independent control (0.55 / 0.47); pair-states pass the control (0.94 / 0.92) but fail the 2-sum (0.59 / 0.54;
+  cost 0.31 / 0.46); C 0.96-1.00 (committed expectation met within 0.04). (4) rank probe: held-out R^2 0.52-0.77 vs
+  structural 0.23; increment AUROC A' 0.79, F 0.79, MPNN 0.72, GIN 0.70 (structural 0.48); submodularity violations
+  0.01-0.12. Probes beat the structural probe, so these are not probe failures.
+- A14: H-A14 NOT supported for F: interaction +0.033 [-0.008, +0.071]. GIN +0.072 [+0.003, +0.146]; A' +0.109
+  [-0.044, +0.251]; MPNN, BN-C negative; C 0 (exact). Main effect of certificate size replicates on fresh data for
+  every model (F margin AUROC 1.00 in every small-certificate cell vs 0.65-0.81 large, at a = 0). Discrepancy: F is
+  fully attachment-invariant here even at b = 24-48 (small certificate), unlike the A4 surface; the constructions
+  differ, so "invariance conditional on small blocks" may instead be conditional on certificate size or construction.
+Confirm split (run Dec 3 after the discovery verdicts were fixed): a6_confirm controlled drop F -0.83, A' -0.64,
+  MPNN -0.07, GIN -0.26 (discovery -0.81, -0.62, -0.13, -0.32): CONFIRMED for the pair-state models. a4_confirm surface,
+  F: block axis 1.00 -> 0.00 (a = 0), attachment axis b = 12 1.00 -> 1.00, b = 16 0.98 -> 0.81, b = 24 0.86 -> 0.40:
+  same pattern as discovery, CONFIRMED (conditional invariance).
+  a4_confirm drift: MPNN flip AUROC pool 0.65 vs candidate pair 0.55 (+0.10; discovery +0.11): CONFIRMED; GIN 0.57 vs
+  0.51; A' z_uv 0.96 vs core block 0.79; F 0.88 vs 0.80, flip rate F 0.06 vs A' 0.27 (discovery 0.04 vs 0.24).
+  All three pre-registered confirmation tests replicate.

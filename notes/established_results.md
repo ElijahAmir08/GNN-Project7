@@ -64,13 +64,21 @@ The models that generalize best on composed circuits learned a dense-block heuri
 flexible joins fails to extrapolate in size.
 
 ## 6. Two kinds of size (Experiment 6, pre-registered, 5 seeds, matched training)
-- **Irrelevant context** (attachments at cut vertices) is solvable: exactly by block localization (implementation
-  test: identical inputs and outputs for 5556/5556 padded/source pairs), or largely learned from data (pair-state +
+- **Irrelevant context** (attachments at cut vertices): exact block localization solves attachment invariance (implementation
+  test: identical inputs and outputs for 5556/5556 padded/source pairs), and it can be partly learned from data (pair-state +
   1-sum padding augmentation: padded-graph pair accuracy 0.04 -> 0.90; explanation mass on attached edges 0.19 -> 0.07).
 - **Growth of the relevant structure** (the candidate's block) is not: the best arm's counterexample accuracy falls
   0.94 -> 0.82 -> 0.66 as mean block size grows 29 -> 38 -> 50 vertices, and it collapses on ood_large (blocks ~34).
 - Localizing an MPNN fixes size (1.00) and v2 (0.92 / 0.96, consistent with counting inside the block) but leaves
   counterexamples at 0.13 / D4L 0.01. **No model combines rigidity discrimination with size extrapolation.**
+
+## Claim wording (adopted Dec 3 after review)
+- Learned attachment invariance is conditional: a later exploratory analysis (discovery A4, unconfirmed) finds F's
+  invariance holds for small blocks (12-16 vertices) and fails for blocks of 24+ vertices.
+- "Pair-state discriminates rigidity" means: it learns and uses rigidity-related representations on the tested small
+  graphs, not that it learned the general rule.
+- For MPNN / GIN, say "rigidity probes do not outperform simple structural baselines", not "no representation".
+- Interpretable surrogates identify candidate rules consistent with model behaviour, not the rule a model computes.
 
 ## Corrections made along the way (report them)
 v1 benchmark confounded (rebuilt); recurrent rounds once chosen on test (withdrawn, re-chosen on validation); a
@@ -80,8 +88,8 @@ subsets used); the block-count characterization (withdrawn; replaced by the loca
 
 ## One-paragraph summary
 GNNs reach near-perfect accuracy on rigidity without learning the rule. On controlled benchmarks, failures that look
-like missing compositional reasoning are mostly sensitivity to irrelevant graph size, which an exact decomposition
-(block localization) or padding augmentation removes. Counterexamples with matched statistics then separate two
+like missing compositional reasoning are mostly sensitivity to irrelevant graph size. An exact decomposition
+(block localization) removes it; padding augmentation reduces it. Counterexamples with matched statistics then separate two
 capabilities: message-passing models that generalize well on composed circuits use a density heuristic and fail
 rigidity counterexamples, while a pair-state model discriminates rigidity but cannot extrapolate as the relevant
 structure grows. Post-hoc explanations are faithful to models without being mathematically valid certificates.
