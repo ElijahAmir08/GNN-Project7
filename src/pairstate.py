@@ -76,3 +76,13 @@ class PairStateReasoner(nn.Module):
         z, _, cand = self.pair_states(x, edge_index, batch, candidate)
         ar = torch.arange(z.size(0), device=z.device)
         return self.head(z[ar, cand[:, 0], cand[:, 1]])
+
+    def enable_rank(self, hidden: int):
+        """Experiment 8 arm C: separate head predicting the rank increment r(A + e) - r(A) from the candidate pair
+        state. Added only when requested, so other checkpoints load unchanged."""
+        self.rank_head = nn.Sequential(nn.Linear(self.hidden, hidden), nn.ReLU(), nn.Linear(hidden, 1))
+
+    def rank_logits(self, x, edge_index, batch=None, candidate=None):
+        z, _, cand = self.pair_states(x, edge_index, batch, candidate)
+        ar = torch.arange(z.size(0), device=z.device)
+        return self.rank_head(z[ar, cand[:, 0], cand[:, 1]]).squeeze(-1)

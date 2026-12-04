@@ -368,4 +368,6 @@ def model_from_config(cfg: dict, in_dim: int) -> nn.Module:
         model.rounds = cfg["eval_rounds"]
     if cfg.get("aux_weight", 0) > 0:
         model.enable_aux(cfg["hidden"])
+    if cfg.get("rank_weight", 0) > 0:
+        model.enable_rank(cfg["hidden"])
     return model

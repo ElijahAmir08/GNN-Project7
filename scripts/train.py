@@ -42,6 +42,8 @@ def build_model(args):
     model = _build(args.model, NUM_NODE_FEATURES, args.hidden, args.layers, args.dropout, args.readout)
     if args.aux_weight > 0:
         model.enable_aux(args.hidden)
+    if getattr(args, "rank_weight", 0) > 0:
+        model.enable_rank(args.hidden)
     return model
 
 
@@ -79,6 +81,63 @@ class PaddedTrainSet(torch.utils.data.Dataset):
         if self.rng.random() < self.args.pad_aug:
             rec = pad_record(rec, self.rng, self.rng.randint(4, self.args.pad_max))
         return record_to_data(prepare(rec, self.args))
+
+
+def cert_examples(rec, rng):
+    """Experiment 8 arm B: certificate-only graph C (vertices of C relabelled) and C - {f} for one random f.
+    By minimality of C the candidate is redundant on C and independent on C - {f} (no oracle needed)."""
+    C = [tuple(e) for e in rec["cert_edges"]]
+    u, v = rec["candidate_edge"]
+    verts = sorted({w for e in C for w in e} | {u, v})
+    mp = {w: i for i, w in enumerate(verts)}
+    Cm = [(mp[a], mp[b]) for a, b in C]
+    f = rng.randrange(len(Cm))
+    base = {"graph_id": rec["graph_id"] + "~cert", "num_nodes": len(verts), "candidate_edge": [mp[u], mp[v]],
+            "circuit_edges": None, "certificates": None}
+    full = dict(base, edges=[list(e) for e in Cm], label=1)
+    minus = dict(base, edges=[list(e) for i, e in enumerate(Cm) if i != f], label=0)
+    return record_to_data(full), record_to_data(minus)
+
+
+class CertPairSet(torch.utils.data.Dataset):
+    """One (C, C - f) pair per redundant training record with a certificate; f resampled every epoch."""
+
+    def __init__(self, recs, seed):
+        self.recs = [r for r in recs if r.get("cert_edges")]
+        self.rng = random.Random(seed + 104729)
+
+    def __len__(self):
+        return len(self.recs)
+
+    def __getitem__(self, i):
+        return cert_examples(self.recs[i], self.rng)
+
+
+class RankPoolSet(torch.utils.data.Dataset):
+    """Experiment 8 arm C: oracle-labelled rank-increment examples; `per_epoch` drawn from the pool every epoch."""
+
+    def __init__(self, pool, per_epoch, seed):
+        self.pool, self.per_epoch, self.rng = pool, per_epoch, random.Random(seed + 1299709)
+        self.resample()
+
+    def resample(self):  # class-balanced draw (amendment, Dec 3, before any training)
+        by = {0: [i for i, r in enumerate(self.pool) if r["dr"] == 0], 1: [i for i, r in enumerate(self.pool) if r["dr"] == 1]}
+        k = self.per_epoch // 2
+        self.idx = [i for c in (0, 1) for i in (self.rng.sample(by[c], k) if len(by[c]) >= k else self.rng.choices(by[c], k=k))]
+
+    def __len__(self):
+        return len(self.idx)
+
+    def __getitem__(self, i):
+        r = self.pool[self.idx[i]]
+        d = record_to_data(r)
+        d.dr = torch.tensor([float(r["dr"])])
+        return d
+
+
+def _collate_pairs(items):
+    from torch_geometric.data import Batch
+    return Batch.from_data_list([a for a, _ in items]), Batch.from_data_list([b for _, b in items])
 
 
 def load_splits(args):
@@ -127,6 +186,16 @@ def run_seed(args, splits, seed: int, out_dir: Path) -> dict:
     if args.pad_aug > 0:
         loaders["train"] = DataLoader(PaddedTrainSet(splits["train_records"], args, seed),
                                       batch_size=args.batch_size, shuffle=True)
+    n_batches = len(loaders["train"])
+    extra = None
+    if getattr(args, "cf_weight", 0) > 0:
+        cs = CertPairSet(splits["train_records"], seed)
+        extra = ("cert", cs, max(1, len(cs) // n_batches))
+    elif getattr(args, "rank_weight", 0) > 0:
+        pool = json.loads(Path(args.rank_pool).read_text())["records"]
+        n_red = sum(1 for r in splits["train_records"] if r.get("cert_edges"))
+        rs = RankPoolSet(pool, 2 * n_red, seed)
+        extra = ("rank", rs, max(1, len(rs) // n_batches))
     model = build_model(args)
     if args.init_from:  # Experiment 5 D3 supplementary: start from an existing checkpoint (same architecture)
         init = Path(str(args.init_from).replace("{seed}", str(seed)))
@@ -141,6 +210,16 @@ def run_seed(args, splits, seed: int, out_dir: Path) -> dict:
     t0 = time.time()
     for epoch in range(1, args.epochs + 1):
         model.train()
+        extra_iter = None
+        if extra is not None:
+            kind_x, ds_x, bs_x = extra
+            if kind_x == "rank":
+                ds_x.resample()
+            if kind_x == "cert":
+                ld = torch.utils.data.DataLoader(ds_x, batch_size=bs_x, shuffle=True, collate_fn=_collate_pairs)
+            else:
+                ld = DataLoader(ds_x, batch_size=bs_x, shuffle=True)
+            extra_iter = iter(ld)
         for batch in loaders["train"]:
             if recurrent:  # a different depth every batch, so depth can change at test time
                 model.rounds = round_rng.randint(args.rounds_min, args.rounds_max)
@@ -153,6 +232,18 @@ def run_seed(args, splits, seed: int, out_dir: Path) -> dict:
                     if has.any():
                         loss = loss + args.cert_weight * F.binary_cross_entropy_with_logits(
                             model.last_scores[has], batch.cert_mask[has])
+            if extra_iter is not None:
+                xb = next(extra_iter, None)
+                if xb is not None and extra[0] == "cert":
+                    full, minus = xb
+                    sf = logits_for(model, full, args.model)
+                    sm = logits_for(model, minus, args.model)
+                    sf, sm = sf[:, 1] - sf[:, 0], sm[:, 1] - sm[:, 0]
+                    loss = loss + args.cf_weight * (F.softplus(args.cf_margin - sf).mean()
+                                                    + F.softplus(args.cf_margin + sm).mean())
+                elif xb is not None:
+                    loss = loss + args.rank_weight * F.binary_cross_entropy_with_logits(
+                        model.rank_logits(xb.x, xb.edge_index, xb.batch, xb.candidate), xb.dr.view(-1))
             if args.aux_weight > 0 and batch.aux_index.numel():
                 loss = loss + args.aux_weight * F.binary_cross_entropy_with_logits(
                     model.aux_logits(batch.aux_index), batch.aux_y)
@@ -217,6 +308,10 @@ def main() -> None:
     p.add_argument("--sparsity", type=float, default=0.05, help="Experiment 7 bottleneck: weight of mean selection prob")
     p.add_argument("--cert-weight", type=float, default=0.0,
                    help="Experiment 7 bottleneck: weight of certificate-membership BCE on redundant examples")
+    p.add_argument("--cf-weight", type=float, default=0.0, help="Experiment 8 B: certificate counterfactual loss weight")
+    p.add_argument("--cf-margin", type=float, default=1.0, help="Experiment 8 B: margin m")
+    p.add_argument("--rank-weight", type=float, default=0.0, help="Experiment 8 C: rank-increment head loss weight")
+    p.add_argument("--rank-pool", type=str, default=None, help="Experiment 8 C: oracle-labelled subset pool (json)")
     p.add_argument("--init-from", type=str, default=None,
                    help="initialize from results/.../seed{seed}/model.pt ({seed} is replaced per seed)")
     p.add_argument("--lr", type=float, default=1e-3)

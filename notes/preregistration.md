@@ -927,3 +927,76 @@ Confirm split (run Dec 3 after the discovery verdicts were fixed): a6_confirm co
   a4_confirm drift: MPNN flip AUROC pool 0.65 vs candidate pair 0.55 (+0.10; discovery +0.11): CONFIRMED; GIN 0.57 vs
   0.51; A' z_uv 0.96 vs core block 0.79; F 0.88 vs 0.80, flip rate F 0.06 vs A' 0.27 (discovery 0.04 vs 0.24).
   All three pre-registered confirmation tests replicate.
+
+## Experiment 8: mathematically motivated losses on F (pre-registered Dec 3, before any code or training)
+Prompted by review, after A10-A14. Base: Experiment 6 F (pair-state, hidden 32, rounds 4-10 per batch, eval rounds
+10, 60 epochs, lr 1e-3, batch 64, 1-sum padding augmentation p = 0.5 up to 40 vertices, best validation epoch).
+Same architecture, data file (mixed_masked_circ_train; the _cert copy differs only by the cert_edges field), epochs,
+optimizer and seeds 0-4 in every arm. No architecture change except arm C's extra linear head.
+Arms:
+  A  existing F checkpoints (e6F_pairstate_s0-4; identical code path, not retrained).
+  B  F + certificate counterfactual loss. For each redundant training record with its verified minimal certificate C
+     (10,034 certificates, all oracle-checked; C = circuit minus candidate): the certificate-only graph (vertices of C,
+     relabelled) and C - {f} for one f drawn uniformly per epoch. By minimality, e is redundant on C and independent on
+     C - {f} for every f, so no oracle call is needed. Loss: lambda * [softplus(m - s(C, e)) + softplus(m + s(C - f, e))],
+     s = logit_red - logit_ind of the main head, m = 1, lambda = 1, averaged over these records.
+  C  F + rank-increment subset supervision: a separate head (Linear-ReLU-Linear on the candidate pair state, like the
+     main head) predicts d r(A, e) = r(A + e) - r(A) in {0, 1}, BCE, weight 1. A = random subsets of training graphs'
+     edges (keep fraction uniform in [0.2, 1.0], all n vertices kept, so size and density vary); e = an edge of the
+     graph not in A, or the candidate, or a random non-adjacent pair (half each); label by the exact oracle. A pool of
+     2 x |redundant training records| subset examples per epoch, drawn from a precomputed oracle-labelled pool of 4 per
+     record (all training records). Same number of extra examples per epoch as B (2 per redundant record).
+     Rank increment equals edge independence, so any benefit must come from the subset supervision and the shared
+     representation, not from the target's name.
+  D  B + C, ONLY if B or C is "promising" (below) and the deadline allows (decided before any test-set evaluation of D).
+  Not matched: A sees no extra examples; B's extra graphs are small (certificates, mean 8 edges, max 33 in training),
+  C's are full-size subsets. B and C are matched in count. No training certificate is larger than 33 edges, so the
+  large-certificate test cells (about 20-46 edges) are extrapolation in certificate size.
+Selection: best validation epoch on the ordinary validation split, as in F. No test set is used for any choice.
+Evaluation (new sets, seed 404, oracle-labelled, disjoint from training by signature; confirm splits not used):
+  G-in  certificate grid, A6 construction (composed K4 / W4 / W5 chain core + Laman body; n, m and block size equal
+        within a pair), block size b in {24, 36, 48} x certificate small / medium / large, 40 pairs per cell, no
+        attachments.
+  G-out the same grid with cores built from random non-K4 / non-wheel circuits (6-8 vertices each, chained by
+        2-sums to the target size): a different circuit family under the same construction.
+  Also: D4 (pair accuracy), hard_eval test (accuracy), D4L by size bin, ctx40 and blk40 (mech_sets), and certificate
+  tests on truth-redundant G-out and D4L records: s(C) > 0 (sufficiency) and s(C - f) < 0 (necessity), C = greedy
+  minimal certificate by the oracle, f random.
+Primary metric: certificate degradation = pair accuracy(small) - pair accuracy(large), mean over b, on G-in; per arm,
+  mean over 5 seeds; arm difference with 95% CI (bootstrap over base pairs within cells and over seeds).
+Criteria (per arm vs A):
+  1 degradation reduced by >= 0.10 on G-in, CI excluding 0;
+  2 D4 pair accuracy within 0.03 of A and hard_eval accuracy within 0.02 of A;
+  3 G-out degradation reduced by >= 0.05 (same direction) AND D4L 51+ pair accuracy not below A by more than 0.02;
+  4 ctx40 pair accuracy within 0.05 of A (no oracle at inference);
+  5 certificate sufficiency + necessity accuracy on G-out / D4L at least A's (reported; B is trained on this kind of
+    input in-family, so only G-out / D4L count).
+  "promising" = 1 and 2; "convincing" = 1-4 (5 reported). An improvement on G-in only is not algorithmic
+  generalization. If neither B nor C is promising: more supervision of mathematical outcomes is insufficient for this
+  architecture; no further loss variants in this project.
+Caveat fixed in advance: certificate size co-varies with circuit topology, diameter and number of components; the
+grids hold block size and family fixed, but certificate length itself is not claimed causal.
+Amendment (Dec 3, before any Experiment 8 training): the pool as specified was 95% dr = 1 (61,714 vs 2,958), so the
+rank head could be trivially accurate. Pool rebuilt class-balanced: up to 24 draws per training record (same
+sampling of A and e), keeping at most 2 examples of each class; each epoch draws 2 x |redundant records| examples,
+half dr = 0 and half dr = 1 (with replacement if a class is short). Nothing else changed.
+
+### Experiment 8 outcome (Dec 4; results/eval_experiment8.md)
+All 10 runs finished (B / C, 60 epochs, 5.6-7.3 h each). Validation (best epoch): A 0.991-0.997; B 0.953-0.997 (seed
+0 peaked at epoch 14); C 0.997-0.999. Evaluation rounds 10 for all arms.
+- A (existing F): G-in degradation +0.86 (small 0.99-1.00, large 0.09-0.24); G-out +0.88. Fourth independent set
+  showing the certificate-size effect; it holds equally for non-K4 / non-wheel circuits.
+- B (certificate counterfactual loss): criterion 1 met (G-in degradation reduced by +0.135 [+0.012, +0.255]), but
+  criterion 2 fails: D4 pair accuracy 0.98 -> 0.73 (± 0.23), hard_eval -0.02; criterion 3 fails (G-out +0.09, D4L 51+
+  0.66 -> 0.42); criterion 4 fails (ctx40 0.95 -> 0.79). Certificate sufficiency +0.05, necessity -0.03. Verdict:
+  NEITHER. Descriptive per-seed check (post-hoc): the large-certificate gains come with losses on D4 (seed 3: large
+  0.38, D4 0.52; seed 1: 0.24, 0.40); the one B seed that keeps D4 (seed 2: 0.98) has large-certificate accuracy 0.26,
+  inside A's range (0.07-0.25). The reduction is partly a drop in small-certificate accuracy (b = 24: 0.99 -> 0.86).
+  Read: a trade-off, not better reasoning.
+- C (rank-increment head): no effect on any measure: G-in reduction +0.013 [-0.078, +0.102]; D4 -0.015; G-out +0.01;
+  D4L 51+ +0.03; ctx40 +0.02; certificate tests +0.02 / +0.00. Verdict: NEITHER. The head learns its target (validation
+  of the main task unchanged) without changing the main decision.
+Pre-registered conclusion: neither arm is promising, so D is not run, and no further loss variants are tried in this
+project. Supervising mathematical outcomes (certificate counterfactuals, rank increments) does not remove the
+certificate-size failure of this architecture; the counterfactual loss moves accuracy between regimes rather than
+extending reasoning to larger certificates.
