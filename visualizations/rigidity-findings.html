@@ -1,0 +1,704 @@
+<div id="rigidity-findings">
+  <style>
+    #rigidity-findings { color: var(--foreground); --proof: var(--viz-series-1,var(--blue)); --candidate: var(--viz-series-2,var(--orange)); --error: var(--viz-series-3,var(--red)); }
+    #rigidity-findings .rf-panel { margin-top: calc(var(--font-size-base) * 1.15); }
+    #rigidity-findings .rf-caption, #rigidity-findings .rf-status { margin-top: calc(var(--font-size-base) * .35); }
+    #rigidity-findings .rf-tabs { display: flex; flex-wrap: wrap; margin-top: calc(var(--font-size-base) * .65); }
+    #rigidity-findings .rf-layout { display: grid; grid-template-columns: minmax(0,1.14fr) minmax(0,1fr); gap: calc(var(--font-size-base) * 1.45); align-items: start; }
+    #rigidity-findings .rf-layout > * { min-width: 0; }
+    #rigidity-findings .rf-stack { display: grid; gap: calc(var(--font-size-base) * .75); }
+    #rigidity-findings .rf-controls { align-items: end; margin-top: calc(var(--font-size-base) * .55); }
+    #rigidity-findings .rf-controls > label { max-width: 100%; }
+    #rigidity-findings .rf-status { min-height: 2.6em; }
+    #rigidity-findings .rf-svg { display: block; width: 100%; height: 218px; }
+    #rigidity-findings .rf-svg.rf-dense { height: 236px; }
+    #rigidity-findings .rf-svg.rf-strip { height: 127px; }
+    #rigidity-findings .rf-svg text { fill: var(--foreground); font-family: inherit; }
+    #rigidity-findings .rf-svg .rf-muted-label { fill: var(--muted-foreground); }
+    #rigidity-findings .rf-legend { display: flex; flex-wrap: wrap; gap: .5em 1.25em; margin: .15em 0 .5em; }
+    #rigidity-findings .rf-key { display: inline-flex; align-items: center; gap: .45em; }
+    #rigidity-findings .rf-swatch { width: 1.05em; height: 0; border-top: 2px solid var(--proof); }
+    #rigidity-findings .rf-swatch.rf-key-candidate { border-top-color: var(--candidate); border-top-style: dashed; }
+    #rigidity-findings .rf-swatch.rf-key-error { border-top-color: var(--error); }
+    #rigidity-findings .rf-swatch.rf-key-missed { border-top-color: var(--proof); border-top-style: dotted; }
+    #rigidity-findings .rf-swatch.rf-key-context { border-top-color: var(--muted-foreground); }
+    #rigidity-findings .rf-edge { stroke: color-mix(in srgb,var(--foreground) 40%,var(--background)); stroke-width: 1.2; }
+    #rigidity-findings .rf-quiet { stroke: color-mix(in srgb,var(--foreground) 23%,var(--background)); }
+    #rigidity-findings .rf-attached { stroke: var(--muted-foreground); stroke-width: 1.15; }
+    #rigidity-findings .rf-evidence { stroke: var(--proof); stroke-width: 2.1; }
+    #rigidity-findings .rf-query { stroke: var(--candidate); stroke-width: 2.3; stroke-dasharray: 5 4; }
+    #rigidity-findings .rf-wrong { stroke: var(--error); stroke-width: 2.25; }
+    #rigidity-findings .rf-missed { stroke: var(--proof); stroke-width: 1.6; stroke-dasharray: 2 4; opacity: .78; }
+    #rigidity-findings .rf-joint { fill: var(--background); stroke: var(--muted-foreground); stroke-width: 1.2; }
+    #rigidity-findings .rf-joint-witness { fill: var(--background); stroke: var(--proof); }
+    #rigidity-findings .rf-endpoint { fill: var(--background); stroke: var(--candidate); stroke-width: 2.35; }
+    #rigidity-findings .rf-block { fill: color-mix(in srgb,var(--proof) 9%,var(--background)); }
+    #rigidity-findings .rf-separator { stroke: var(--border); }
+    #rigidity-findings .rf-track { fill: color-mix(in srgb, var(--foreground) 8%, var(--background)); }
+    #rigidity-findings .rf-chart { min-width: 0; }
+    #rigidity-findings .rf-chart-note { margin-top: .45em; }
+    #rigidity-findings .rf-keyfacts { display: flex; flex-wrap: wrap; column-gap: 1.5em; row-gap: .4em; margin-top: .5em; }
+    #rigidity-findings .rf-keyfacts b { font-weight: 500; }
+    #rigidity-findings .rf-fallback { display: grid; gap: .75em; margin-top: 1em; }
+    #rigidity-findings .rf-fallback-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .35em .7em; align-items: center; }
+    #rigidity-findings .rf-fallback-row .progress { grid-column: 1 / -1; }
+    #rigidity-findings .rf-intro { max-width: 73ch; margin-top: calc(var(--font-size-base) * .45); }
+    #rigidity-findings .rf-guide { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: calc(var(--font-size-base) * 1.15); margin-top: calc(var(--font-size-base) * 1.25); padding-top: calc(var(--font-size-base) * .75); border-top: 1px solid var(--border); }
+    #rigidity-findings .rf-guide[hidden] { display: none; }
+    #rigidity-findings .rf-guide p { margin-top: calc(var(--font-size-base) * .3); }
+    #rigidity-findings .rf-guide strong, #rigidity-findings .rf-intro strong { font-weight: 500; }
+    #rigidity-findings .rf-results { margin-top: calc(var(--font-size-base) * 1.1); }
+    #rigidity-findings .rf-results p, #rigidity-findings .rf-results .table-responsive { margin-top: calc(var(--font-size-base) * .35); }
+    #rigidity-findings .rf-findings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: calc(var(--font-size-base) * 1.1); }
+    #rigidity-findings .rf-chapter { max-width: 72ch; margin-bottom: calc(var(--font-size-base) * 1.1); }
+    #rigidity-findings .rf-chapter h2 { margin-bottom: calc(var(--font-size-base) * .35); }
+    #rigidity-findings .rf-chapter p + p, #rigidity-findings .rf-findings p { margin-top: calc(var(--font-size-base) * .35); }
+    #rigidity-findings .rf-chapter-end, #rigidity-findings .rf-detail { margin-top: calc(var(--font-size-base) * 1.25); padding-top: calc(var(--font-size-base) * .75); border-top: 1px solid var(--border); }
+    #rigidity-findings .rf-detail > :first-child + * { margin-top: calc(var(--font-size-base) * .8); }
+    #rigidity-findings .rf-detail > summary { color: var(--foreground); font-weight: 500; }
+    #rigidity-findings .rf-sequence { display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(var(--font-size-base) * .5); }
+    @media(max-width: 760px) { #rigidity-findings .rf-guide { grid-template-columns: minmax(0,1fr); gap: calc(var(--font-size-base) * .75); } }
+    @media(max-width: 650px) { #rigidity-findings .rf-layout, #rigidity-findings .rf-findings { grid-template-columns: minmax(0,1fr); } #rigidity-findings .rf-svg { height: 194px; } #rigidity-findings .rf-svg.rf-dense { height: 194px; } }
+  </style>
+  <h1>Can a graph neural network tell which bars matter?</h1>
+  <p class="rf-intro">One question runs through the project. Given a frame and one proposed bar, can a model tell whether the bar adds a constraint and point to the bars that justify its answer?</p>
+  <div class="nav nav-pills rf-tabs" role="tablist" aria-label="Walkthrough chapters">
+    <button class="nav-link active" id="rf-tab-start" role="tab" aria-controls="rf-start" aria-selected="true" type="button">Start here</button>
+    <button class="nav-link" id="rf-tab-early" role="tab" aria-controls="rf-early" aria-selected="false" type="button">Early results</button>
+    <button class="nav-link" id="rf-tab-context" role="tab" aria-controls="rf-context" aria-selected="false" type="button">Extra bars</button>
+    <button class="nav-link" id="rf-tab-growth" role="tab" aria-controls="rf-growth" aria-selected="false" type="button">Longer proofs</button>
+    <button class="nav-link" id="rf-tab-proof" role="tab" aria-controls="rf-proof" aria-selected="false" type="button">Explanations</button>
+    <button class="nav-link" id="rf-tab-discoveries" role="tab" aria-controls="rf-discoveries" aria-selected="false" type="button">Key discoveries</button>
+  </div>
+  <section class="rf-panel" id="rf-start" role="tabpanel" aria-labelledby="rf-tab-start">
+    <div class="rf-chapter">
+      <h2>Would this frame need the dashed bar?</h2>
+      <p>Think of stiff bars connected by pins. The bars keep their lengths, and the pins let them rotate. The dashed line is a bar we might add between the two marked joints.</p>
+    </div>
+    <div class="rf-layout">
+      <div>
+        <div class="viz-controls" role="group" aria-label="Change the four-joint frame">
+          <button type="button" class="btn" data-frame="open" aria-pressed="true">Unbraced frame</button>
+          <button type="button" class="btn" data-frame="flex" aria-pressed="false">Flex it</button>
+          <button type="button" class="btn" data-frame="brace" aria-pressed="false">Add the brace</button>
+        </div>
+        <svg class="rf-svg" id="rf-frame-svg" role="img" aria-label="A four-bar frame with an optional brace and a proposed bar between joints u and v"></svg>
+        <div class="rf-legend text-small"><span class="rf-key"><span class="rf-swatch rf-key-context"></span>Existing bars</span><span class="rf-key"><span class="rf-swatch"></span>Optional brace</span><span class="rf-key"><span class="rf-swatch rf-key-candidate"></span>Proposed bar</span></div>
+        <p class="rf-status" id="rf-frame-status" aria-live="polite">Independent. The frame can flex and change the dashed distance.</p>
+      </div>
+      <div class="rf-stack">
+        <div><h3>If the distance can change</h3><p>Try <strong>Flex it</strong>. The dashed line changes length while all four solid bars keep theirs. Adding the dashed bar would stop that motion, so we call it <strong>independent</strong>.</p></div>
+        <div><h3>If the distance is already fixed</h3><p>Try <strong>Add the brace</strong>. The brace makes two triangles that share a side. They hold the dashed distance fixed, so the dashed bar is <strong>redundant</strong>. Those five solid bars are a <strong>witness</strong>, a set of bars that proves the answer.</p></div>
+        <div><h3>What the model sees</h3><p>A graph neural network (GNN) gets the list of joints and bars and the two marked endpoints. It learns to pass information between neighboring joints, then predicts one of the two labels. An exact rigidity check supplies the correct answer.</p></div>
+      </div>
+    </div>
+    <nav class="rf-chapter-end rf-sequence" aria-label="Chapter navigation"></nav>
+  </section>
+  <section class="rf-panel" id="rf-early" role="tabpanel" aria-labelledby="rf-tab-early" hidden>
+    <div class="rf-chapter">
+      <h2>The model was very good on small frames</h2>
+      <p>We trained on frames with 6–10 joints, then tested on separate frames. Each original frame had examples of both labels. A model looking only at the size of the whole frame would see the same number of joints and bars for both answers.</p>
+    </div>
+    <div class="rf-layout">
+      <div>
+        <h3>What happened when we made the test harder?</h3>
+        <div class="table-responsive">
+          <table class="table table-sm" aria-label="Early held-out accuracy for the feature baseline and message-passing model">
+            <thead><tr><th scope="col">Test</th><th scope="col" class="text-end">Simple features</th><th scope="col" class="text-end">GNN</th></tr></thead>
+            <tbody class="tabular-nums">
+              <tr><th scope="row">Original test, 6–10 joints</th><td class="text-end">77%</td><td class="text-end">100%</td></tr>
+              <tr><th scope="row">Small matched examples, 8–9 joints</th><td class="text-end">41%</td><td class="text-end">100%</td></tr>
+              <tr><th scope="row">New chain examples, 14–16 joints</th><td class="text-end">50%</td><td class="text-end">69%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-small text-muted">Accuracy per proposed bar, averaged across three seeds. The middle row excludes two examples whose base matched a training graph. It has 24 examples after that exclusion.</p>
+      </div>
+      <div class="rf-stack">
+        <div><h3>What the GNN learned early</h3><p>The simple baseline used summaries such as how many neighbors the marked joints share. It struggled on the small matched set, while the GNN still answered every query correctly. This was an encouraging first result, and the small set left open how far it would generalize.</p></div>
+        <div><h3>One rule it mostly followed</h3><p>Once a set of bars fixes a distance, adding more bars cannot free it. A later mask-trained GNN contradicted this rule in just <strong>0.2%</strong> of trials adding six bars. That same model changed its answer in <strong>25.6%</strong> of trials adding a large piece at just one joint, even though the true answer stays the same. The next chapter shows why.</p></div>
+      </div>
+    </div>
+    <nav class="rf-chapter-end rf-sequence" aria-label="Chapter navigation"></nav>
+  </section>
+  <section class="rf-panel" id="rf-context" role="tabpanel" aria-labelledby="rf-tab-context" hidden>
+    <div class="rf-chapter">
+      <h2>Some extra bars can be removed exactly</h2>
+      <p>Start with the same braced frame. Add a second piece that meets it at only one joint. That piece can rotate around the pin and adds no constraint between the marked joints. The correct answer stays the same. We can enforce that rule by giving the GNN only the part of the frame that matters for this query.</p>
+    </div>
+    <div class="rf-layout">
+      <div>
+        <h3>Try an attachment at one joint</h3>
+        <div class="viz-controls rf-controls" role="group" aria-label="Add or remove attachments">
+          <button type="button" class="btn" data-context="0" aria-pressed="true">Original</button>
+          <button type="button" class="btn" data-context="1" aria-pressed="false">Add at one joint</button>
+          <button type="button" class="btn" data-context="2" aria-pressed="false">Keep candidate block</button>
+        </div>
+        <svg class="rf-svg" id="rf-context-svg" role="img" aria-label="Schematic of a redundant candidate and irrelevant bars attached at a cut joint"></svg>
+        <div class="rf-legend text-small"><span class="rf-key"><span class="rf-swatch"></span>Candidate block</span><span class="rf-key"><span class="rf-swatch rf-key-context"></span>Attachment</span><span class="rf-key"><span class="rf-swatch rf-key-candidate"></span>Proposed bar</span></div>
+        <p class="rf-status" id="rf-context-status" aria-live="polite">Exact label: redundant</p>
+      </div>
+      <div class="rf-chart" data-viz-composition>
+        <h3>Does removing the attachment help the GNN?</h3>
+        <p class="rf-caption text-small text-muted">Experiment 6 · clean padded pairs · both labels must be right</p>
+        <div data-viz-container></div>
+        <p class="rf-chart-note text-small">Exact localization produced identical candidate-block inputs on all 5,556 pairs that shared a block.</p>
+        <script type="application/json" data-viz-chart data-config="context">{"id":"context","title":"Pair accuracy as irrelevant bars are added","showHeader":false,"height":264,"columns":["Graph condition","MPNN","MPNN with localization","Pair-state with padding training"],"rows":[["Shallow",0.99,0.96,0.97],["≈30",0.77,0.98,0.97],["≈36",0.54,0.96,0.94],["≈42",0.4,0.96,0.92],["≈48",0.3,0.96,0.9]],"spec":{"type":"line","x":"Graph condition","y":["MPNN","MPNN with localization","Pair-state with padding training"],"yLabel":"Pair accuracy","yDomain":[0,1],"showValues":false,"valueFormat":{"style":"percent","maximumFractionDigits":1},"xLabel":"Joints after padding"}}</script>
+      </div>
+    </div>
+    <div class="rf-guide" aria-label="How to read Extra context">
+      <div><h3>What the controls do</h3><p>Choose <strong>Add at one joint</strong> to attach a cluster of bars to the right-hand joint. That cluster can move around the shared joint without adding a constraint between the two marked endpoints. <strong>Keep candidate block</strong> removes it. The candidate block is the largest region containing both endpoints that stays connected when any one of its joints is removed.</p></div>
+      <div><h3>What the chart measures</h3><p>Each test pair contains one redundant query and one independent query. <strong>Pair accuracy</strong> counts the pair only when both labels are right. Near 48 joints, the MPNN goes from <strong>30% to 96%</strong> when we give the same model only the candidate block. The pair-state model trained on padded graphs reaches 90%.</p></div>
+      <div><h3>Why it matters</h3><p>We can remove this kind of growth exactly. All 5,556 padded/source pairs sharing a candidate block produced equivalent block inputs. The lemma guarantees the rigidity answer survives localization, so the improvement comes from removing distracting input.</p></div>
+    </div>
+    <nav class="rf-chapter-end rf-sequence" aria-label="Chapter navigation"></nav>
+  </section>
+  <section class="rf-panel" id="rf-growth" role="tabpanel" aria-labelledby="rf-tab-growth" hidden>
+    <div class="rf-chapter">
+      <h2>What if the added bars are part of the proof?</h2>
+      <p>This is the harder kind of growth. We made two versions with the same number of joints and bars. In one, the answer needs only 15 bars. In the other, it needs 47. The extra evidence falls inside the same part of the frame, where removing it would change the answer.</p>
+    </div>
+    <div class="rf-layout">
+      <div>
+        <h3>Compare the two 32-joint frames</h3>
+        <div class="viz-controls rf-controls" role="group" aria-label="Extension placement">
+          <button class="btn" type="button" data-growth="other" aria-pressed="true">Outside the proof</button>
+          <button class="btn" type="button" data-growth="witness" aria-pressed="false">Inside the proof</button>
+        </div>
+        <svg class="rf-svg rf-dense" id="rf-growth-svg" role="img" aria-label="A real 32-joint graph with the extension highlighted if it appears in the exact proof"></svg>
+        <div class="rf-legend text-small"><span class="rf-key"><span class="rf-swatch"></span>Bars in the proof</span><span class="rf-key"><span class="rf-swatch rf-key-context"></span>Other bars</span><span class="rf-key"><span class="rf-swatch rf-key-candidate"></span>Proposed bar</span></div>
+        <p id="rf-growth-status" class="rf-status tabular-nums" aria-live="polite"></p>
+      </div>
+      <div class="rf-chart" data-viz-composition>
+        <h3>Can the GNN answer both versions correctly?</h3>
+        <p class="rf-caption text-small text-muted">Pair-state F · 128 matched bases · 32 joints, 60 bars · diamond and wheel extensions</p>
+        <div data-viz-container></div>
+        <script type="application/json" data-viz-chart data-config="growth">{"id":"growth","title":"Extension location and performance","showHeader":false,"height":264,"columns":["Extension","Correct order","Both labels right"],"rows":[["Outside proof",0.9890625,0.7828125],["Inside proof",0.8515625,0.0921875]],"spec":{"type":"bar","x":"Extension","y":["Correct order","Both labels right"],"yLabel":"Share of pairs","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":1}}}</script>
+        <p class="rf-chart-note text-small">On the separate larger-counterexample set, F’s pair accuracy was 94%, 82%, and 66% across the ≤34, 35–50, and 51+ bins.</p>
+      </div>
+    </div>
+    <div class="rf-guide" aria-label="How to read Longer proofs">
+      <div><h3>What moves in the graph</h3><p>Switch from <strong>Outside the proof</strong> to <strong>Inside the proof</strong>. The added chain is inside the candidate block in both examples. When it becomes part of the dependency, the highlighted witness grows from <strong>15 to 47 bars</strong>. Both graphs still have 32 joints and 60 bars.</p></div>
+      <div><h3>What the chart measures</h3><p>The chart aggregates 128 matched bases. For each placement, one query is redundant and a matched edit makes its partner independent. Pair-state F gets both labels right on <strong>78% → 9%</strong> of pairs as the extension enters the proof. It still gives the redundant member the higher score on about <strong>85%</strong> of long-proof pairs.</p></div>
+      <div><h3>Why it matters</h3><p>Graph size, bar count, and degree profiles were matched. The score can still pick up part of the dependency while the decision fails. The placement also changes which bars must work together, so the result describes these proof extensions in particular.</p></div>
+    </div>
+    <details class="rf-detail" id="rf-scores">
+      <summary>See how the scores separate from the answers at 48 joints</summary>
+<p class="rf-intro">A controlled follow-up changes which bars connect while holding the marked joints, their neighbors, the number of bars and each joint’s degree fixed. It also matches the number of independent constraints in the starting frame.</p>
+    <div class="rf-layout">
+      <div>
+        <h2>Two scores, one decision threshold</h2>
+        <div class="viz-controls rf-controls">
+          <label class="form-label" for="rf-model">Frozen model
+            <select id="rf-model" class="form-select"><option value="MPNN">MPNN</option><option value="F+rank">Pair-state + rank loss</option><option value="F">Pair-state F</option></select>
+          </label>
+          <label class="form-label" for="rf-size">Example size
+            <select id="rf-size" class="form-select"><option value="16">16 joints</option><option value="32">32 joints</option><option value="48" selected>48 joints</option></select>
+          </label>
+        </div>
+        <svg class="rf-svg rf-strip" id="rf-score-svg" role="img" aria-label="Redundancy scores on a matched pair, relative to the original decision threshold"></svg>
+        <p id="rf-score-status" class="rf-status tabular-nums" aria-live="polite"></p>
+        <p class="text-small text-muted">One audited pair per size · checkpoint seed 0 · original heads</p>
+      </div>
+      <div class="rf-chart" data-viz-composition data-chart-control="rf-model" data-chart-prefix="scores">
+        <h2>Ordering can survive a bad decision</h2>
+        <p class="rf-caption text-small text-muted">Experiment 10 · 24 pairs per size · same counts, degrees and base rank · degrees ≥3 away from endpoints</p>
+        <div data-viz-container></div>
+        <script type="application/json" data-viz-chart data-config="scores-MPNN">{"id":"scores-MPNN","title":"MPNN ordering and decision accuracy across sizes","showHeader":false,"height":264,"columns":["Joints","Correct order","Both labels right"],"rows":[[16,1.0,0.875],[32,0.95,0.3],[48,0.8833333333333333,0.19166666666666668]],"spec":{"type":"bar","x":"Joints","y":["Correct order","Both labels right"],"yLabel":"Share of pairs","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":1},"xLabel":"Joints"}}</script>
+        <script type="application/json" data-viz-chart data-config="scores-F+rank">{"id":"scores-F+rank","title":"F+rank ordering and decision accuracy across sizes","showHeader":false,"height":264,"columns":["Joints","Correct order","Both labels right"],"rows":[[16,1.0,0.975],[32,0.65,0.041666666666666664],[48,0.6666666666666666,0.025]],"spec":{"type":"bar","x":"Joints","y":["Correct order","Both labels right"],"yLabel":"Share of pairs","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":1},"xLabel":"Joints"}}</script>
+        <script type="application/json" data-viz-chart data-config="scores-F">{"id":"scores-F","title":"F ordering and decision accuracy across sizes","showHeader":false,"height":264,"columns":["Joints","Correct order","Both labels right"],"rows":[[16,1.0,0.9083333333333333],[32,0.6583333333333333,0.025],[48,0.5833333333333334,0.016666666666666666]],"spec":{"type":"bar","x":"Joints","y":["Correct order","Both labels right"],"yLabel":"Share of pairs","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":1},"xLabel":"Joints"}}</script>
+        <p class="rf-chart-note text-small">Ordering asks which graph scores higher. Pair accuracy asks whether both scores fall on the correct side of zero.</p>
+      </div>
+    </div>
+    <div class="rf-guide" aria-label="How to read Ranking and decisions">
+      <div><h3>How to read the two dots</h3><p>The <strong>redundancy score</strong> is the difference between the model’s two class scores. Above zero predicts redundant. At or below zero predicts independent. In the 48-joint MPNN example, <strong>+8.34</strong> belongs to the truly redundant query and <strong>+3.83</strong> to the independent one. The order is right, but both dots are on the redundant side.</p></div>
+      <div><h3>What the chart measures</h3><p>In the 48-joint test set, the MPNN orders <strong>88%</strong> correctly and gets both labels right in <strong>19%</strong> of pairs. The pair-state model with rank loss gets about <strong>67% and 3%</strong>, respectively. The matched edits hold the candidate, degree pattern, and <strong>base rank</strong>—the number of independent constraints in the existing bars—fixed.</p></div>
+      <div><h3>Why it matters</h3><p>Relative scores show that the model reacts to which bars are changed, even after those basic clues are matched. To turn that signal into a correct decision, both examples still need to land on the right side of zero. Change the model to see that two heads can make opposite errors on the same pair.</p></div>
+    </div>
+    </details>
+    <details class="rf-detail" id="rf-limits">
+      <summary>See the counting shortcut and a mathematical limit of message passing</summary>
+    <div class="rf-layout">
+      <div>
+        <h2>A limitation of standard message passing</h2>
+        <div class="viz-controls rf-controls" role="group" aria-label="Wheel or hinged wheels">
+          <button class="btn" type="button" data-wheel="wheel" aria-pressed="true">One wheel</button>
+          <button class="btn" type="button" data-wheel="hinge" aria-pressed="false">Two hinged wheels</button>
+          <button class="btn" type="button" data-wheel="ear" aria-pressed="false">Block-count counterexample</button>
+        </div>
+        <svg class="rf-svg" id="rf-wheel-svg" role="img" aria-label="A wheel and two hinged wheels have the same marked 1-WL signature but different rigidity labels"></svg>
+        <div class="rf-legend text-small"><span class="rf-key"><span class="rf-swatch rf-key-candidate"></span>Proposed bar</span></div>
+        <p id="rf-wheel-status" class="rf-status" aria-live="polite"></p>
+        <p class="text-small text-muted" id="rf-limits-note">Same endpoint-marked 1-WL signature for the wheel and the two hinged wheels.</p>
+      </div>
+      <div class="rf-chart" data-viz-composition>
+        <h2>A shortcut exposed by counterexamples</h2>
+        <p class="rf-caption text-small text-muted">Localized MPNN · pair accuracy by test set</p>
+        <div data-viz-container></div>
+        <script type="application/json" data-viz-chart data-config="limits">{"id":"limits","title":"Localized MPNN accuracy across benchmarks","showHeader":false,"height":264,"columns":["Benchmark","Pair accuracy"],"rows":[["Deep chains",0.92],["Deep trees",0.96],["D4 counterexamples",0.13]],"spec":{"type":"bar","x":"Benchmark","y":"Pair accuracy","yLabel":"Pair accuracy","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":1}}}</script>
+        <p class="rf-chart-note text-small">In D4, opposite labels occur on the same graph and block. The block has the same edge count for both queries.</p>
+      </div>
+    </div>
+    <div class="rf-guide" aria-label="How to read Structural limits">
+      <div><h3>Why the wheel toggle changes the answer</h3><p>In one wheel, the spokes and rim already constrain both marked joints. With two wheels meeting at the hub, the wheels can rotate relative to each other. The dashed bar then constrains that motion, so it is independent.</p></div>
+      <div><h3>What 1-WL can see</h3><p><strong>1-WL</strong> is a test that updates a joint’s description from its neighbors’ descriptions, starting with the marked endpoints. The wheel pair gives identical summaries at every round. A standard message-passing GNN bounded by this test has the same representation for both and must give the same answer.</p></div>
+      <div><h3>Why a good benchmark score can mislead</h3><p>The <strong>Block-count counterexample</strong> fits the expected bar count, but its extra bar is concentrated in the four-joint cluster and the outer path still moves. The localized MPNN gets <strong>92–96%</strong> on deep chains and trees, where counting works, and <strong>13%</strong> on D4, where opposite answers share the same block count.</p></div>
+    </div>
+    </details>
+    <nav class="rf-chapter-end rf-sequence" aria-label="Chapter navigation"></nav>
+  </section>
+  <section class="rf-panel" id="rf-proof" role="tabpanel" aria-labelledby="rf-tab-proof" hidden>
+    <div class="rf-chapter">
+      <h2>Can the model point to bars that prove its answer?</h2>
+      <p>We asked two questions about every explanation. <strong>Faithfulness</strong> asks whether the GNN keeps its answer when it sees only the highlighted bars. <strong>Validity</strong> asks whether those bars actually fix the dashed distance. The exact rigidity check, which we call the <strong>oracle</strong>, grades validity.</p>
+    </div>
+    <div class="rf-layout">
+      <div class="rf-chart" data-viz-composition data-chart-control="rf-explainer-set" data-chart-prefix="compare">
+        <h3>EdgeGrad compared with the other explainers</h3>
+        <div class="viz-controls rf-controls">
+          <label class="form-label" for="rf-explainer-set">Test set
+            <select id="rf-explainer-set" class="form-select"><option value="hard">Hard set</option><option value="shallow">Shallow proofs</option><option value="deep">Deep proofs</option><option value="counter">Same-block counterexamples</option><option value="large">Larger counterexamples</option></select>
+          </label>
+        </div>
+        <div data-viz-container></div>
+        <script type="application/json" data-viz-chart data-config="compare-hard">{"id":"compare-hard","title":"Valid explanations on the hard set","showHeader":false,"height":228,"columns":["Method","Valid proof"],"rows":[["EdgeGrad",0.50],["GNNExplainer",0],["PGExplainer",0.01]],"spec":{"type":"bar","x":"Method","y":"Valid proof","yLabel":"Valid proofs","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":0}}}</script>
+        <script type="application/json" data-viz-chart data-config="compare-shallow">{"id":"compare-shallow","title":"Valid explanations on D1 shallow","showHeader":false,"height":228,"columns":["Method","Valid proof"],"rows":[["EdgeGrad",0.52],["GNNExplainer",0],["PGExplainer",0]],"spec":{"type":"bar","x":"Method","y":"Valid proof","yLabel":"Valid proofs","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":0}}}</script>
+        <script type="application/json" data-viz-chart data-config="compare-deep">{"id":"compare-deep","title":"Valid explanations on deep v2","showHeader":false,"height":228,"columns":["Method","Valid proof"],"rows":[["EdgeGrad",0.15],["GNNExplainer",0],["PGExplainer",0]],"spec":{"type":"bar","x":"Method","y":"Valid proof","yLabel":"Valid proofs","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":0}}}</script>
+        <script type="application/json" data-viz-chart data-config="compare-counter">{"id":"compare-counter","title":"Valid explanations on D4","showHeader":false,"height":228,"columns":["Method","Valid proof"],"rows":[["EdgeGrad",0.44],["GNNExplainer",0],["PGExplainer",0.02]],"spec":{"type":"bar","x":"Method","y":"Valid proof","yLabel":"Valid proofs","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":0}}}</script>
+        <script type="application/json" data-viz-chart data-config="compare-large">{"id":"compare-large","title":"Valid explanations on D4L","showHeader":false,"height":228,"columns":["Method","Valid proof"],"rows":[["EdgeGrad",0.09],["GNNExplainer",0],["PGExplainer",0]],"spec":{"type":"bar","x":"Method","y":"Valid proof","yLabel":"Valid proofs","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":0}}}</script>
+        <p class="rf-chart-note text-small" id="rf-explainer-result" aria-live="polite">On the hard set, EdgeGrad found a valid proof half the time. The other methods rarely did.</p>
+        <p class="rf-caption text-small text-muted">Experiment 7. Same mask-trained GNN, three seeds. Up to 120 truly redundant queries per set, grading the ones the model called redundant. All three methods get the same number of bars to pick, set by the size of an exact witness.</p>
+      </div>
+      <div class="rf-stack">
+        <div><h3>How each method picks bars</h3><p><strong>EdgeGrad</strong> ranks bars by how much a tiny increase in their message weight would support the prediction. <strong>GNNExplainer</strong> searches for a small set on each graph. <strong>PGExplainer</strong> trains a separate network to choose the bars.</p></div>
+        <div><h3>What the oracle supplied</h3><p>It told each method <em>how many</em> bars to pick, and then checked which selections proved redundancy. Each method picked its own bars. In the hybrid version, the exact solver itself finds the proof. That is where the hybrid gets its guarantee.</p></div>
+        <div><h3>Where ranking helps</h3><p>In a separate pilot with no supplied proof size, a complete witness appeared within the first <strong>37%</strong> of EdgeGrad’s ranking on small graphs with several possible proofs. On 48-joint graphs it took <strong>94%</strong>. This measured how early evidence appears in the ranking. We have yet to measure a speedup.</p></div>
+      </div>
+    </div>
+    <details class="rf-detail" id="rf-proof-demo">
+      <summary>See exactly which bars the deletion test missed</summary>
+    <div class="rf-layout">
+      <div>
+        <h3>Compare the selection to the proof</h3>
+        <div class="viz-controls rf-controls">
+          <label class="form-label" for="rf-proof-length">Example
+            <select id="rf-proof-length" class="form-select"><option value="other">Short proof</option><option value="witness">Long proof</option></select>
+          </label>
+          <label class="form-label" for="rf-proof-mode">Edges to highlight
+            <select id="rf-proof-mode" class="form-select"><option value="compare">Compare</option><option value="selected">Model selection</option><option value="oracle">Verified witness</option></select>
+          </label>
+        </div>
+        <svg class="rf-svg rf-dense" id="rf-proof-svg" role="img" aria-label="Verified witness compared with bars ranked highest by the model’s response to edge deletion"></svg>
+        <div class="rf-legend text-small" id="rf-proof-legend"><span class="rf-key"><span class="rf-swatch"></span>Correctly selected</span><span class="rf-key"><span class="rf-swatch rf-key-missed"></span>Missed proof bar</span><span class="rf-key"><span class="rf-swatch rf-key-error"></span>Extra selected bar</span><span class="rf-key"><span class="rf-swatch rf-key-candidate"></span>Proposed bar</span></div>
+        <p id="rf-proof-status" class="rf-status tabular-nums" aria-live="polite"></p>
+        <p class="text-small text-muted">Pair-state model F, seed 0. We actually delete one bar at a time and rerun the model to rank the bars. This example uses a different model and method from the EdgeGrad comparison above.</p>
+      </div>
+      <div class="rf-chart" data-viz-composition data-chart-control="rf-explanation-result" data-chart-prefix="proof">
+        <h3>More tests of explanation quality</h3>
+        <div class="viz-controls rf-controls">
+          <label class="form-label" for="rf-explanation-result">Experiment
+            <select class="form-select" id="rf-explanation-result"><option value="recovery">Edge deletion</option><option value="posthoc">Early faithfulness test</option><option value="bottleneck">Predicting from selected bars</option></select>
+          </label>
+        </div>
+        <p class="rf-caption text-small text-muted" id="rf-explanation-caption">Pair-state F · 24 paired diamond bases · five seeds · exact witness-size budget</p>
+        <div data-viz-container></div>
+        <script type="application/json" data-viz-chart data-config="proof-recovery">{"id":"proof-recovery","title":"Complete proof recovery","showHeader":false,"height":240,"columns":["Witness size","Complete proof"],"rows":[["Short proof",0.8833333333333333],["Long proof",0.0]],"spec":{"type":"bar","x":"Witness size","y":"Complete proof","yLabel":"Complete proof recovery","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":1}}}</script>
+        <script type="application/json" data-viz-chart data-config="proof-posthoc">{"id":"proof-posthoc","title":"Model faithfulness and proof validity","showHeader":false,"height":240,"columns":["Subset","Keeps model prediction","Contains valid proof"],"rows":[["GNNExplainer",0.401,0.019],["PGExplainer",0.30,0.019],["Random mask",0.306,0],["Oracle witness",0.994,0.994]],"spec":{"type":"bar","x":"Subset","y":["Keeps model prediction","Contains valid proof"],"yLabel":"Share of predicted-redundant cases","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":1}}}</script>
+        <script type="application/json" data-viz-chart data-config="proof-bottleneck">{"id":"proof-bottleneck","title":"Decision accuracy and witness validity","showHeader":false,"height":240,"columns":["Test set","Decision accuracy","Valid witness, conditional"],"rows":[["hard_eval",0.91,0.86],["Deep v2",0.57,0.16],["D4",0.58,0.99],["D4L",0.47,0.89]],"spec":{"type":"bar","x":"Test set","y":["Decision accuracy","Valid witness, conditional"],"yLabel":"Rate","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":1}}}</script>
+        <p class="rf-chart-note text-small" id="rf-explanation-note">Complete recovery requires every proof bar. The left view shows one matched diamond example.</p>
+      </div>
+    </div>
+    <div class="rf-guide" aria-label="How to read the explanation graph">
+      <div><h3>How we select the bars</h3><p>We delete each bar once and measure how far the model’s redundancy score falls. The highest-ranked bars become the model’s selection. We give it the exact number of bars in the verified witness as a <strong>budget</strong>, so this example tests whether it can pick the right bars when it knows how many to pick.</p></div>
+      <div><h3>What the colors tell you</h3><p>In <strong>Compare</strong>, solid blue bars were correctly selected, dotted blue bars belonged to the proof and were missed, and red bars were extra selections. This checkpoint found all <strong>15 of 15</strong> bars in the short example. In the long example it found <strong>40 of 47</strong> and filled the seven remaining spots with bars outside the proof.</p></div>
+      <div><h3>Why a nearly complete proof can fail</h3><p>The verified witness is minimal. Every bar in it is necessary for that proof. On this pair the model’s short selection proves the answer, but its long selection falls short. Partial overlap with a proof can look convincing even when it leaves the mathematical claim unverified.</p></div>
+    </div>
+    <div class="rf-guide" id="rf-guide-explanation-recovery" aria-label="How to read Edge deletion results">
+      <div><h3>What counts as success</h3><p><strong>Complete proof recovery</strong> requires selecting the entire verified witness at its true size. The chart averages across five seeds on 24 matched diamond bases. The graph on the left is one example from those bases.</p></div>
+      <div><h3>What happened</h3><p>The model recovered the full witness in <strong>88% of short-proof cases and 0% of long-proof cases</strong>. Both cases use the same ranking method and a budget that matches each proof’s size.</p></div>
+      <div><h3>Why it matters</h3><p>Recognizing some decisive bars is easier than assembling all the evidence needed for a checkable explanation. The longer proofs expose that gap.</p></div>
+    </div>
+    <div class="rf-guide" id="rf-guide-explanation-posthoc" aria-label="How to read Post-hoc mask results" hidden>
+      <div><h3>What the two bars mean</h3><p>A <strong>post-hoc mask</strong> is a subset picked after the model makes its prediction. The faithfulness bar measures whether the model still says redundant using only that subset. The validity bar measures whether the subset really proves redundancy.</p></div>
+      <div><h3>What happened</h3><p>On the decoy graphs, GNNExplainer kept the MPNN’s prediction in <strong>40.1%</strong> of the cases it predicted redundant. Its subset was a valid witness in only <strong>1.9%</strong>. The oracle supplies a verified witness whenever the candidate really is redundant.</p></div>
+      <div><h3>Why it matters</h3><p>Agreement with the model and agreement with the rigidity rule measure different things. A mask can preserve the answer while omitting necessary restraints.</p></div>
+    </div>
+    <div class="rf-guide" id="rf-guide-explanation-bottleneck" aria-label="How to read Certificate bottleneck results" hidden>
+      <div><h3>What the bottleneck does</h3><p>A <strong>certificate bottleneck</strong> picks bars first and makes its prediction from the selected subgraph. Training showed it examples of valid witnesses. The accuracy bar covers all predictions. The validity bar covers sampled true redundant cases that the model called redundant.</p></div>
+      <div><h3>What happened</h3><p>On <strong>hard_eval</strong>, the model reached 91% accuracy and 86% conditional witness validity. On the larger D4L counterexamples, overall accuracy dropped to <strong>47%</strong>. Validity was still 89% in the narrower slice, while the model got only <strong>13%</strong> of independent queries right.</p></div>
+      <div><h3>Why it matters</h3><p>The model can supply good evidence on the redundant cases it gets right and still make many false redundancy calls. We need per-class accuracy alongside certificate validity to see both behaviors.</p></div>
+    </div>
+    </details>
+    <details class="rf-detail" id="rf-edgegrad">
+      <summary>See the search pilot, proof injection, and the oracle’s roles</summary>
+    <div class="rf-results">
+      <div>
+        <h3>How early did a complete proof appear in the ranking?</h3>
+        <div class="table-responsive">
+          <table class="table table-sm" aria-label="Mean percentage of bars needed for the first valid prefix in the frozen pilot">
+            <thead><tr><th scope="col">Test set</th><th scope="col" class="text-end">EdgeGrad</th><th scope="col" class="text-end">Edge ID</th><th scope="col" class="text-end">Random</th></tr></thead>
+            <tbody class="tabular-nums">
+              <tr><th scope="row">Multiple witnesses</th><td class="text-end"><strong>37%</strong></td><td class="text-end">85%</td><td class="text-end">86%</td></tr>
+              <tr><th scope="row">Symmetric witnesses</th><td class="text-end"><strong>66%</strong></td><td class="text-end">75%</td><td class="text-end">82%</td></tr>
+              <tr><th scope="row">48-joint matched edits</th><td class="text-end"><strong>94%</strong></td><td class="text-end">100%</td><td class="text-end">100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-small text-muted">Frozen pilot · 288 graphs · three mask-trained MPNN seeds · averages on true redundant queries. Lower means the exact check found a proof earlier. The ranking uses the graph and the candidate. The check measures the first proof-containing prefix.</p>
+        <p>At the fixed 75% budget, EdgeGrad reached 100%, 60%, and 0% validity across the three rows. On the 48-joint cases, the proof alone uses 81 of 92 bars, so a 75% budget cannot fit it.</p>
+      </div>
+    </div>
+    <div class="rf-guide" aria-label="Roles of the oracle">
+      <div><h3>Labels and training</h3><p>The <strong>oracle</strong> applies the mathematical rigidity test. It checks whether adding the candidate increases the number of independent constraints. It supplies labels, and some runs also learn from oracle-derived rank or witness targets.</p></div>
+      <div><h3>Test setup and grading</h3><p>In the raw EdgeGrad comparison, the witness size sets the test budget and the oracle grades the model’s selected bars. The forward pass uses the graph and marked endpoints. In the separate <strong>proof injection</strong> diagnostic the model really does see the true witness. On 24 matched bases, the rank-trained model called every true long witness independent when shown the witness at the original graph size. It recognized almost all short witnesses under the same test.</p></div>
+      <div><h3>Verification at prediction time</h3><p>In the hybrid, the exact solver finds the proof and guarantees its validity. Earlier runs reported 99–100% valid <em>and</em> faithful explanations on selected masked-model families. <strong>Faithful</strong> means that the GNN keeps its prediction on the proof alone. That agreement has to be tested separately.</p></div>
+    </div>
+    <div class="rf-results">
+      <h3>Where we would use EdgeGrad</h3>
+      <p class="rf-intro">Show which bars EdgeGrad ranks highly, what the exact evidence proves, and whether the GNN keeps its prediction on that evidence. When a redundant query has several proofs, EdgeGrad can prioritize the search. An unsuccessful partial search still needs the full exact decision. For an independent query, show a basis of the original bars that can accept the proposed bar.</p>
+      <p class="rf-intro">In this pilot, full exact extraction verified all 288 queries regardless of edge order. Among the correct GNN redundancy calls, the extracted proof preserved the call in 100% of the two small-graph cohorts and 98.5% of the 48-joint cohort for every ordering. The same GNN got just 54% of all 48-joint queries right. A runtime benefit remains untested.</p>
+    </div>
+    </details>
+    <nav class="rf-chapter-end rf-sequence" aria-label="Chapter navigation"></nav>
+  </section>
+  <section class="rf-panel" id="rf-discoveries" role="tabpanel" aria-labelledby="rf-tab-discoveries" hidden>
+    <div class="rf-chapter">
+      <h2>What we solved and where the model still needs help</h2>
+      <p>We can remove an irrelevant attachment exactly. When more bars are genuinely required for the proof, we still need the model to find them, recognize what they prove together, and make the right decision.</p>
+    </div>
+    <div class="rf-findings rf-results">
+      <div><h3>We solved one kind of graph growth</h3><p>Removing attachments through a single joint preserves the answer. Near 48 joints on the padded benchmark, the same GNN went from <strong>30% to 96%</strong> pair accuracy after this change.</p></div>
+      <div><h3>Long proofs exposed two gaps</h3><p>On matched 48-joint graphs, a GNN ranked the redundant case higher <strong>88%</strong> of the time and got both labels right <strong>19%</strong> of the time. In a separate test, a rank-trained GNN still rejected long proofs when shown the verified bars alone.</p></div>
+      <div><h3>EdgeGrad helps choose where to look</h3><p>It led the post-hoc comparison on the same model and can bring a valid proof closer to the front of the list. The exact solver checks whether the bars really prove the answer. On this project’s CPU benchmark it already returned both a decision and evidence quickly.</p></div>
+    </div>
+    <details class="rf-detail" id="rf-exact">
+      <summary>See the exact solver and runtime comparison</summary>
+    <div class="rf-layout">
+      <div>
+        <h2>A decision with checkable evidence</h2>
+        <div class="viz-controls rf-controls" role="group" aria-label="Show the certificate for each exact outcome">
+          <button class="btn" type="button" data-exact="redundant" aria-pressed="true">Redundant query</button>
+          <button class="btn" type="button" data-exact="independent" aria-pressed="false">Independent query</button>
+        </div>
+        <svg class="rf-svg" id="rf-exact-svg" role="img" aria-label="A checkable circuit for redundancy or a basis that can accept the proposed bar for independence"></svg>
+        <div class="rf-legend text-small"><span class="rf-key"><span class="rf-swatch"></span>Evidence bars</span><span class="rf-key"><span class="rf-swatch rf-key-candidate"></span>Proposed bar</span></div>
+        <p id="rf-exact-status" class="rf-status" aria-live="polite"></p>
+        <p class="text-small tabular-nums">1,742 decisions matched the stored labels, with independent verification of the returned evidence.</p>
+      </div>
+      <div class="rf-chart" data-viz-composition>
+        <h2>Runtime on the same graphs</h2>
+        <p class="rf-caption text-small text-muted">Local CPU · 32 graphs per size · one frozen checkpoint · median milliseconds per graph</p>
+        <div data-viz-container></div>
+        <script type="application/json" data-viz-chart data-config="exact">{"id":"exact","title":"Exact and learned runtime","showHeader":false,"height":275,"columns":["Joints","Exact decision + evidence","GNN, batched prediction"],"rows":[[32,0.15465571875,2.75153396875],[64,0.3660755625,10.24191459375],[100,0.65127575,32.15190615625]],"spec":{"type":"line","x":"Joints","y":["Exact decision + evidence","GNN, batched prediction"],"xLabel":"Joints","yLabel":"ms per graph (log scale)","yScale":"log","yDomain":[0.1,50]}}</script>
+        <p class="rf-chart-note text-small">Exact includes the decision and evidence; batched GNN timing includes prediction.</p>
+      </div>
+    </div>
+    <div class="rf-guide" aria-label="How to read Exact baseline">
+      <div><h3>How the solver explains each answer</h3><p>The <strong>pebble game</strong> checks which bars add independent constraints. If it rejects the proposed bar, it can return a circuit showing which existing bars already constrain it. If it accepts the bar, it can return a <strong>basis</strong>—independent bars that account for the existing constraints and can still accept the new bar.</p></div>
+      <div><h3>What the timing measures</h3><p>The chart compares the median runtime per graph on the same local CPU workload. At 100 joints, the exact method returned a decision and evidence in about <strong>0.65 ms</strong>. The batched GNN took about <strong>32 ms</strong> for prediction. The log scale makes both timings visible.</p></div>
+      <div><h3>Why it matters</h3><p>Exact rigidity decisions with checkable evidence already work on these graphs. The learning question is whether a model can find the right evidence reliably or help the solver reduce work. This timing gives any proposed speedup a concrete baseline.</p></div>
+    </div>
+    </details>
+    <details class="rf-detail" id="rf-fixes">
+      <summary>See what happened when we changed the decision rule or training</summary>
+    <div class="rf-chart" data-viz-composition data-chart-control="rf-fix" data-chart-prefix="fix">
+      <h2>What changed after a fix</h2>
+      <div class="viz-controls rf-controls">
+        <label class="form-label" for="rf-fix">Experiment
+          <select class="form-select" id="rf-fix"><option value="head">Frozen readout</option><option value="loss">Training losses</option></select>
+        </label>
+      </div>
+      <p id="rf-fix-caption" class="rf-caption text-small text-muted">Experiment 9 · fresh bipartite circuit family and the D4 guardrail · archived test results</p>
+      <div data-viz-container></div>
+      <script type="application/json" data-viz-chart data-config="fix-head">{"id":"fix-head","title":"Frozen readout trade-offs","showHeader":false,"height":290,"columns":["Test metric","Original head","Threshold adjustment","Linear readout"],"rows":[["Long-witness pairs",0.0078125,0.0390625,0.159375],["Short-witness pairs",0.8984375,0.925,0.846875],["Independent, short",0.9984375,0.9546875,0.8546875],["D4 pairs",0.9695364238410596,0.9337748344370861,0.7933774834437086]],"spec":{"type":"bar","x":"Test metric","y":["Original head","Threshold adjustment","Linear readout"],"yLabel":"Accuracy","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":1}}}</script>
+      <script type="application/json" data-viz-chart data-config="fix-loss">{"id":"fix-loss","title":"Auxiliary loss trade-offs","showHeader":false,"height":290,"columns":["Test metric","F baseline","Certificate loss","Rank loss"],"rows":[["D4 pairs",0.98,0.73,0.97],["D4L 51+ pairs",0.66,0.42,0.69],["Irrelevant padding",0.95,0.79,0.97],["True witness accepted",0.66,0.71,0.68]],"spec":{"type":"bar","x":"Test metric","y":["F baseline","Certificate loss","Rank loss"],"yLabel":"Accuracy or acceptance rate","yDomain":[0,1],"showValues":true,"valueFormat":{"style":"percent","maximumFractionDigits":1}}}</script>
+      <p id="rf-fix-note" class="rf-chart-note text-small">The new readout improved long-witness pair accuracy. Complete long-proof recovery rose from 0% to 0.8%, and three guardrails failed.</p>
+    </div>
+    <div class="rf-guide" id="rf-guide-fix-head" aria-label="How to read Frozen readout results">
+      <div><h3>What changed</h3><p>The <strong>readout</strong> turns the encoder’s representation of the two joints into a decision. We kept the encoder weights frozen and compared its original head, a different cutoff for the same scores, and a new linear head. We locked the settings on validation graphs before opening the test family.</p></div>
+      <div><h3>What improved and what slipped</h3><p>Long-proof pair accuracy was <strong>0.8% → 3.9% → 15.9%</strong> across those three choices. The linear head also lowered D4 pair accuracy from <strong>97% to 79%</strong> and short-witness independent accuracy from about <strong>100% to 85.5%</strong>.</p></div>
+      <div><h3>Why it matters</h3><p>A small head can recover some useful signal already in the encoder. On this test the gain came with more mistakes elsewhere and almost no improvement in recovering a complete long proof.</p></div>
+    </div>
+    <div class="rf-guide" id="rf-guide-fix-loss" aria-label="How to read Training loss results" hidden>
+      <div><h3>What changed</h3><p>The <strong>certificate loss</strong> teaches the model to respond to a valid witness and to reject a version with a decisive bar missing. The <strong>rank loss</strong> also asks it to predict whether adding a bar to a sampled subgraph increases the number of independent constraints.</p></div>
+      <div><h3>What the bars say</h3><p>Certificate loss raised true-witness acceptance from <strong>66% to 71%</strong>, while D4 pair accuracy fell from <strong>98% to 73%</strong> and the largest D4L bin fell from <strong>66% to 42%</strong>. The rank head preserved much more of that performance.</p></div>
+      <div><h3>Why it matters</h3><p>Recognizing a supplied witness is one test. Generalizing the decision to unfamiliar graphs is another. An objective can help the first while making the second worse, so an improvement on one bar needs to be read alongside the other bars.</p></div>
+    </div>
+    </details>
+    <details class="rf-detail" id="rf-talk">
+      <summary>Class presentation plan</summary>
+      <div class="rf-chapter">
+        <h3>A seven-minute talk</h3>
+        <ol>
+          <li><strong>0:00–1:00 · The dashed-bar question.</strong> Show the four-bar frame. Ask for a vote, flex it, then add the brace. Introduce the words independent, redundant, and witness after the audience sees what changes.</li>
+          <li><strong>1:00–2:00 · The promising first result.</strong> Explain what goes into the GNN and how we grade it. Show 100% on the held-out small frames and 69% on the early chain test. Ask what becomes harder as the frame grows.</li>
+          <li><strong>2:00–3:15 · A problem we solved.</strong> Attach a piece at one joint, then remove it from the GNN’s input. Explain why the dashed distance stays fixed and show the 30% to 96% result on padded frames.</li>
+          <li><strong>3:15–4:45 · A harder test.</strong> Switch from 15 to 47 proof bars in two 32-joint frames. Show the 78% to 9% drop in getting both labels right. If someone asks whether the model learned anything, reveal the separate 48-joint score comparison.</li>
+          <li><strong>4:45–6:15 · Can it explain?</strong> Put EdgeGrad, GNNExplainer, and PGExplainer on the same chart. Tell the audience what the oracle supplied before showing the numbers. Open the 40-of-47-bars example to show why a plausible highlight can still leave the proof incomplete.</li>
+          <li><strong>6:15–7:00 · Close with the claim.</strong> “We solved the problem of irrelevant attachments. Long proofs are still hard for the learned model. EdgeGrad can tell us where to look, and the exact solver checks whether we have enough evidence.”</li>
+        </ol>
+        <p>Keep the wheel construction, model variants, detailed oracle checks, and CPU timing available for questions.</p>
+      </div>
+    </details>
+    <nav class="rf-chapter-end rf-sequence" aria-label="Chapter navigation"></nav>
+  </section>
+  <script type="application/json" id="rf-graph-data">{"graph":{"id":"ext0","xy":[[0.3159,0.3756],[0.445,0.3811],[0.2383,0.88],[0.1596,0.4111],[0.3567,0.5176],[0.1721,0.2916],[0.4148,0.2912],[0.1568,0.5524],[0.2086,0.1726],[0.4104,0.5866],[0.055,0.3013],[0.1529,0.6882],[0.2707,0.422],[0.3015,0.13],[0.3661,0.8293],[0.3075,0.2405],[0.5,0.33],[0.5,0.68],[0.56,0.33],[0.56,0.68],[0.62,0.33],[0.62,0.68],[0.68,0.33],[0.68,0.68],[0.74,0.33],[0.74,0.68],[0.8,0.33],[0.8,0.68],[0.86,0.33],[0.86,0.68],[0.92,0.33],[0.92,0.68]],"other":{"edges":[[0,3,1,1],[0,4,1,1],[0,9,1,1],[0,12,1,1],[0,13,1,1],[0,15,1,1],[1,6,0,0],[1,9,0,0],[1,15,0,0],[2,11,0,0],[2,14,0,0],[3,5,1,1],[3,7,0,0],[3,8,1,1],[3,10,0,0],[3,11,0,0],[4,9,1,1],[4,12,1,1],[5,10,0,0],[5,12,1,1],[5,15,1,1],[6,12,0,0],[7,11,0,0],[7,16,0,0],[7,17,0,0],[8,13,1,1],[8,15,1,1],[9,14,0,0],[12,16,0,0],[12,17,0,0],[13,15,1,1],[16,18,0,0],[16,19,0,0],[17,18,0,0],[17,19,0,0],[18,20,0,0],[18,21,0,0],[19,20,0,0],[19,21,0,0],[20,22,0,0],[20,23,0,0],[21,22,0,0],[21,23,0,0],[22,24,0,0],[22,25,0,0],[23,24,0,0],[23,25,0,0],[24,26,0,0],[24,27,0,0],[25,26,0,0],[25,27,0,0],[26,28,0,0],[26,29,0,0],[27,28,0,0],[27,29,0,0],[28,30,0,0],[28,31,0,0],[29,30,0,0],[29,31,0,0],[30,31,0,0]],"complete":true,"valid":true,"candidate":[3,9],"proof":15,"selected":15,"correct":15},"witness":{"edges":[[0,3,1,1],[0,4,1,1],[0,9,1,1],[0,12,1,1],[0,13,1,1],[0,15,1,1],[1,6,0,1],[1,9,0,1],[1,15,0,1],[2,11,0,0],[2,14,0,1],[3,5,1,1],[3,7,0,1],[3,8,1,1],[3,10,0,0],[3,11,0,0],[4,9,1,1],[4,12,1,1],[5,10,0,0],[5,12,1,1],[5,15,1,1],[6,12,0,1],[7,11,0,0],[7,12,0,1],[8,13,1,1],[8,16,1,1],[8,17,1,1],[9,14,0,0],[13,15,1,1],[15,16,1,1],[15,17,1,1],[16,18,1,0],[16,19,1,0],[17,18,1,0],[17,19,1,0],[18,20,1,1],[18,21,1,0],[19,20,1,0],[19,21,1,0],[20,22,1,1],[20,23,1,1],[21,22,1,1],[21,23,1,1],[22,24,1,1],[22,25,1,1],[23,24,1,1],[23,25,1,1],[24,26,1,1],[24,27,1,1],[25,26,1,1],[25,27,1,1],[26,28,1,1],[26,29,1,1],[27,28,1,1],[27,29,1,1],[28,30,1,1],[28,31,1,1],[29,30,1,1],[29,31,1,1],[30,31,1,1]],"complete":false,"valid":false,"candidate":[3,9],"proof":47,"selected":47,"correct":40}},"growth":{"pair":[0.0921875,0.7828125],"order":[0.8515625,0.9890625]},"scores":{"samples":{"16":{"id":"equal_rank_min_degree-one_extension-16-0","MPNN":[6.930550575256348,-4.6563262939453125],"F+rank":[3.4467668533325195,-11.588863372802734],"F":[2.2570302486419678,-1.6911771297454834]},"32":{"id":"equal_rank_min_degree-one_extension-32-4","MPNN":[5.5941362380981445,1.739132285118103],"F+rank":[-9.779987335205078,-9.953290939331055],"F":[-5.840888977050781,-6.1401472091674805]},"48":{"id":"equal_rank_min_degree-one_extension-48-10","MPNN":[8.343271255493164,3.8311376571655273],"F+rank":[-9.977018356323242,-10.158177375793457],"F":[-5.992900848388672,-6.096014499664307]}},"model":{"MPNN":[{"matched_order":1.0,"matched_correct":0.875,"redundant_correct":0.9833333333333333,"independent_correct":0.8916666666666667},{"matched_order":0.95,"matched_correct":0.3,"redundant_correct":0.9666666666666667,"independent_correct":0.3333333333333333},{"matched_order":0.8833333333333333,"matched_correct":0.19166666666666668,"redundant_correct":0.8416666666666667,"independent_correct":0.3416666666666667}],"F":[{"matched_order":1.0,"matched_correct":0.9083333333333333,"redundant_correct":0.9083333333333333,"independent_correct":1.0},{"matched_order":0.6583333333333333,"matched_correct":0.025,"redundant_correct":0.041666666666666664,"independent_correct":0.9833333333333333},{"matched_order":0.5833333333333334,"matched_correct":0.016666666666666666,"redundant_correct":0.075,"independent_correct":0.9333333333333333}],"F+rank":[{"matched_order":1.0,"matched_correct":0.975,"redundant_correct":0.9916666666666667,"independent_correct":0.9833333333333333},{"matched_order":0.65,"matched_correct":0.041666666666666664,"redundant_correct":0.058333333333333334,"independent_correct":0.975},{"matched_order":0.6666666666666666,"matched_correct":0.025,"redundant_correct":0.041666666666666664,"independent_correct":0.9833333333333333}]}},"occlusion":[[0.5852990483325425,0.0],[0.9912454692123981,0.8833333333333333]],"frozen":{"metrics":{"original":{"long_pair":0.0078125,"short_pair":0.8984375,"long_redundant":0.0078125,"short_redundant":0.9,"long_independent":1.0,"short_independent":0.9984375,"long_order":0.8265625,"short_order":1.0,"d4_pair":0.9695364238410596},"calibrated":{"long_pair":0.0390625,"short_pair":0.925,"long_redundant":0.0421875,"short_redundant":0.9703125,"long_independent":0.9890625,"short_independent":0.9546875,"long_order":0.8265625,"short_order":1.0,"d4_pair":0.9337748344370861},"linear":{"long_pair":0.159375,"short_pair":0.846875,"long_redundant":0.184375,"short_redundant":0.9921875,"long_independent":0.9546875,"short_independent":0.8546875,"long_order":0.8578125,"short_order":1.0,"d4_pair":0.7933774834437086}},"long_gain_vs_original":{"gain":0.1515625,"ci95":[0.075,0.2296875]},"long_gain_vs_calibrated":{"gain":0.1203125,"ci95":[0.0578125,0.1828125]},"guardrail_changes":{"short_pair":-0.051562499999999956,"long_independent":-0.04531249999999998,"short_independent":-0.14374999999999993,"d4_pair":-0.17615894039735103},"meets_criteria":false,"explanations":{"original":{"long":{"auc":0.5909783170884401,"complete":0.0},"short":{"auc":1.0,"complete":1.0}},"linear":{"long":{"auc":0.5699813026832932,"complete":0.008333333333333333},"short":{"auc":1.0,"complete":1.0}}}},"timing":{"32":{"exact_decision_and_evidence":0.15465571875,"frozen_GNN_prediction_single":7.44877,"frozen_GNN_prediction_batch32":2.75153396875},"64":{"exact_decision_and_evidence":0.3660755625,"frozen_GNN_prediction_single":14.01623040625,"frozen_GNN_prediction_batch32":10.24191459375},"100":{"exact_decision_and_evidence":0.65127575,"frozen_GNN_prediction_single":36.12039584375,"frozen_GNN_prediction_batch32":32.15190615625}},"exact":{"bipartite":{"records":512,"max_vertices":32,"certificates_verified":256,"independence_evidence_verified":256,"median_decision_and_witness_ms":0.1611725,"median_certificate_bars":32.0},"D4L":{"records":808,"max_vertices":70,"certificates_verified":404,"independence_evidence_verified":404,"median_decision_and_witness_ms":0.2404375,"median_certificate_bars":17.0},"OOD":{"records":284,"max_vertices":48,"certificates_verified":142,"independence_evidence_verified":142,"median_decision_and_witness_ms":0.1249055,"median_certificate_bars":29.0},"OOD (100 vertices)":{"records":66,"max_vertices":100,"certificates_verified":33,"independence_evidence_verified":33,"median_decision_and_witness_ms":0.783865,"median_certificate_bars":25},"OOD (64 vertices)":{"records":72,"max_vertices":64,"certificates_verified":36,"independence_evidence_verified":36,"median_decision_and_witness_ms":0.391334,"median_certificate_bars":22.0}},"threshold":{"columns":["long pair","short pair","long independent","short independent","D4 pair"],"pair_specific_threshold_ceiling":0.8265625,"zero":[0.0078125,0.8984375,1.0,0.9984375,0.9695364238410596],"hindsight_best":[0.3984375,0.3453125,0.578125,0.3453125,0.4066225165562914],"hindsight_best_with_guardrails":[0.04375,0.9203125,0.9890625,0.9484375,0.928476821192053],"hindsight_threshold":-8.306642532348633,"guardrailed_hindsight_threshold":-2.141556739807129}}</script>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('rigidity-findings');
+  const byId = (name) => document.getElementById(`rf-${name}`);
+  const data = JSON.parse(byId('graph-data').textContent);
+  const ns = 'http://www.w3.org/2000/svg';
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const state = {context:'0', growth:'other', wheel:'wheel', exact:'redundant'};
+  const previous = new WeakMap();
+  const rafs = new WeakMap();
+
+  function draw(tag, attrs, text) {
+    const el = document.createElementNS(ns, tag);
+    for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  function dimensions(svg) {
+    if (!svg.clientWidth) return null;
+    const box = [svg.clientWidth, svg.clientHeight];
+    svg.setAttribute('viewBox', `0 0 ${box.join(' ')}`);
+    return box;
+  }
+  function network(svg, picture, animate) {
+    const box = dimensions(svg);
+    if (!box) return;
+    const [w,h] = box;
+    const old = previous.get(svg);
+    cancelAnimationFrame(rafs.get(svg));
+    const xy = picture.xy.map(([x,y]) => [x*w,y*h]);
+    const from = old?.xy ?? xy;
+    const oldEdges = old?.edges ?? new Set(picture.edges.map(e=>`${e[0]}-${e[1]}`));
+    const edges = picture.edges.map(([a,b,kind]) => ({a,b,key:`${a}-${b}`,line:draw('line',{class:`rf-${kind ?? 'edge'}`})}));
+    const candidate = draw('line',{class:'rf-query'});
+    const joints = xy.map((_,i) => draw('circle',{r:picture.candidate.includes(i)?5.6:(xy.length>20?2.8:4),class:picture.candidate.includes(i)?'rf-endpoint':'rf-joint'}));
+    const labels = picture.candidate.map((i,j)=>({i,label:draw('text',{'font-size':12,'text-anchor':'middle'},j===0?'u':'v')}));
+    const block = picture.block ? draw('polygon',{class:'rf-block'}) : null;
+    const active = new Set(picture.visible ?? xy.map((_,i)=>i));
+    svg.replaceChildren(...(block ? [block] : []), ...edges.map(x=>x.line), candidate,
+      ...joints.filter((_,i)=>active.has(i)), ...labels.map(x=>x.label));
+    const position = (i,t)=>xy[i].map((v,j)=>(from[i]?.[j] ?? v)*(1-t)+v*t);
+    const lineAt = (el,a,b)=>{
+      el.setAttribute('x1',a[0]); el.setAttribute('y1',a[1]); el.setAttribute('x2',b[0]); el.setAttribute('y2',b[1]);
+    };
+    function frame(t) {
+      if (block) block.setAttribute('points',picture.block.map(i=>position(i,t).join(',')).join(' '));
+      for (const e of edges) {
+        const a = position(e.a,t), b = position(e.b,t);
+        const end = oldEdges.has(e.key)?b:b.map((v,j)=>a[j]+(v-a[j])*t);
+        lineAt(e.line,a,end);
+      }
+      lineAt(candidate,...picture.candidate.map(i=>position(i,t)));
+      joints.forEach((el,i)=>{const [x,y]=position(i,t); el.setAttribute('cx',x); el.setAttribute('cy',y);});
+      labels.forEach(({i,label})=>{const [x,y]=position(i,t); label.setAttribute('x',x); label.setAttribute('y',y-12);});
+    }
+    previous.set(svg,{xy,edges:new Set(edges.map(x=>x.key))});
+    if (animate && old && !motion.matches) {
+      const start=performance.now();
+      const step=now=>{const t=Math.min(1,(now-start)/390); frame(1-(1-t)**3); if (t<1) rafs.set(svg,requestAnimationFrame(step));};
+      frame(0);
+      rafs.set(svg,requestAnimationFrame(step));
+    } else frame(1);
+  }
+
+  const diamondXY = [[.095,.55],[.44,.55],[.27,.19],[.27,.87],[.60,.25],[.62,.80],[.76,.38],[.88,.18],[.90,.62]];
+  const diamond = [[0,2],[0,3],[1,2],[1,3],[2,3]];
+  const attach = [[1,4],[1,5],[4,5],[4,6],[5,6],[6,7],[6,8],[7,8]];
+  function showContext(animate) {
+    const added=state.context==='1';
+    network(byId('context-svg'), {xy:diamondXY, candidate:[0,1],block:[0,2,1,3],
+      visible:added?[0,1,2,3,4,5,6,7,8]:[0,1,2,3],
+      edges:[...diamond.map(e=>[...e,'evidence']),...(added?attach.map(e=>[...e,'attached']):[])]},animate);
+    byId('context-status').textContent = added ? '9 joints · candidate still redundant · same 4-joint block' :
+      state.context==='2' ? 'Localized input: 4 joints · candidate redundant' : '4 joints · candidate redundant';
+  }
+  function showGrowth(animate) {
+    const g=data.graph[state.growth];
+    network(byId('growth-svg'),{xy:data.graph.xy,candidate:g.candidate,edges:g.edges.map(([a,b,t])=>[a,b,t?'evidence':'attached'])},animate);
+    byId('growth-status').textContent=`32 joints · 60 bars · ${g.proof} bars in the verified witness · redundant`;
+  }
+  function showWheel(animate) {
+    if (state.wheel === 'ear') {
+      const xy=[[.12,.35],[.12,.72],[.38,.24],[.38,.82],[.73,.24],[.73,.82]];
+      const edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]].map(e=>[...e,'evidence']);
+      edges.push([2,4,'attached'],[4,5,'attached'],[3,5,'attached']);
+      network(byId('wheel-svg'), {xy,edges,candidate:[3,4]},animate);
+      byId('wheel-status').textContent='Exact label: independent · the attached path can flex';
+      byId('limits-note').textContent='6 joints · 9 bars · rigidity rank 8. The complete four-joint subgraph has an extra bar.';
+      return;
+    }
+    const one=state.wheel==='wheel';
+    const xy=one?Array.from({length:8},(_,i)=>{const a=Math.PI+i*Math.PI/4;return [.50+.30*Math.cos(a),.52+.38*Math.sin(a)];}):
+      [[.07,.52],[.21,.18],[.36,.52],[.21,.86],[.93,.52],[.79,.86],[.64,.52],[.79,.18]];
+    xy.push([.50,.52]);
+    const edges=Array.from({length:8},(_,i)=>[i,8,'edge']);
+    for(let i=0;i<8;i++) edges.push([i,one?(i+1)%8:Math.floor(i/4)*4+(i+1)%4,'evidence']);
+    network(byId('wheel-svg'),{xy,edges,candidate:[0,4]},animate);
+    byId('wheel-status').textContent=one?'Exact label: redundant · one rigid wheel':'Exact label: independent · the wheels meet at one hinge';
+    byId('limits-note').textContent='Same endpoint-marked 1-WL signature for the wheel and the two hinged wheels.';
+  }
+  function proofLegend(mode) {
+    const legend=byId('proof-legend');
+    const items = mode==='compare' ? [['','Correctly selected'],['rf-key-missed','Missed proof bar'],['rf-key-error','Extra selected bar']] : [[mode==='oracle'?'':'rf-key-error',mode==='oracle'?'Verified witness':'Model selection']];
+    items.push(['rf-key-candidate','Proposed bar']);
+    legend.replaceChildren(...items.map(([style,label])=>{
+      const key=document.createElement('span'), mark=document.createElement('span');
+      key.className='rf-key'; mark.className=`rf-swatch ${style}`;
+      key.append(mark,document.createTextNode(label)); return key;
+    }));
+  }
+  function showProof(animate) {
+    const which=byId('proof-length').value, mode=byId('proof-mode').value;
+    const g=data.graph[which];
+    const edges=g.edges.map(([a,b,t,p])=>{
+      let kind='quiet rf-edge';
+      if (mode==='oracle' && t) kind='evidence';
+      if (mode==='selected' && p) kind='wrong';
+      if (mode==='compare') kind=t?(p?'evidence':'missed'):(p?'wrong':'edge rf-quiet');
+      return [a,b,kind];
+    });
+    network(byId('proof-svg'),{xy:data.graph.xy,candidate:g.candidate,edges},animate);
+    proofLegend(mode);
+    byId('proof-status').textContent=mode==='oracle'?`Verified witness · ${g.proof} bars`:
+      `${g.correct} of ${g.proof} proof bars recovered · ${g.complete?'valid complete witness':(g.valid?'valid witness':'incomplete witness')}`;
+  }
+  function showScores() {
+    const svg=byId('score-svg'), box=dimensions(svg);
+    if (!box) return;
+    const [w,h]=box;
+    const model=byId('model').value, sample=data.scores.samples[byId('size').value];
+    const r=sample[model], all=[0,...sample.MPNN,...sample['F+rank'],...sample.F];
+    const lo=Math.min(...all), hi=Math.max(...all), extent=Math.max(1,hi-lo);
+    const x=v=>20+(v-lo+extent*.11)/(extent*1.22)*(w-40);
+    const y=h-28, threshold=x(0);
+    const labels=[['Redundant',r[0],30,'var(--proof)'],['Independent',r[1],61,'var(--candidate)']];
+    const elements=[draw('line',{x1:14,x2:w-14,y1:y,y2:y,class:'rf-separator'}),
+      draw('line',{x1:threshold,x2:threshold,y1:15,y2:y,stroke:'var(--muted-foreground)','stroke-dasharray':'3 4'}),
+      draw('text',{x:threshold,y:y+17,'text-anchor':'middle','font-size':11,class:'rf-muted-label'},'0 · decision threshold')];
+    for(const [label,value,level,color] of labels) {
+      const px=x(value);
+      elements.push(draw('line',{x1:px,x2:px,y1:level,y2:y,stroke:color,'stroke-opacity':.35}));
+      const dot=draw('circle',{cx:px,cy:level,r:4.5,fill:color,'data-tooltip':`${label}: ${value.toFixed(2)}`});
+      const onRight=px>w*.53;
+      elements.push(dot,draw('text',{x:px+(onRight?-8:8),y:level+4,'text-anchor':onRight?'end':'start','font-size':12},`${label} ${value.toFixed(2)}`));
+    }
+    svg.replaceChildren(...elements);
+    const prior=previous.get(svg);
+    if(prior?.score && !motion.matches) Array.from(svg.querySelectorAll('circle')).forEach((dot,i)=>{
+      const d=x(prior.score[i])-x(r[i]);
+      if (Math.abs(d)>1) dot.animate([{transform:`translateX(${d}px)`},{transform:'translateX(0)'}],{duration:270,easing:'ease-out'});
+    });
+    previous.set(svg,{score:r});
+    byId('score-status').textContent=`${r[0]>r[1]?'Correct order':'Order missed'} · ${r[0]>0&&r[1]<=0?'both labels correct':r[0]>0&&r[1]>0?'predicts redundant for both':r[0]<=0&&r[1]<=0?'predicts independent for both':'both labels wrong'}`;
+  }
+  function showExact(animate) {
+    if (state.exact==='redundant') {
+      network(byId('exact-svg'),{xy:diamondXY,visible:[0,1,2,3],candidate:[0,1],edges:diamond.map(e=>[...e,'evidence'])},animate);
+      byId('exact-status').textContent='Rejected by the pebble game · the five bars already constrain u and v.';
+    } else {
+      const xy=[[.10,.53],[.90,.53],[.50,.73],[.27,.21],[.73,.21]];
+      const edges=[[0,2],[0,3],[2,3],[1,2],[1,4],[2,4]].map(e=>[...e,'evidence']);
+      network(byId('exact-svg'),{xy,candidate:[0,1],edges},animate);
+      byId('exact-status').textContent='Accepted by the pebble game · the basis stays independent after adding the bar.';
+    }
+  }
+  const redraw = {context:showContext,growth:showGrowth,wheel:showWheel,proof:showProof,exact:showExact,scores:showScores};
+  const activeView=()=>({ 'rf-context':'context','rf-growth':'growth','rf-limits':'wheel','rf-scores':'scores','rf-proof':'proof','rf-exact':'exact' }[root.querySelector('[role=tabpanel]:not([hidden])')?.id]);
+  function updateActive(){ const view=activeView(); if(view) redraw[view](false); }
+  root.querySelectorAll('[data-context],[data-growth],[data-wheel],[data-exact]').forEach(button=>{
+    const name=Object.keys(button.dataset)[0];
+    button.addEventListener('click',()=>{
+      state[name]=button.dataset[name];
+      root.querySelectorAll(`[data-${name}]`).forEach(peer=>peer.setAttribute('aria-pressed',String(peer===button)));
+      redraw[name](true);
+    });
+  });
+  for (const n of ['model','size','proof-length','proof-mode']) byId(n).addEventListener('change',()=>redraw[n.startsWith('proof')?'proof':'scores'](true));
+  function showGuide(prefix, selected, options) {
+    for (const option of options) byId(`guide-${prefix}-${option}`).hidden=option!==selected;
+  }
+  byId('fix').addEventListener('change',()=>{
+    const selected=byId('fix').value;
+    const head=selected==='head';
+    showGuide('fix',selected,['head','loss']);
+    byId('fix-caption').textContent=head?'Experiment 9 · fresh bipartite circuit family and the D4 guardrail · archived test results':'Experiment 8 · five seeds · full checkpoints trained with different auxiliary objectives';
+    byId('fix-note').textContent=head?'The new readout improved long-witness pair accuracy. Complete long-proof recovery rose from 0% to 0.8%, and three guardrails failed.':
+      'Certificate supervision harmed D4 and the largest D4L bin. The rank head preserved those results and left the witness-size gap largely intact.';
+  });
+  byId('explanation-result').addEventListener('change',()=>{
+    const view=byId('explanation-result').value;
+    showGuide('explanation',view,['recovery','posthoc','bottleneck']);
+    const copy={
+      recovery:['Pair-state F · 24 paired diamond bases · five seeds · exact witness-size budget',
+        'Complete recovery requires every proof bar. The left view shows one matched diamond example.'],
+      posthoc:['Early MPNN · decoy graphs · raw masks at the witness-size budget · three seeds',
+        'Faithfulness means keeping the model’s redundant prediction on the selected bars. Validity means those bars prove redundancy.'],
+      bottleneck:['Experiment 7 · certificate-supervised bottleneck · three seeds · different denominators',
+        'Validity is among sampled true redundant cases predicted redundant. On D4L, only 13% of independent cases were labeled correctly.']};
+    [byId('explanation-caption').textContent,byId('explanation-note').textContent]=copy[view];
+  });
+  for (const panel of root.querySelectorAll('[role=tabpanel]')) new MutationObserver(updateActive).observe(panel,{attributes:true,attributeFilter:['hidden']});
+  new ResizeObserver(updateActive).observe(root);
+  updateActive();
+})();
+</script>
+<script type="module">
+  let mountChart;
+  try {
+    ({ mountChart } = await import("https://persistent.oaistatic.com/plugins/visualize/charts/1.2.3/element.js"));
+  } catch {
+    mountChart = (container, config) => {
+      const element = document.createElement('div');
+      element.className = 'rf-fallback';
+      container.replaceChildren(element);
+      const update = ({title, spec, columns, rows}) => {
+        const tracks = [];
+        const ys = Array.isArray(spec.y) ? spec.y : [spec.y];
+        const xs = columns.indexOf(spec.x);
+        const limit = spec.yDomain?.[1] ?? 1;
+        for (const row of rows) for (const [i,key] of ys.entries()) {
+          const value = row[columns.indexOf(key)];
+          const text = spec.valueFormat?.style === 'percent' ? `${+(100*value).toFixed(1)}%` : `${+value.toFixed(2)} ms`;
+          const group=document.createElement('div'), label=document.createElement('span'), number=document.createElement('span');
+          group.className='rf-fallback-row'; label.className='text-small'; number.className='tabular-nums';
+          label.textContent = ys.length>1 ? `${row[xs]} · ${key}` : row[xs]; number.textContent=text;
+          const track=document.createElement('div'), bar=document.createElement('div');
+          track.className='progress'; track.setAttribute('aria-hidden','true'); bar.className='progress-bar';
+          bar.style.width=`${Math.max(0,Math.min(1,value/limit))*100}%`;
+          bar.style.background=`var(--viz-series-${i+1},var(--blue))`;
+          track.append(bar); group.append(label,number,track); tracks.push(group);
+        }
+        element.setAttribute('role','group'); element.setAttribute('aria-label',title); element.replaceChildren(...tracks);
+      };
+      Object.defineProperty(element,'config',{set:update});
+      update(config);
+      return element;
+    };
+  }
+  const root = document.getElementById('rigidity-findings');
+  const panels = [...root.querySelectorAll('[data-viz-composition]')];
+  const mounts = new Map();
+  function render(panel) {
+    if (panel.closest('[hidden]')) return;
+    const id = panel.closest('[role=tabpanel]').id;
+    const alternate = id === 'rf-scores' ? `scores-${document.getElementById('rf-model').value}` :
+      id === 'rf-fixes' ? `fix-${document.getElementById('rf-fix').value}` :
+      id === 'rf-proof' ? `proof-${document.getElementById('rf-explanation-result').value}` : null;
+    const script = alternate ? [...panel.querySelectorAll('[data-viz-chart]')].find(node=>node.dataset.config===alternate) : panel.querySelector('[data-viz-chart]');
+    const config = JSON.parse(script.textContent);
+    const current = mounts.get(panel);
+    if (!current) mounts.set(panel, {key:script.dataset.config,element:mountChart(panel.querySelector('[data-viz-container]'),config)});
+    else if (current.key !== script.dataset.config) {current.element.config=config;current.key=script.dataset.config;}
+  }
+  const renderVisible=()=>panels.forEach(render);
+  for(const node of root.querySelectorAll('[role=tabpanel]')) new MutationObserver(renderVisible).observe(node,{attributes:true,attributeFilter:['hidden']});
+  for(const name of ['rf-model','rf-fix','rf-explanation-result']) document.getElementById(name).addEventListener('change',renderVisible);
+  renderVisible();
+</script>

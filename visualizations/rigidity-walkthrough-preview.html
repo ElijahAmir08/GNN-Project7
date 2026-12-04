@@ -1,0 +1,3321 @@
+<!doctype html>
+<html lang="en" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Where the GNN follows the proof</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+
+</head>
+<body>
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Where the GNN follows the proof" data-srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;Where the GNN follows the proof&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
+    Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
+    &quot;Segoe UI Symbol&quot;;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget &gt; :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--foreground)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--foreground));
+  background: light-dark(var(--foreground), var(--popover));
+  box-shadow: 0 8px 18px rgb(15 23 42 / 20%);
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size=&quot;compact&quot;; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(&gt; .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel &gt; [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel &gt; [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host&#x27;s design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker &gt; summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-picker &gt; summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls &gt; button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker &gt; summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls &gt; button &gt; svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls &gt; button::before,
+.viz-carousel-picker &gt; summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: &quot;&quot;;
+  pointer-events: none;
+}
+
+.viz-carousel-controls &gt; button:hover::before,
+.viz-carousel-picker &gt; summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options &gt; button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options &gt; [aria-current=&quot;true&quot;],
+.viz-carousel-options &gt; button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type=&quot;file&quot;],
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;],
+  [type=&quot;color&quot;]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid=&quot;true&quot;] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: &quot;&quot;;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;radio&quot;]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;radio&quot;]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host&#x27;s proportional text-sm scale at every text preference. */
+  .tooltip,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker &gt; summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type=&quot;file&quot;],
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;week&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;color&quot;]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script&gt;(() =&gt; {
+  const root = document.documentElement;
+  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
+  const apply = Reflect.apply;
+  const isArray = Array.isArray;
+  const hasOwn = Object.hasOwn;
+  const parentWindow = globalThis.parent;
+  const stringify = JSON.stringify;
+  const parse = JSON.parse;
+  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
+  const initialStateElement = document.getElementById(
+    &quot;codex-visualization-widget-state&quot;,
+  );
+  const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
+  initialStateElement?.remove();
+  /** @type {Record&lt;string, unknown&gt; | null} */
+  let state = initialGlobals.widgetState ?? null;
+  const statePersistence = initialGlobals.statePersistence ?? &quot;none&quot;;
+  let nextStateRequestId = 0;
+  /** @type {Map&lt;number, { resolve: () =&gt; void; reject: (error: Error) =&gt; void; timeout: ReturnType&lt;typeof globalThis.setTimeout&gt;; serializedState: string }&gt;} */
+  const pendingStateWrites = new Map();
+  const persistenceError = () =&gt;
+    Object.assign(
+      new Error(&quot;The host could not persist the widget state update&quot;),
+      {
+        code: -32000,
+        data: { code: &quot;widget_state_persistence_failed&quot;, retryable: false },
+      },
+    );
+  /**
+   * @param {object} prototype
+   * @param {string} property
+   */
+  const getPrototypeGetter = (prototype, property) =&gt; {
+    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
+    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
+    if (getter == null) {
+      throw new Error(`Missing ${property} getter`);
+    }
+    return getter;
+  };
+  const getMessageData = getPrototypeGetter(MessageEvent.prototype, &quot;data&quot;);
+  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, &quot;ports&quot;);
+  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, &quot;source&quot;);
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const addHostMessageListener = MessagePort.prototype.addEventListener;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const postHostMessage = MessagePort.prototype.postMessage;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const startHostPort = MessagePort.prototype.start;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
+  /** @type {MessagePort | null} */
+  let hostPort = null;
+  const postToHost = (type, payload) =&gt; {
+    if (hostPort != null) {
+      apply(postHostMessage, hostPort, [{ type, ...payload }]);
+    }
+  };
+  const openExternal = ({ href }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;open-external&quot;, { href });
+    }
+  };
+  const sendFollowUpMessage = ({ context, prompt, title }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;follow-up&quot;, { context, prompt, title });
+    }
+    return Promise.resolve();
+  };
+  /**
+   * @param {Record&lt;string, unknown&gt; | ((previous: Record&lt;string, unknown&gt; | null) =&gt; Record&lt;string, unknown&gt;)} next
+   * @returns {Promise&lt;void&gt;}
+   */
+  const setWidgetState = async (next) =&gt; {
+    const nextState = typeof next === &quot;function&quot; ? next(state) : next;
+    if (
+      nextState == null ||
+      typeof nextState !== &quot;object&quot; ||
+      isArray(nextState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const inputState = stringify(
+      nextState,
+      (_key, /** @type {unknown} */ value) =&gt; {
+        if (
+          typeof value === &quot;undefined&quot; ||
+          typeof value === &quot;function&quot; ||
+          typeof value === &quot;symbol&quot; ||
+          (typeof value === &quot;number&quot; &amp;&amp; !Number.isFinite(value))
+        ) {
+          throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+        }
+        return value;
+      },
+    );
+    const parsedState = parse(inputState);
+    if (
+      parsedState == null ||
+      typeof parsedState !== &quot;object&quot; ||
+      isArray(parsedState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const storedState = {
+      modelContent: null,
+      privateContent: null,
+      ...parsedState,
+    };
+    const serializedState = stringify(storedState);
+    if (encode(serializedState).length &gt; 16 * 1024) {
+      throw new TypeError(
+        &quot;Widget state must be a JSON object of at most 16 KiB&quot;,
+      );
+    }
+    if (
+      hasOwn(storedState, &quot;imageIds&quot;) &amp;&amp;
+      (!isArray(storedState.imageIds) ||
+        storedState.imageIds.some(
+          (/** @type {unknown} */ id) =&gt; typeof id !== &quot;string&quot;,
+        ))
+    ) {
+      throw new TypeError(&quot;Widget state imageIds must be an array of strings&quot;);
+    }
+    if (storedState.imageIds?.length &gt; 0) {
+      throw Object.assign(
+        new TypeError(&quot;Visualization state does not support image attachments&quot;),
+        { code: -32602, data: { code: &quot;images_unsupported&quot; } },
+      );
+    }
+    state = storedState;
+    globalThis.openai.widgetState = state;
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: { widgetState: state } },
+      }),
+    );
+    if (statePersistence === &quot;none&quot;) {
+      throw persistenceError();
+    }
+    const id = ++nextStateRequestId;
+    return new Promise((resolve, reject) =&gt; {
+      const timeout = globalThis.setTimeout(() =&gt; {
+        pendingStateWrites.delete(id);
+        reject(persistenceError());
+      }, 30_000);
+      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
+      postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+    });
+  };
+  const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
+  const connectorGlobals = {};
+  if (mockElement != null) {
+    const values = new Map(Object.entries(parse(mockElement.textContent)));
+    mockElement.remove();
+    connectorGlobals.visualizationData = {
+      updates: Array.from(values, ([name, value]) =&gt; ({
+        name,
+        revision: 1,
+        state: &quot;ready&quot;,
+        value: { type: &quot;json&quot;, value },
+      })),
+    };
+    connectorGlobals.visualization = {
+      /** @param {string} name @param {(value: unknown) =&gt; void} callback */
+      onData(name, callback) {
+        if (typeof callback !== &quot;function&quot;) {
+          throw new TypeError(&quot;onData requires a callback&quot;);
+        }
+        try {
+          callback(values.get(name));
+        } catch (error) {
+          // oxlint-disable-next-line no-console -- Keep authored callback failures local.
+          console.error(&quot;Live visualization data callback failed&quot;, error);
+        }
+        // A static preview delivers the current fixture once per subscription.
+        return () =&gt; {};
+      },
+    };
+  }
+  const syncTheme = () =&gt; {
+    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    root.dataset.theme = theme;
+    globalThis.openai = {
+      ...globalThis.openai,
+      ...connectorGlobals,
+      openExternal,
+      sendFollowUpMessage,
+      setWidgetState,
+      theme,
+      visualizationStyleVariables: {},
+      visualizationTheme: theme,
+      widgetState: state,
+      statePersistence,
+      stateModelContext: &quot;none&quot;,
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: globalThis.openai },
+      }),
+    );
+  };
+  const sendHeight = () =&gt; {
+    postToHost(&quot;height&quot;, {
+      height: Math.ceil(
+        Math.max(
+          document.body.scrollHeight,
+          document.body.getBoundingClientRect().height,
+        ),
+      ),
+    });
+  };
+
+  globalThis.addEventListener(
+    &quot;message&quot;,
+    (event) =&gt; {
+      const data = apply(getMessageData, event, []);
+      const ports = apply(getMessagePorts, event, []);
+      const source = apply(getMessageSource, event, []);
+      if (
+        hostPort != null ||
+        source !== parentWindow ||
+        typeof data !== &quot;object&quot; ||
+        data?.type !== &quot;codex-visualization-initialize&quot; ||
+        !isArray(ports) ||
+        ports.length !== 1
+      ) {
+        return;
+      }
+      apply(stopMessagePropagation, event, []);
+      const nextHostPort = ports[0];
+      try {
+        apply(addHostMessageListener, nextHostPort, [
+          &quot;message&quot;,
+          (event) =&gt; {
+            const data = apply(getMessageData, event, []);
+            if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;measure&quot;) {
+              sendHeight();
+            } else if (
+              typeof data === &quot;object&quot; &amp;&amp;
+              data?.type === &quot;widget-state-result&quot;
+            ) {
+              /** @type {unknown} */
+              const id = data.id;
+              if (typeof id !== &quot;number&quot;) {
+                return;
+              }
+              const pending = pendingStateWrites.get(id);
+              if (pending != null) {
+                pendingStateWrites.delete(id);
+                globalThis.clearTimeout(pending.timeout);
+                if (data.ok === true) {
+                  pending.resolve();
+                } else {
+                  pending.reject(persistenceError());
+                }
+              }
+            }
+          },
+        ]);
+        apply(startHostPort, nextHostPort, []);
+      } catch {
+        return;
+      }
+      hostPort = nextHostPort;
+      for (const [id, { serializedState }] of pendingStateWrites) {
+        postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+      }
+      sendHeight();
+    },
+    { capture: true },
+  );
+  document.currentScript?.remove();
+  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
+  globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.defaultPrevented) {
+      return;
+    }
+    let element = null;
+    if (event.target instanceof globalThis.Element) {
+      element = event.target;
+    } else if (event.target instanceof globalThis.Node) {
+      element = event.target.parentElement;
+    }
+    const link = element?.closest(&quot;a[href]&quot;);
+    const href = link?.getAttribute(&quot;href&quot;);
+    if (href == null) {
+      return;
+    }
+    if (href.startsWith(&quot;#&quot;)) {
+      let id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch {
+        return;
+      }
+      const target = id.length === 0 ? root : document.getElementById(id);
+      if (
+        target == null ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      event.preventDefault();
+      postToHost(&quot;scroll-to&quot;, {
+        top: target.getBoundingClientRect().top + globalThis.scrollY,
+      });
+      return;
+    }
+    event.preventDefault();
+    openExternal({ href });
+  });
+  new ResizeObserver(sendHeight).observe(document.body);
+  syncTheme();
+})();
+&lt;/script&gt;
+&lt;div id=&quot;rigidity-findings&quot;&gt;
+  &lt;style&gt;
+    #rigidity-findings { color: var(--foreground); --proof: var(--viz-series-1,var(--blue)); --candidate: var(--viz-series-2,var(--orange)); --error: var(--viz-series-3,var(--red)); }
+    #rigidity-findings .rf-panel { margin-top: calc(var(--font-size-base) * 1.15); }
+    #rigidity-findings .rf-caption, #rigidity-findings .rf-status { margin-top: calc(var(--font-size-base) * .35); }
+    #rigidity-findings .rf-tabs { display: flex; flex-wrap: wrap; margin-top: calc(var(--font-size-base) * .65); }
+    #rigidity-findings .rf-layout { display: grid; grid-template-columns: minmax(0,1.14fr) minmax(0,1fr); gap: calc(var(--font-size-base) * 1.45); align-items: start; }
+    #rigidity-findings .rf-layout &gt; * { min-width: 0; }
+    #rigidity-findings .rf-stack { display: grid; gap: calc(var(--font-size-base) * .75); }
+    #rigidity-findings .rf-controls { align-items: end; margin-top: calc(var(--font-size-base) * .55); }
+    #rigidity-findings .rf-controls &gt; label { max-width: 100%; }
+    #rigidity-findings .rf-status { min-height: 2.6em; }
+    #rigidity-findings .rf-svg { display: block; width: 100%; height: 218px; }
+    #rigidity-findings .rf-svg.rf-dense { height: 236px; }
+    #rigidity-findings .rf-svg.rf-strip { height: 127px; }
+    #rigidity-findings .rf-svg text { fill: var(--foreground); font-family: inherit; }
+    #rigidity-findings .rf-svg .rf-muted-label { fill: var(--muted-foreground); }
+    #rigidity-findings .rf-legend { display: flex; flex-wrap: wrap; gap: .5em 1.25em; margin: .15em 0 .5em; }
+    #rigidity-findings .rf-key { display: inline-flex; align-items: center; gap: .45em; }
+    #rigidity-findings .rf-swatch { width: 1.05em; height: 0; border-top: 2px solid var(--proof); }
+    #rigidity-findings .rf-swatch.rf-key-candidate { border-top-color: var(--candidate); border-top-style: dashed; }
+    #rigidity-findings .rf-swatch.rf-key-error { border-top-color: var(--error); }
+    #rigidity-findings .rf-swatch.rf-key-missed { border-top-color: var(--proof); border-top-style: dotted; }
+    #rigidity-findings .rf-swatch.rf-key-context { border-top-color: var(--muted-foreground); }
+    #rigidity-findings .rf-edge { stroke: color-mix(in srgb,var(--foreground) 40%,var(--background)); stroke-width: 1.2; }
+    #rigidity-findings .rf-quiet { stroke: color-mix(in srgb,var(--foreground) 23%,var(--background)); }
+    #rigidity-findings .rf-attached { stroke: var(--muted-foreground); stroke-width: 1.15; }
+    #rigidity-findings .rf-evidence { stroke: var(--proof); stroke-width: 2.1; }
+    #rigidity-findings .rf-query { stroke: var(--candidate); stroke-width: 2.3; stroke-dasharray: 5 4; }
+    #rigidity-findings .rf-wrong { stroke: var(--error); stroke-width: 2.25; }
+    #rigidity-findings .rf-missed { stroke: var(--proof); stroke-width: 1.6; stroke-dasharray: 2 4; opacity: .78; }
+    #rigidity-findings .rf-joint { fill: var(--background); stroke: var(--muted-foreground); stroke-width: 1.2; }
+    #rigidity-findings .rf-joint-witness { fill: var(--background); stroke: var(--proof); }
+    #rigidity-findings .rf-endpoint { fill: var(--background); stroke: var(--candidate); stroke-width: 2.35; }
+    #rigidity-findings .rf-block { fill: color-mix(in srgb,var(--proof) 9%,var(--background)); }
+    #rigidity-findings .rf-separator { stroke: var(--border); }
+    #rigidity-findings .rf-track { fill: color-mix(in srgb, var(--foreground) 8%, var(--background)); }
+    #rigidity-findings .rf-chart { min-width: 0; }
+    #rigidity-findings .rf-chart-note { margin-top: .45em; }
+    #rigidity-findings .rf-keyfacts { display: flex; flex-wrap: wrap; column-gap: 1.5em; row-gap: .4em; margin-top: .5em; }
+    #rigidity-findings .rf-keyfacts b { font-weight: 500; }
+    #rigidity-findings .rf-fallback { display: grid; gap: .75em; margin-top: 1em; }
+    #rigidity-findings .rf-fallback-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .35em .7em; align-items: center; }
+    #rigidity-findings .rf-fallback-row .progress { grid-column: 1 / -1; }
+    #rigidity-findings .rf-intro { max-width: 73ch; margin-top: calc(var(--font-size-base) * .45); }
+    #rigidity-findings .rf-guide { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: calc(var(--font-size-base) * 1.15); margin-top: calc(var(--font-size-base) * 1.25); padding-top: calc(var(--font-size-base) * .75); border-top: 1px solid var(--border); }
+    #rigidity-findings .rf-guide[hidden] { display: none; }
+    #rigidity-findings .rf-guide p { margin-top: calc(var(--font-size-base) * .3); }
+    #rigidity-findings .rf-guide strong, #rigidity-findings .rf-intro strong { font-weight: 500; }
+    #rigidity-findings .rf-results { margin-top: calc(var(--font-size-base) * 1.1); }
+    #rigidity-findings .rf-results p, #rigidity-findings .rf-results .table-responsive { margin-top: calc(var(--font-size-base) * .35); }
+    #rigidity-findings .rf-findings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: calc(var(--font-size-base) * 1.1); }
+    @media(max-width: 760px) { #rigidity-findings .rf-guide { grid-template-columns: minmax(0,1fr); gap: calc(var(--font-size-base) * .75); } }
+    @media(max-width: 650px) { #rigidity-findings .rf-layout, #rigidity-findings .rf-findings { grid-template-columns: minmax(0,1fr); } #rigidity-findings .rf-svg { height: 194px; } #rigidity-findings .rf-svg.rf-dense { height: 194px; } }
+  &lt;/style&gt;
+  &lt;h1&gt;Where the GNN follows the proof&lt;/h1&gt;
+  &lt;p class=&quot;rf-intro&quot;&gt;&lt;strong&gt;Dots are joints, solid lines are existing bars, and the dashed line is the proposed bar.&lt;/strong&gt; A proposed bar is &lt;strong&gt;redundant&lt;/strong&gt; when the existing bars already constrain the distance between its two joints. It is &lt;strong&gt;independent&lt;/strong&gt; when adding it imposes a new constraint. A &lt;strong&gt;witness&lt;/strong&gt; is a set of existing bars that proves redundancy.&lt;/p&gt;
+  &lt;div class=&quot;nav nav-pills rf-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;Rigidity findings&quot;&gt;
+    &lt;button class=&quot;nav-link active&quot; id=&quot;rf-tab-context&quot; role=&quot;tab&quot; aria-controls=&quot;rf-context&quot; aria-selected=&quot;true&quot; type=&quot;button&quot;&gt;Extra context&lt;/button&gt;
+    &lt;button class=&quot;nav-link&quot; id=&quot;rf-tab-growth&quot; role=&quot;tab&quot; aria-controls=&quot;rf-growth&quot; aria-selected=&quot;false&quot; type=&quot;button&quot;&gt;Longer proofs&lt;/button&gt;
+    &lt;button class=&quot;nav-link&quot; id=&quot;rf-tab-limits&quot; role=&quot;tab&quot; aria-controls=&quot;rf-limits&quot; aria-selected=&quot;false&quot; type=&quot;button&quot;&gt;Structural limits&lt;/button&gt;
+    &lt;button class=&quot;nav-link&quot; id=&quot;rf-tab-scores&quot; role=&quot;tab&quot; aria-controls=&quot;rf-scores&quot; aria-selected=&quot;false&quot; type=&quot;button&quot;&gt;Ranking &amp;amp; decisions&lt;/button&gt;
+    &lt;button class=&quot;nav-link&quot; id=&quot;rf-tab-proof&quot; role=&quot;tab&quot; aria-controls=&quot;rf-proof&quot; aria-selected=&quot;false&quot; type=&quot;button&quot;&gt;Explanations&lt;/button&gt;
+    &lt;button class=&quot;nav-link&quot; id=&quot;rf-tab-edgegrad&quot; role=&quot;tab&quot; aria-controls=&quot;rf-edgegrad&quot; aria-selected=&quot;false&quot; type=&quot;button&quot;&gt;EdgeGrad &amp;amp; oracle&lt;/button&gt;
+    &lt;button class=&quot;nav-link&quot; id=&quot;rf-tab-fixes&quot; role=&quot;tab&quot; aria-controls=&quot;rf-fixes&quot; aria-selected=&quot;false&quot; type=&quot;button&quot;&gt;What the fixes did&lt;/button&gt;
+    &lt;button class=&quot;nav-link&quot; id=&quot;rf-tab-exact&quot; role=&quot;tab&quot; aria-controls=&quot;rf-exact&quot; aria-selected=&quot;false&quot; type=&quot;button&quot;&gt;Exact baseline&lt;/button&gt;
+    &lt;button class=&quot;nav-link&quot; id=&quot;rf-tab-discoveries&quot; role=&quot;tab&quot; aria-controls=&quot;rf-discoveries&quot; aria-selected=&quot;false&quot; type=&quot;button&quot;&gt;Key discoveries&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;section class=&quot;rf-panel&quot; id=&quot;rf-context&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;rf-tab-context&quot;&gt;
+    &lt;div class=&quot;rf-layout&quot;&gt;
+      &lt;div&gt;
+        &lt;h2&gt;Growth at a single joint&lt;/h2&gt;
+        &lt;div class=&quot;viz-controls rf-controls&quot; role=&quot;group&quot; aria-label=&quot;Add or remove attachments&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-context=&quot;0&quot; aria-pressed=&quot;true&quot;&gt;Original&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-context=&quot;1&quot; aria-pressed=&quot;false&quot;&gt;Add at one joint&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-context=&quot;2&quot; aria-pressed=&quot;false&quot;&gt;Keep candidate block&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;svg class=&quot;rf-svg&quot; id=&quot;rf-context-svg&quot; role=&quot;img&quot; aria-label=&quot;Schematic of a redundant candidate and irrelevant bars attached at a cut joint&quot;&gt;&lt;/svg&gt;
+        &lt;div class=&quot;rf-legend text-small&quot;&gt;&lt;span class=&quot;rf-key&quot;&gt;&lt;span class=&quot;rf-swatch&quot;&gt;&lt;/span&gt;Candidate block&lt;/span&gt;&lt;span class=&quot;rf-key&quot;&gt;&lt;span class=&quot;rf-swatch rf-key-context&quot;&gt;&lt;/span&gt;Attachment&lt;/span&gt;&lt;span class=&quot;rf-key&quot;&gt;&lt;span class=&quot;rf-swatch rf-key-candidate&quot;&gt;&lt;/span&gt;Proposed bar&lt;/span&gt;&lt;/div&gt;
+        &lt;p class=&quot;rf-status&quot; id=&quot;rf-context-status&quot; aria-live=&quot;polite&quot;&gt;Exact label: redundant&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;rf-chart&quot; data-viz-composition&gt;
+        &lt;h2&gt;Accuracy as irrelevant bars are added&lt;/h2&gt;
+        &lt;p class=&quot;rf-caption text-small text-muted&quot;&gt;Experiment 6 · clean padded pairs · both labels must be right&lt;/p&gt;
+        &lt;div data-viz-container&gt;&lt;/div&gt;
+        &lt;p class=&quot;rf-chart-note text-small&quot;&gt;Exact localization produced identical candidate-block inputs on all 5,556 pairs that shared a block.&lt;/p&gt;
+        &lt;script type=&quot;application/json&quot; data-viz-chart data-config=&quot;context&quot;&gt;{&quot;id&quot;:&quot;context&quot;,&quot;title&quot;:&quot;Pair accuracy as irrelevant bars are added&quot;,&quot;showHeader&quot;:false,&quot;height&quot;:264,&quot;columns&quot;:[&quot;Graph condition&quot;,&quot;MPNN&quot;,&quot;MPNN with localization&quot;,&quot;Pair-state with padding training&quot;],&quot;rows&quot;:[[&quot;Shallow&quot;,0.99,0.96,0.97],[&quot;≈30&quot;,0.77,0.98,0.97],[&quot;≈36&quot;,0.54,0.96,0.94],[&quot;≈42&quot;,0.4,0.96,0.92],[&quot;≈48&quot;,0.3,0.96,0.9]],&quot;spec&quot;:{&quot;type&quot;:&quot;line&quot;,&quot;x&quot;:&quot;Graph condition&quot;,&quot;y&quot;:[&quot;MPNN&quot;,&quot;MPNN with localization&quot;,&quot;Pair-state with padding training&quot;],&quot;yLabel&quot;:&quot;Pair accuracy&quot;,&quot;yDomain&quot;:[0,1],&quot;showValues&quot;:false,&quot;valueFormat&quot;:{&quot;style&quot;:&quot;percent&quot;,&quot;maximumFractionDigits&quot;:1},&quot;xLabel&quot;:&quot;Joints after padding&quot;}}&lt;/script&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rf-guide&quot; aria-label=&quot;How to read Extra context&quot;&gt;
+      &lt;div&gt;&lt;h3&gt;What the controls do&lt;/h3&gt;&lt;p&gt;Choose &lt;strong&gt;Add at one joint&lt;/strong&gt; to attach a cluster of bars to the right-hand joint. That cluster can move around the shared joint without adding a constraint between the two marked endpoints. &lt;strong&gt;Keep candidate block&lt;/strong&gt; removes it. The candidate block is the largest region containing both endpoints that stays connected when any one of its joints is removed.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;What the chart measures&lt;/h3&gt;&lt;p&gt;Each test pair contains one redundant query and one independent query. &lt;strong&gt;Pair accuracy&lt;/strong&gt; counts the pair only when both labels are right. Near 48 joints, the MPNN goes from &lt;strong&gt;30% to 96%&lt;/strong&gt; when we give the same model only the candidate block. The pair-state model trained on padded graphs reaches 90%.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Why it matters&lt;/h3&gt;&lt;p&gt;We can remove this kind of growth exactly. All 5,556 padded/source pairs sharing a candidate block produced equivalent block inputs. The lemma guarantees the rigidity answer survives localization, so the improvement comes from removing distracting input.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;rf-panel&quot; id=&quot;rf-growth&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;rf-tab-growth&quot; hidden&gt;
+    &lt;div class=&quot;rf-layout&quot;&gt;
+      &lt;div&gt;
+        &lt;h2&gt;Move the growth into the proof&lt;/h2&gt;
+        &lt;div class=&quot;viz-controls rf-controls&quot; role=&quot;group&quot; aria-label=&quot;Extension placement&quot;&gt;
+          &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-growth=&quot;other&quot; aria-pressed=&quot;true&quot;&gt;Outside the proof&lt;/button&gt;
+          &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-growth=&quot;witness&quot; aria-pressed=&quot;false&quot;&gt;Inside the proof&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;svg class=&quot;rf-svg rf-dense&quot; id=&quot;rf-growth-svg&quot; role=&quot;img&quot; aria-label=&quot;A real 32-joint graph with the extension highlighted if it appears in the exact proof&quot;&gt;&lt;/svg&gt;
+        &lt;div class=&quot;rf-legend text-small&quot;&gt;&lt;span class=&quot;rf-key&quot;&gt;&lt;span class=&quot;rf-swatch&quot;&gt;&lt;/span&gt;Bars in the proof&lt;/span&gt;&lt;span class=&quot;rf-key&quot;&gt;&lt;span class=&quot;rf-swatch rf-key-context&quot;&gt;&lt;/span&gt;Other bars&lt;/span&gt;&lt;span class=&quot;rf-key&quot;&gt;&lt;span class=&quot;rf-swatch rf-key-candidate&quot;&gt;&lt;/span&gt;Proposed bar&lt;/span&gt;&lt;/div&gt;
+        &lt;p id=&quot;rf-growth-status&quot; class=&quot;rf-status tabular-nums&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;rf-chart&quot; data-viz-composition&gt;
+        &lt;h2&gt;Same graph counts, different proof lengths&lt;/h2&gt;
+        &lt;p class=&quot;rf-caption text-small text-muted&quot;&gt;Pair-state F · 128 matched bases · 32 joints, 60 bars · diamond and wheel extensions&lt;/p&gt;
+        &lt;div data-viz-container&gt;&lt;/div&gt;
+        &lt;script type=&quot;application/json&quot; data-viz-chart data-config=&quot;growth&quot;&gt;{&quot;id&quot;:&quot;growth&quot;,&quot;title&quot;:&quot;Extension location and performance&quot;,&quot;showHeader&quot;:false,&quot;height&quot;:264,&quot;columns&quot;:[&quot;Extension&quot;,&quot;Correct order&quot;,&quot;Both labels right&quot;],&quot;rows&quot;:[[&quot;Outside proof&quot;,0.9890625,0.7828125],[&quot;Inside proof&quot;,0.8515625,0.0921875]],&quot;spec&quot;:{&quot;type&quot;:&quot;bar&quot;,&quot;x&quot;:&quot;Extension&quot;,&quot;y&quot;:[&quot;Correct order&quot;,&quot;Both labels right&quot;],&quot;yLabel&quot;:&quot;Share of pairs&quot;,&quot;yDomain&quot;:[0,1],&quot;showValues&quot;:true,&quot;valueFormat&quot;:{&quot;style&quot;:&quot;percent&quot;,&quot;maximumFractionDigits&quot;:1}}}&lt;/script&gt;
+        &lt;p class=&quot;rf-chart-note text-small&quot;&gt;On the separate larger-counterexample set, F’s pair accuracy was 94%, 82%, and 66% across the ≤34, 35–50, and 51+ bins.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rf-guide&quot; aria-label=&quot;How to read Longer proofs&quot;&gt;
+      &lt;div&gt;&lt;h3&gt;What moves in the graph&lt;/h3&gt;&lt;p&gt;Switch from &lt;strong&gt;Outside the proof&lt;/strong&gt; to &lt;strong&gt;Inside the proof&lt;/strong&gt;. The added chain is inside the candidate block in both examples. When it becomes part of the dependency, the highlighted witness grows from &lt;strong&gt;15 to 47 bars&lt;/strong&gt;. Both graphs still have 32 joints and 60 bars.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;What the chart measures&lt;/h3&gt;&lt;p&gt;The chart aggregates 128 matched bases. For each placement, one query is redundant and a matched edit makes its partner independent. Pair-state F gets both labels right on &lt;strong&gt;78% → 9%&lt;/strong&gt; of pairs as the extension enters the proof. It still gives the redundant member the higher score on about &lt;strong&gt;85%&lt;/strong&gt; of long-proof pairs.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Why it matters&lt;/h3&gt;&lt;p&gt;Graph size, bar count, and degree profiles were matched. The score can still pick up part of the dependency while the decision fails. The placement also changes which bars must work together, so the result describes these proof extensions in particular.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;rf-panel&quot; id=&quot;rf-limits&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;rf-tab-limits&quot; hidden&gt;
+    &lt;div class=&quot;rf-layout&quot;&gt;
+      &lt;div&gt;
+        &lt;h2&gt;A limitation of standard message passing&lt;/h2&gt;
+        &lt;div class=&quot;viz-controls rf-controls&quot; role=&quot;group&quot; aria-label=&quot;Wheel or hinged wheels&quot;&gt;
+          &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-wheel=&quot;wheel&quot; aria-pressed=&quot;true&quot;&gt;One wheel&lt;/button&gt;
+          &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-wheel=&quot;hinge&quot; aria-pressed=&quot;false&quot;&gt;Two hinged wheels&lt;/button&gt;
+          &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-wheel=&quot;ear&quot; aria-pressed=&quot;false&quot;&gt;Block-count counterexample&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;svg class=&quot;rf-svg&quot; id=&quot;rf-wheel-svg&quot; role=&quot;img&quot; aria-label=&quot;A wheel and two hinged wheels have the same marked 1-WL signature but different rigidity labels&quot;&gt;&lt;/svg&gt;
+        &lt;div class=&quot;rf-legend text-small&quot;&gt;&lt;span class=&quot;rf-key&quot;&gt;&lt;span class=&quot;rf-swatch rf-key-candidate&quot;&gt;&lt;/span&gt;Proposed bar&lt;/span&gt;&lt;/div&gt;
+        &lt;p id=&quot;rf-wheel-status&quot; class=&quot;rf-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+        &lt;p class=&quot;text-small text-muted&quot; id=&quot;rf-limits-note&quot;&gt;Same endpoint-marked 1-WL signature for the wheel and the two hinged wheels.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;rf-chart&quot; data-viz-composition&gt;
+        &lt;h2&gt;A shortcut exposed by counterexamples&lt;/h2&gt;
+        &lt;p class=&quot;rf-caption text-small text-muted&quot;&gt;Localized MPNN · pair accuracy by test set&lt;/p&gt;
+        &lt;div data-viz-container&gt;&lt;/div&gt;
+        &lt;script type=&quot;application/json&quot; data-viz-chart data-config=&quot;limits&quot;&gt;{&quot;id&quot;:&quot;limits&quot;,&quot;title&quot;:&quot;Localized MPNN accuracy across benchmarks&quot;,&quot;showHeader&quot;:false,&quot;height&quot;:264,&quot;columns&quot;:[&quot;Benchmark&quot;,&quot;Pair accuracy&quot;],&quot;rows&quot;:[[&quot;Deep chains&quot;,0.92],[&quot;Deep trees&quot;,0.96],[&quot;D4 counterexamples&quot;,0.13]],&quot;spec&quot;:{&quot;type&quot;:&quot;bar&quot;,&quot;x&quot;:&quot;Benchmark&quot;,&quot;y&quot;:&quot;Pair accuracy&quot;,&quot;yLabel&quot;:&quot;Pair accuracy&quot;,&quot;yDomain&quot;:[0,1],&quot;showValues&quot;:true,&quot;valueFormat&quot;:{&quot;style&quot;:&quot;percent&quot;,&quot;maximumFractionDigits&quot;:1}}}&lt;/script&gt;
+        &lt;p class=&quot;rf-chart-note text-small&quot;&gt;In D4, opposite labels occur on the same graph and block. The block has the same edge count for both queries.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rf-guide&quot; aria-label=&quot;How to read Structural limits&quot;&gt;
+      &lt;div&gt;&lt;h3&gt;Why the wheel toggle changes the answer&lt;/h3&gt;&lt;p&gt;In one wheel, the spokes and rim already constrain both marked joints. With two wheels meeting at the hub, the wheels can rotate relative to each other. The dashed bar then constrains that motion, so it is independent.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;What 1-WL can see&lt;/h3&gt;&lt;p&gt;&lt;strong&gt;1-WL&lt;/strong&gt; is a test that updates a joint’s description from its neighbors’ descriptions, starting with the marked endpoints. The wheel pair gives identical summaries at every round. A standard message-passing GNN bounded by this test has the same representation for both and must give the same answer.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Why a good benchmark score can mislead&lt;/h3&gt;&lt;p&gt;The &lt;strong&gt;Block-count counterexample&lt;/strong&gt; fits the expected bar count, but its extra bar is concentrated in the four-joint cluster and the outer path still moves. The localized MPNN gets &lt;strong&gt;92–96%&lt;/strong&gt; on deep chains and trees, where counting works, and &lt;strong&gt;13%&lt;/strong&gt; on D4, where opposite answers share the same block count.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;rf-panel&quot; id=&quot;rf-scores&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;rf-tab-scores&quot; hidden&gt;
+    &lt;div class=&quot;rf-layout&quot;&gt;
+      &lt;div&gt;
+        &lt;h2&gt;Two scores, one decision threshold&lt;/h2&gt;
+        &lt;div class=&quot;viz-controls rf-controls&quot;&gt;
+          &lt;label class=&quot;form-label&quot; for=&quot;rf-model&quot;&gt;Frozen model
+            &lt;select id=&quot;rf-model&quot; class=&quot;form-select&quot;&gt;&lt;option value=&quot;MPNN&quot;&gt;MPNN&lt;/option&gt;&lt;option value=&quot;F+rank&quot;&gt;Pair-state + rank loss&lt;/option&gt;&lt;option value=&quot;F&quot;&gt;Pair-state F&lt;/option&gt;&lt;/select&gt;
+          &lt;/label&gt;
+          &lt;label class=&quot;form-label&quot; for=&quot;rf-size&quot;&gt;Example size
+            &lt;select id=&quot;rf-size&quot; class=&quot;form-select&quot;&gt;&lt;option value=&quot;16&quot;&gt;16 joints&lt;/option&gt;&lt;option value=&quot;32&quot;&gt;32 joints&lt;/option&gt;&lt;option value=&quot;48&quot; selected&gt;48 joints&lt;/option&gt;&lt;/select&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+        &lt;svg class=&quot;rf-svg rf-strip&quot; id=&quot;rf-score-svg&quot; role=&quot;img&quot; aria-label=&quot;Redundancy scores on a matched pair, relative to the original decision threshold&quot;&gt;&lt;/svg&gt;
+        &lt;p id=&quot;rf-score-status&quot; class=&quot;rf-status tabular-nums&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+        &lt;p class=&quot;text-small text-muted&quot;&gt;One audited pair per size · checkpoint seed 0 · original heads&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;rf-chart&quot; data-viz-composition&gt;
+        &lt;h2&gt;Ordering can survive a bad decision&lt;/h2&gt;
+        &lt;p class=&quot;rf-caption text-small text-muted&quot;&gt;Experiment 10 · 24 pairs per size · same counts, degrees and base rank · degrees ≥3 away from endpoints&lt;/p&gt;
+        &lt;div data-viz-container&gt;&lt;/div&gt;
+        &lt;script type=&quot;application/json&quot; data-viz-chart data-config=&quot;scores-MPNN&quot;&gt;{&quot;id&quot;:&quot;scores-MPNN&quot;,&quot;title&quot;:&quot;MPNN ordering and decision accuracy across sizes&quot;,&quot;showHeader&quot;:false,&quot;height&quot;:264,&quot;columns&quot;:[&quot;Joints&quot;,&quot;Correct order&quot;,&quot;Both labels right&quot;],&quot;rows&quot;:[[16,1.0,0.875],[32,0.95,0.3],[48,0.8833333333333333,0.19166666666666668]],&quot;spec&quot;:{&quot;type&quot;:&quot;bar&quot;,&quot;x&quot;:&quot;Joints&quot;,&quot;y&quot;:[&quot;Correct order&quot;,&quot;Both labels right&quot;],&quot;yLabel&quot;:&quot;Share of pairs&quot;,&quot;yDomain&quot;:[0,1],&quot;showValues&quot;:true,&quot;valueFormat&quot;:{&quot;style&quot;:&quot;percent&quot;,&quot;maximumFractionDigits&quot;:1},&quot;xLabel&quot;:&quot;Joints&quot;}}&lt;/script&gt;
+        &lt;script type=&quot;application/json&quot; data-viz-chart data-config=&quot;scores-F+rank&quot;&gt;{&quot;id&quot;:&quot;scores-F+rank&quot;,&quot;title&quot;:&quot;F+rank ordering and decision accuracy across sizes&quot;,&quot;showHeader&quot;:false,&quot;height&quot;:264,&quot;columns&quot;:[&quot;Joints&quot;,&quot;Correct order&quot;,&quot;Both labels right&quot;],&quot;rows&quot;:[[16,1.0,0.975],[32,0.65,0.041666666666666664],[48,0.6666666666666666,0.025]],&quot;spec&quot;:{&quot;type&quot;:&quot;bar&quot;,&quot;x&quot;:&quot;Joints&quot;,&quot;y&quot;:[&quot;Correct order&quot;,&quot;Both labels right&quot;],&quot;yLabel&quot;:&quot;Share of pairs&quot;,&quot;yDomain&quot;:[0,1],&quot;showValues&quot;:true,&quot;valueFormat&quot;:{&quot;style&quot;:&quot;percent&quot;,&quot;maximumFractionDigits&quot;:1},&quot;xLabel&quot;:&quot;Joints&quot;}}&lt;/script&gt;
+        &lt;script type=&quot;application/json&quot; data-viz-chart data-config=&quot;scores-F&quot;&gt;{&quot;id&quot;:&quot;scores-F&quot;,&quot;title&quot;:&quot;F ordering and decision accuracy across sizes&quot;,&quot;showHeader&quot;:false,&quot;height&quot;:264,&quot;columns&quot;:[&quot;Joints&quot;,&quot;Correct order&quot;,&quot;Both labels right&quot;],&quot;rows&quot;:[[16,1.0,0.9083333333333333],[32,0.6583333333333333,0.025],[48,0.5833333333333334,0.016666666666666666]],&quot;spec&quot;:{&quot;type&quot;:&quot;bar&quot;,&quot;x&quot;:&quot;Joints&quot;,&quot;y&quot;:[&quot;Correct order&quot;,&quot;Both labels right&quot;],&quot;yLabel&quot;:&quot;Share of pairs&quot;,&quot;yDomain&quot;:[0,1],&quot;showValues&quot;:true,&quot;valueFormat&quot;:{&quot;style&quot;:&quot;percent&quot;,&quot;maximumFractionDigits&quot;:1},&quot;xLabel&quot;:&quot;Joints&quot;}}&lt;/script&gt;
+        &lt;p class=&quot;rf-chart-note text-small&quot;&gt;Ordering asks which graph scores higher. Pair accuracy asks whether both scores fall on the correct side of zero.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rf-guide&quot; aria-label=&quot;How to read Ranking and decisions&quot;&gt;
+      &lt;div&gt;&lt;h3&gt;How to read the two dots&lt;/h3&gt;&lt;p&gt;The &lt;strong&gt;redundancy score&lt;/strong&gt; is the difference between the model’s two class scores. Above zero predicts redundant. At or below zero predicts independent. In the 48-joint MPNN example, &lt;strong&gt;+8.34&lt;/strong&gt; belongs to the truly redundant query and &lt;strong&gt;+3.83&lt;/strong&gt; to the independent one. The order is right, but both dots are on the redundant side.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;What the chart measures&lt;/h3&gt;&lt;p&gt;In the 48-joint test set, the MPNN orders &lt;strong&gt;88%&lt;/strong&gt; correctly and gets both labels right in &lt;strong&gt;19%&lt;/strong&gt; of pairs. The pair-state model with rank loss gets about &lt;strong&gt;67% and 3%&lt;/strong&gt;, respectively. The matched edits hold the candidate, degree pattern, and &lt;strong&gt;base rank&lt;/strong&gt;—the number of independent constraints in the existing bars—fixed.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Why it matters&lt;/h3&gt;&lt;p&gt;Relative scores show that the model reacts to which bars are changed, even after those basic clues are matched. To turn that signal into a correct decision, both examples still need to land on the right side of zero. Change the model to see that two heads can make opposite errors on the same pair.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;rf-panel&quot; id=&quot;rf-proof&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;rf-tab-proof&quot; hidden&gt;
+    &lt;div class=&quot;rf-layout&quot;&gt;
+      &lt;div&gt;
+        &lt;h2&gt;Compare the explanation to the proof&lt;/h2&gt;
+        &lt;div class=&quot;viz-controls rf-controls&quot;&gt;
+          &lt;label class=&quot;form-label&quot; for=&quot;rf-proof-length&quot;&gt;Example
+            &lt;select id=&quot;rf-proof-length&quot; class=&quot;form-select&quot;&gt;&lt;option value=&quot;other&quot;&gt;Short proof&lt;/option&gt;&lt;option value=&quot;witness&quot;&gt;Long proof&lt;/option&gt;&lt;/select&gt;
+          &lt;/label&gt;
+          &lt;label class=&quot;form-label&quot; for=&quot;rf-proof-mode&quot;&gt;Edges to highlight
+            &lt;select id=&quot;rf-proof-mode&quot; class=&quot;form-select&quot;&gt;&lt;option value=&quot;compare&quot;&gt;Compare&lt;/option&gt;&lt;option value=&quot;selected&quot;&gt;Model selection&lt;/option&gt;&lt;option value=&quot;oracle&quot;&gt;Verified witness&lt;/option&gt;&lt;/select&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+        &lt;svg class=&quot;rf-svg rf-dense&quot; id=&quot;rf-proof-svg&quot; role=&quot;img&quot; aria-label=&quot;Verified witness compared with bars ranked highest by the model’s response to edge deletion&quot;&gt;&lt;/svg&gt;
+        &lt;div class=&quot;rf-legend text-small&quot; id=&quot;rf-proof-legend&quot;&gt;&lt;span class=&quot;rf-key&quot;&gt;&lt;span class=&quot;rf-swatch&quot;&gt;&lt;/span&gt;Correctly selected&lt;/span&gt;&lt;span class=&quot;rf-key&quot;&gt;&lt;span class=&quot;rf-swatch rf-key-missed&quot;&gt;&lt;/span&gt;Missed proof bar&lt;/span&gt;&lt;span class=&quot;rf-key&quot;&gt;&lt;span class=&quot;rf-swatch rf-key-error&quot;&gt;&lt;/span&gt;Extra selected bar&lt;/span&gt;&lt;span class=&quot;rf-key&quot;&gt;&lt;span class=&quot;rf-swatch rf-key-candidate&quot;&gt;&lt;/span&gt;Proposed bar&lt;/span&gt;&lt;/div&gt;
+        &lt;p id=&quot;rf-proof-status&quot; class=&quot;rf-status tabular-nums&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+        &lt;p class=&quot;text-small text-muted&quot;&gt;F seed 0 · actual deletion of one bar at a time · budget equals true proof size. See EdgeGrad &amp;amp; oracle for the separate gradient method.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;rf-chart&quot; data-viz-composition&gt;
+        &lt;h2&gt;Did the explanation contain the whole proof?&lt;/h2&gt;
+        &lt;div class=&quot;viz-controls rf-controls&quot;&gt;
+          &lt;label class=&quot;form-label&quot; for=&quot;rf-explanation-result&quot;&gt;Experiment
+            &lt;select class=&quot;form-select&quot; id=&quot;rf-explanation-result&quot;&gt;&lt;option value=&quot;recovery&quot;&gt;Edge deletion&lt;/option&gt;&lt;option value=&quot;posthoc&quot;&gt;Post-hoc masks&lt;/option&gt;&lt;option value=&quot;bottleneck&quot;&gt;Certificate bottleneck&lt;/option&gt;&lt;/select&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;rf-caption text-small text-muted&quot; id=&quot;rf-explanation-caption&quot;&gt;Pair-state F · 24 paired diamond bases · five seeds · exact witness-size budget&lt;/p&gt;
+        &lt;div data-viz-container&gt;&lt;/div&gt;
+        &lt;script type=&quot;application/json&quot; data-viz-chart data-config=&quot;proof-recovery&quot;&gt;{&quot;id&quot;:&quot;proof-recovery&quot;,&quot;title&quot;:&quot;Complete proof recovery&quot;,&quot;showHeader&quot;:false,&quot;height&quot;:240,&quot;columns&quot;:[&quot;Witness size&quot;,&quot;Complete proof&quot;],&quot;rows&quot;:[[&quot;Short proof&quot;,0.8833333333333333],[&quot;Long proof&quot;,0.0]],&quot;spec&quot;:{&quot;type&quot;:&quot;bar&quot;,&quot;x&quot;:&quot;Witness size&quot;,&quot;y&quot;:&quot;Complete proof&quot;,&quot;yLabel&quot;:&quot;Complete proof recovery&quot;,&quot;yDomain&quot;:[0,1],&quot;showValues&quot;:true,&quot;valueFormat&quot;:{&quot;style&quot;:&quot;percent&quot;,&quot;maximumFractionDigits&quot;:1}}}&lt;/script&gt;
+        &lt;script type=&quot;application/json&quot; data-viz-chart data-config=&quot;proof-posthoc&quot;&gt;{&quot;id&quot;:&quot;proof-posthoc&quot;,&quot;title&quot;:&quot;Model faithfulness and proof validity&quot;,&quot;showHeader&quot;:false,&quot;height&quot;:240,&quot;columns&quot;:[&quot;Subset&quot;,&quot;Keeps model prediction&quot;,&quot;Contains valid proof&quot;],&quot;rows&quot;:[[&quot;GNNExplainer&quot;,0.401,0.019],[&quot;PGExplainer&quot;,0.30,0.019],[&quot;Random mask&quot;,0.306,0],[&quot;Oracle witness&quot;,0.994,0.994]],&quot;spec&quot;:{&quot;type&quot;:&quot;bar&quot;,&quot;x&quot;:&quot;Subset&quot;,&quot;y&quot;:[&quot;Keeps model prediction&quot;,&quot;Contains valid proof&quot;],&quot;yLabel&quot;:&quot;Share of predicted-redundant cases&quot;,&quot;yDomain&quot;:[0,1],&quot;showValues&quot;:true,&quot;valueFormat&quot;:{&quot;style&quot;:&quot;percent&quot;,&quot;maximumFractionDigits&quot;:1}}}&lt;/script&gt;
+        &lt;script type=&quot;application/json&quot; data-viz-chart data-config=&quot;proof-bottleneck&quot;&gt;{&quot;id&quot;:&quot;proof-bottleneck&quot;,&quot;title&quot;:&quot;Decision accuracy and witness validity&quot;,&quot;showHeader&quot;:false,&quot;height&quot;:240,&quot;columns&quot;:[&quot;Test set&quot;,&quot;Decision accuracy&quot;,&quot;Valid witness, conditional&quot;],&quot;rows&quot;:[[&quot;hard_eval&quot;,0.91,0.86],[&quot;Deep v2&quot;,0.57,0.16],[&quot;D4&quot;,0.58,0.99],[&quot;D4L&quot;,0.47,0.89]],&quot;spec&quot;:{&quot;type&quot;:&quot;bar&quot;,&quot;x&quot;:&quot;Test set&quot;,&quot;y&quot;:[&quot;Decision accuracy&quot;,&quot;Valid witness, conditional&quot;],&quot;yLabel&quot;:&quot;Rate&quot;,&quot;yDomain&quot;:[0,1],&quot;showValues&quot;:true,&quot;valueFormat&quot;:{&quot;style&quot;:&quot;percent&quot;,&quot;maximumFractionDigits&quot;:1}}}&lt;/script&gt;
+        &lt;p class=&quot;rf-chart-note text-small&quot; id=&quot;rf-explanation-note&quot;&gt;Complete recovery requires every proof bar. The left view shows one matched diamond example.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rf-guide&quot; aria-label=&quot;How to read the explanation graph&quot;&gt;
+      &lt;div&gt;&lt;h3&gt;How we select the bars&lt;/h3&gt;&lt;p&gt;We delete each bar once and measure how far the model’s redundancy score falls. The highest-ranked bars become the model’s selection. We give it the exact number of bars in the verified witness as a &lt;strong&gt;budget&lt;/strong&gt;, so this example tests whether it can pick the right bars when it knows how many to pick.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;What the colors tell you&lt;/h3&gt;&lt;p&gt;In &lt;strong&gt;Compare&lt;/strong&gt;, solid blue bars were correctly selected, dotted blue bars belonged to the proof and were missed, and red bars were extra selections. This checkpoint found all &lt;strong&gt;15 of 15&lt;/strong&gt; bars in the short example. In the long example it found &lt;strong&gt;40 of 47&lt;/strong&gt; and filled the seven remaining spots with bars outside the proof.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Why a nearly complete proof can fail&lt;/h3&gt;&lt;p&gt;The verified witness is minimal. Every bar in it is necessary for that proof. On this pair the model’s short selection proves the answer, but its long selection falls short. Partial overlap with a proof can look convincing even when it leaves the mathematical claim unverified.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rf-guide&quot; id=&quot;rf-guide-explanation-recovery&quot; aria-label=&quot;How to read Edge deletion results&quot;&gt;
+      &lt;div&gt;&lt;h3&gt;What counts as success&lt;/h3&gt;&lt;p&gt;&lt;strong&gt;Complete proof recovery&lt;/strong&gt; requires selecting the entire verified witness at its true size. The chart averages across five seeds on 24 matched diamond bases. The graph on the left is one example from those bases.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;What happened&lt;/h3&gt;&lt;p&gt;The model recovered the full witness in &lt;strong&gt;88% of short-proof cases and 0% of long-proof cases&lt;/strong&gt;. Both cases use the same ranking method and a budget that matches each proof’s size.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Why it matters&lt;/h3&gt;&lt;p&gt;Recognizing some decisive bars is easier than assembling all the evidence needed for a checkable explanation. The longer proofs expose that gap.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rf-guide&quot; id=&quot;rf-guide-explanation-posthoc&quot; aria-label=&quot;How to read Post-hoc mask results&quot; hidden&gt;
+      &lt;div&gt;&lt;h3&gt;What the two bars mean&lt;/h3&gt;&lt;p&gt;A &lt;strong&gt;post-hoc mask&lt;/strong&gt; is a subset picked after the model makes its prediction. The faithfulness bar measures whether the model still says redundant using only that subset. The validity bar measures whether the subset really proves redundancy.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;What happened&lt;/h3&gt;&lt;p&gt;On the decoy graphs, GNNExplainer kept the MPNN’s prediction in &lt;strong&gt;40.1%&lt;/strong&gt; of the cases it predicted redundant. Its subset was a valid witness in only &lt;strong&gt;1.9%&lt;/strong&gt;. The oracle supplies a verified witness whenever the candidate really is redundant.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Why it matters&lt;/h3&gt;&lt;p&gt;Agreement with the model and agreement with the rigidity rule measure different things. A mask can preserve the answer while omitting necessary restraints.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rf-guide&quot; id=&quot;rf-guide-explanation-bottleneck&quot; aria-label=&quot;How to read Certificate bottleneck results&quot; hidden&gt;
+      &lt;div&gt;&lt;h3&gt;What the bottleneck does&lt;/h3&gt;&lt;p&gt;A &lt;strong&gt;certificate bottleneck&lt;/strong&gt; picks bars first and makes its prediction from the selected subgraph. Training showed it examples of valid witnesses. The accuracy bar covers all predictions. The validity bar covers sampled true redundant cases that the model called redundant.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;What happened&lt;/h3&gt;&lt;p&gt;On &lt;strong&gt;hard_eval&lt;/strong&gt;, the model reached 91% accuracy and 86% conditional witness validity. On the larger D4L counterexamples, overall accuracy dropped to &lt;strong&gt;47%&lt;/strong&gt;. Validity was still 89% in the narrower slice, while the model got only &lt;strong&gt;13%&lt;/strong&gt; of independent queries right.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Why it matters&lt;/h3&gt;&lt;p&gt;The model can supply good evidence on the redundant cases it gets right and still make many false redundancy calls. We need per-class accuracy alongside certificate validity to see both behaviors.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;rf-panel&quot; id=&quot;rf-edgegrad&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;rf-tab-edgegrad&quot; hidden&gt;
+    &lt;h2&gt;EdgeGrad was our strongest post-hoc explainer&lt;/h2&gt;
+    &lt;p class=&quot;rf-intro&quot;&gt;&lt;strong&gt;EdgeGrad&lt;/strong&gt; ranks each bar by how much slightly increasing its message weight would support the GNN’s current prediction. It computes this sensitivity on the original graph. The Explanations tab’s deletion test actually removes each bar and reruns a different model.&lt;/p&gt;
+    &lt;div class=&quot;rf-layout rf-results&quot;&gt;
+      &lt;div&gt;
+        &lt;h3&gt;How often did the selected bars prove redundancy?&lt;/h3&gt;
+        &lt;div class=&quot;table-responsive&quot;&gt;
+          &lt;table class=&quot;table table-sm&quot; aria-label=&quot;Validity at the oracle witness-size budget in Experiment 7&quot;&gt;
+            &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Test set&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;EdgeGrad&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;GNNExplainer&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;PGExplainer&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody class=&quot;tabular-nums&quot;&gt;
+              &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Hard set&lt;/th&gt;&lt;td class=&quot;text-end&quot;&gt;&lt;strong&gt;50%&lt;/strong&gt;&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;1%&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;D1 shallow&lt;/th&gt;&lt;td class=&quot;text-end&quot;&gt;&lt;strong&gt;52%&lt;/strong&gt;&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0%&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Deep v2&lt;/th&gt;&lt;td class=&quot;text-end&quot;&gt;&lt;strong&gt;15%&lt;/strong&gt;&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0%&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;D4&lt;/th&gt;&lt;td class=&quot;text-end&quot;&gt;&lt;strong&gt;44%&lt;/strong&gt;&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;2%&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;D4L&lt;/th&gt;&lt;td class=&quot;text-end&quot;&gt;&lt;strong&gt;9%&lt;/strong&gt;&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;0%&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;text-small text-muted&quot;&gt;Experiment 7 · same mask-trained MPNN, three seeds · sampled true redundant cases called redundant by the model · each method gets the size of an oracle-found witness.&lt;/p&gt;
+        &lt;p&gt;EdgeGrad wins this comparison. Its validity still falls to 15% on deep v2 and 9% on D4L, even with the supplied budget.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;h3&gt;How early did a complete proof appear in the ranking?&lt;/h3&gt;
+        &lt;div class=&quot;table-responsive&quot;&gt;
+          &lt;table class=&quot;table table-sm&quot; aria-label=&quot;Mean percentage of bars needed for the first valid prefix in the frozen pilot&quot;&gt;
+            &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Test set&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;EdgeGrad&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;Edge ID&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;Random&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody class=&quot;tabular-nums&quot;&gt;
+              &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Multiple witnesses&lt;/th&gt;&lt;td class=&quot;text-end&quot;&gt;&lt;strong&gt;37%&lt;/strong&gt;&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;85%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;86%&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Symmetric witnesses&lt;/th&gt;&lt;td class=&quot;text-end&quot;&gt;&lt;strong&gt;66%&lt;/strong&gt;&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;75%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;82%&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;48-joint matched edits&lt;/th&gt;&lt;td class=&quot;text-end&quot;&gt;&lt;strong&gt;94%&lt;/strong&gt;&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;100%&lt;/td&gt;&lt;td class=&quot;text-end&quot;&gt;100%&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;text-small text-muted&quot;&gt;Frozen pilot · 288 graphs · three mask-trained MPNN seeds · averages on true redundant queries. Lower means the exact check found a proof earlier. The ranking uses the graph and the candidate. The check measures the first proof-containing prefix.&lt;/p&gt;
+        &lt;p&gt;At the fixed 75% budget, EdgeGrad reached 100%, 60%, and 0% validity across the three rows. On the 48-joint cases, the proof alone uses 81 of 92 bars, so a 75% budget cannot fit it.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rf-guide&quot; aria-label=&quot;Roles of the oracle&quot;&gt;
+      &lt;div&gt;&lt;h3&gt;Labels and training&lt;/h3&gt;&lt;p&gt;The &lt;strong&gt;oracle&lt;/strong&gt; applies the mathematical rigidity test. It checks whether adding the candidate increases the number of independent constraints. It supplies labels, and some runs also learn from oracle-derived rank or witness targets.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Test setup and grading&lt;/h3&gt;&lt;p&gt;In the raw EdgeGrad comparison, the witness size sets the test budget and the oracle grades the model’s selected bars. The forward pass uses the graph and marked endpoints. In the separate &lt;strong&gt;proof injection&lt;/strong&gt; diagnostic the model really does see the true witness. F+rank still called essentially every long-witness case independent.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Verification at prediction time&lt;/h3&gt;&lt;p&gt;In the hybrid, the exact solver finds the proof and guarantees its validity. Earlier runs reported 99–100% valid &lt;em&gt;and&lt;/em&gt; faithful explanations on selected masked-model families. &lt;strong&gt;Faithful&lt;/strong&gt; means that the GNN keeps its prediction on the proof alone. That agreement has to be tested separately.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rf-results&quot;&gt;
+      &lt;h3&gt;Design to use&lt;/h3&gt;
+      &lt;p class=&quot;rf-intro&quot;&gt;Show which bars EdgeGrad ranks highly, what the exact evidence proves, and whether the GNN keeps its prediction on that evidence. When a redundant query has several proofs, EdgeGrad can prioritize the search. An unsuccessful partial search still needs the full exact decision. For an independent query, show a basis of the original bars that can accept the proposed bar.&lt;/p&gt;
+      &lt;p class=&quot;rf-intro&quot;&gt;In this pilot, full exact extraction verified all 288 queries regardless of edge order. Among the correct GNN redundancy calls, the extracted proof preserved the call in 100% of the two small-graph cohorts and 98.5% of the 48-joint cohort for every ordering. The same GNN got just 54% of all 48-joint queries right. A runtime benefit remains untested.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;rf-panel&quot; id=&quot;rf-fixes&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;rf-tab-fixes&quot; hidden&gt;
+    &lt;div class=&quot;rf-chart&quot; data-viz-composition&gt;
+      &lt;h2&gt;What changed after a fix&lt;/h2&gt;
+      &lt;div class=&quot;viz-controls rf-controls&quot;&gt;
+        &lt;label class=&quot;form-label&quot; for=&quot;rf-fix&quot;&gt;Experiment
+          &lt;select class=&quot;form-select&quot; id=&quot;rf-fix&quot;&gt;&lt;option value=&quot;head&quot;&gt;Frozen readout&lt;/option&gt;&lt;option value=&quot;loss&quot;&gt;Training losses&lt;/option&gt;&lt;/select&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+      &lt;p id=&quot;rf-fix-caption&quot; class=&quot;rf-caption text-small text-muted&quot;&gt;Experiment 9 · fresh bipartite circuit family and the D4 guardrail · archived test results&lt;/p&gt;
+      &lt;div data-viz-container&gt;&lt;/div&gt;
+      &lt;script type=&quot;application/json&quot; data-viz-chart data-config=&quot;fix-head&quot;&gt;{&quot;id&quot;:&quot;fix-head&quot;,&quot;title&quot;:&quot;Frozen readout trade-offs&quot;,&quot;showHeader&quot;:false,&quot;height&quot;:290,&quot;columns&quot;:[&quot;Test metric&quot;,&quot;Original head&quot;,&quot;Threshold adjustment&quot;,&quot;Linear readout&quot;],&quot;rows&quot;:[[&quot;Long-witness pairs&quot;,0.0078125,0.0390625,0.159375],[&quot;Short-witness pairs&quot;,0.8984375,0.925,0.846875],[&quot;Independent, short&quot;,0.9984375,0.9546875,0.8546875],[&quot;D4 pairs&quot;,0.9695364238410596,0.9337748344370861,0.7933774834437086]],&quot;spec&quot;:{&quot;type&quot;:&quot;bar&quot;,&quot;x&quot;:&quot;Test metric&quot;,&quot;y&quot;:[&quot;Original head&quot;,&quot;Threshold adjustment&quot;,&quot;Linear readout&quot;],&quot;yLabel&quot;:&quot;Accuracy&quot;,&quot;yDomain&quot;:[0,1],&quot;showValues&quot;:true,&quot;valueFormat&quot;:{&quot;style&quot;:&quot;percent&quot;,&quot;maximumFractionDigits&quot;:1}}}&lt;/script&gt;
+      &lt;script type=&quot;application/json&quot; data-viz-chart data-config=&quot;fix-loss&quot;&gt;{&quot;id&quot;:&quot;fix-loss&quot;,&quot;title&quot;:&quot;Auxiliary loss trade-offs&quot;,&quot;showHeader&quot;:false,&quot;height&quot;:290,&quot;columns&quot;:[&quot;Test metric&quot;,&quot;F baseline&quot;,&quot;Certificate loss&quot;,&quot;Rank loss&quot;],&quot;rows&quot;:[[&quot;D4 pairs&quot;,0.98,0.73,0.97],[&quot;D4L 51+ pairs&quot;,0.66,0.42,0.69],[&quot;Irrelevant padding&quot;,0.95,0.79,0.97],[&quot;True witness accepted&quot;,0.66,0.71,0.68]],&quot;spec&quot;:{&quot;type&quot;:&quot;bar&quot;,&quot;x&quot;:&quot;Test metric&quot;,&quot;y&quot;:[&quot;F baseline&quot;,&quot;Certificate loss&quot;,&quot;Rank loss&quot;],&quot;yLabel&quot;:&quot;Accuracy or acceptance rate&quot;,&quot;yDomain&quot;:[0,1],&quot;showValues&quot;:true,&quot;valueFormat&quot;:{&quot;style&quot;:&quot;percent&quot;,&quot;maximumFractionDigits&quot;:1}}}&lt;/script&gt;
+      &lt;p id=&quot;rf-fix-note&quot; class=&quot;rf-chart-note text-small&quot;&gt;The new readout improved long-witness pair accuracy. Complete long-proof recovery rose from 0% to 0.8%, and three guardrails failed.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rf-guide&quot; id=&quot;rf-guide-fix-head&quot; aria-label=&quot;How to read Frozen readout results&quot;&gt;
+      &lt;div&gt;&lt;h3&gt;What changed&lt;/h3&gt;&lt;p&gt;The &lt;strong&gt;readout&lt;/strong&gt; turns the encoder’s representation of the two joints into a decision. We kept the encoder weights frozen and compared its original head, a different cutoff for the same scores, and a new linear head. We locked the settings on validation graphs before opening the test family.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;What improved and what slipped&lt;/h3&gt;&lt;p&gt;Long-proof pair accuracy was &lt;strong&gt;0.8% → 3.9% → 15.9%&lt;/strong&gt; across those three choices. The linear head also lowered D4 pair accuracy from &lt;strong&gt;97% to 79%&lt;/strong&gt; and short-witness independent accuracy from about &lt;strong&gt;100% to 85.5%&lt;/strong&gt;.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Why it matters&lt;/h3&gt;&lt;p&gt;A small head can recover some useful signal already in the encoder. On this test the gain came with more mistakes elsewhere and almost no improvement in recovering a complete long proof.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rf-guide&quot; id=&quot;rf-guide-fix-loss&quot; aria-label=&quot;How to read Training loss results&quot; hidden&gt;
+      &lt;div&gt;&lt;h3&gt;What changed&lt;/h3&gt;&lt;p&gt;The &lt;strong&gt;certificate loss&lt;/strong&gt; teaches the model to respond to a valid witness and to reject a version with a decisive bar missing. The &lt;strong&gt;rank loss&lt;/strong&gt; also asks it to predict whether adding a bar to a sampled subgraph increases the number of independent constraints.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;What the bars say&lt;/h3&gt;&lt;p&gt;Certificate loss raised true-witness acceptance from &lt;strong&gt;66% to 71%&lt;/strong&gt;, while D4 pair accuracy fell from &lt;strong&gt;98% to 73%&lt;/strong&gt; and the largest D4L bin fell from &lt;strong&gt;66% to 42%&lt;/strong&gt;. The rank head preserved much more of that performance.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Why it matters&lt;/h3&gt;&lt;p&gt;Recognizing a supplied witness is one test. Generalizing the decision to unfamiliar graphs is another. An objective can help the first while making the second worse, so an improvement on one bar needs to be read alongside the other bars.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;rf-panel&quot; id=&quot;rf-exact&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;rf-tab-exact&quot; hidden&gt;
+    &lt;div class=&quot;rf-layout&quot;&gt;
+      &lt;div&gt;
+        &lt;h2&gt;A decision with checkable evidence&lt;/h2&gt;
+        &lt;div class=&quot;viz-controls rf-controls&quot; role=&quot;group&quot; aria-label=&quot;Show the certificate for each exact outcome&quot;&gt;
+          &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-exact=&quot;redundant&quot; aria-pressed=&quot;true&quot;&gt;Redundant query&lt;/button&gt;
+          &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-exact=&quot;independent&quot; aria-pressed=&quot;false&quot;&gt;Independent query&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;svg class=&quot;rf-svg&quot; id=&quot;rf-exact-svg&quot; role=&quot;img&quot; aria-label=&quot;A checkable circuit for redundancy or a basis that can accept the proposed bar for independence&quot;&gt;&lt;/svg&gt;
+        &lt;div class=&quot;rf-legend text-small&quot;&gt;&lt;span class=&quot;rf-key&quot;&gt;&lt;span class=&quot;rf-swatch&quot;&gt;&lt;/span&gt;Evidence bars&lt;/span&gt;&lt;span class=&quot;rf-key&quot;&gt;&lt;span class=&quot;rf-swatch rf-key-candidate&quot;&gt;&lt;/span&gt;Proposed bar&lt;/span&gt;&lt;/div&gt;
+        &lt;p id=&quot;rf-exact-status&quot; class=&quot;rf-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+        &lt;p class=&quot;text-small tabular-nums&quot;&gt;1,742 decisions matched the stored labels, with independent verification of the returned evidence.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;rf-chart&quot; data-viz-composition&gt;
+        &lt;h2&gt;Runtime on the same graphs&lt;/h2&gt;
+        &lt;p class=&quot;rf-caption text-small text-muted&quot;&gt;Local CPU · 32 graphs per size · one frozen checkpoint · median milliseconds per graph&lt;/p&gt;
+        &lt;div data-viz-container&gt;&lt;/div&gt;
+        &lt;script type=&quot;application/json&quot; data-viz-chart data-config=&quot;exact&quot;&gt;{&quot;id&quot;:&quot;exact&quot;,&quot;title&quot;:&quot;Exact and learned runtime&quot;,&quot;showHeader&quot;:false,&quot;height&quot;:275,&quot;columns&quot;:[&quot;Joints&quot;,&quot;Exact decision + evidence&quot;,&quot;GNN, batched prediction&quot;],&quot;rows&quot;:[[32,0.15465571875,2.75153396875],[64,0.3660755625,10.24191459375],[100,0.65127575,32.15190615625]],&quot;spec&quot;:{&quot;type&quot;:&quot;line&quot;,&quot;x&quot;:&quot;Joints&quot;,&quot;y&quot;:[&quot;Exact decision + evidence&quot;,&quot;GNN, batched prediction&quot;],&quot;xLabel&quot;:&quot;Joints&quot;,&quot;yLabel&quot;:&quot;ms per graph (log scale)&quot;,&quot;yScale&quot;:&quot;log&quot;,&quot;yDomain&quot;:[0.1,50]}}&lt;/script&gt;
+        &lt;p class=&quot;rf-chart-note text-small&quot;&gt;Exact includes the decision and evidence; batched GNN timing includes prediction.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rf-guide&quot; aria-label=&quot;How to read Exact baseline&quot;&gt;
+      &lt;div&gt;&lt;h3&gt;How the solver explains each answer&lt;/h3&gt;&lt;p&gt;The &lt;strong&gt;pebble game&lt;/strong&gt; checks which bars add independent constraints. If it rejects the proposed bar, it can return a circuit showing which existing bars already constrain it. If it accepts the bar, it can return a &lt;strong&gt;basis&lt;/strong&gt;—independent bars that account for the existing constraints and can still accept the new bar.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;What the timing measures&lt;/h3&gt;&lt;p&gt;The chart compares the median runtime per graph on the same local CPU workload. At 100 joints, the exact method returned a decision and evidence in about &lt;strong&gt;0.65 ms&lt;/strong&gt;. The batched GNN took about &lt;strong&gt;32 ms&lt;/strong&gt; for prediction. The log scale makes both timings visible.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Why it matters&lt;/h3&gt;&lt;p&gt;Exact rigidity decisions with checkable evidence already work on these graphs. The learning question is whether a model can find the right evidence reliably or help the solver reduce work. This timing gives any proposed speedup a concrete baseline.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;rf-panel&quot; id=&quot;rf-discoveries&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;rf-tab-discoveries&quot; hidden&gt;
+    &lt;h2&gt;What the experiments established&lt;/h2&gt;
+    &lt;p class=&quot;rf-intro&quot;&gt;Graph growth has two different effects. An attachment at a single joint can increase the graph size without changing the proof. Growth inside the witness increases the evidence the model has to assemble.&lt;/p&gt;
+    &lt;div class=&quot;rf-findings rf-results&quot;&gt;
+      &lt;div&gt;&lt;h3&gt;We solved the irrelevant-attachment problem&lt;/h3&gt;&lt;p&gt;Exact localization removes bars attached through a single joint while preserving the candidate’s true label. On the padded benchmark near 48 joints, the same MPNN went from &lt;strong&gt;30% to 96%&lt;/strong&gt; pair accuracy. The localization guarantee applies to this kind of attachment.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;We exposed shortcuts and a structural limit&lt;/h3&gt;&lt;p&gt;The localized MPNN gets &lt;strong&gt;92–96%&lt;/strong&gt; of deep chain and tree pairs right and &lt;strong&gt;13%&lt;/strong&gt; on D4, where opposite answers share a candidate block and its bar count. The wheel example separately proves a limit of standard message passing bounded by 1-WL.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;The model detects some proof-breaking edits&lt;/h3&gt;&lt;p&gt;At 48 joints with degree counts, base rank and candidate neighborhoods held fixed, an MPNN ranked the redundant edit above its independent mate in &lt;strong&gt;88%&lt;/strong&gt; of pairs. It correctly labeled both in &lt;strong&gt;19%&lt;/strong&gt;. The scores contain information that the decision rule uses unreliably.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Recognizing bars and recovering a proof differ&lt;/h3&gt;&lt;p&gt;Pair-state F’s full deletion-based witness recovery went from &lt;strong&gt;88% to 0%&lt;/strong&gt; from short to long matched proofs, even with the correct budget. The separate EdgeGrad pilot finds evidence early in small graphs with alternatives and still needs about &lt;strong&gt;94%&lt;/strong&gt; of the bars on the 48-joint cohort.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;The cheap learned fixes were partial&lt;/h3&gt;&lt;p&gt;A new head improved long-witness pair accuracy from &lt;strong&gt;0.8% to 15.9%&lt;/strong&gt; and reduced D4 accuracy from &lt;strong&gt;97% to 79%&lt;/strong&gt;. The tested certificate and rank losses also left major failure cases. Generalization to larger proofs remains open for these models.&lt;/p&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;h3&gt;Exact decisions and evidence already scale on these tests&lt;/h3&gt;&lt;p&gt;The pebble game matched &lt;strong&gt;1,742&lt;/strong&gt; stored labels with independently checked evidence in the original audit. On the local 100-joint CPU workload it returned a decision and evidence in &lt;strong&gt;0.65 ms&lt;/strong&gt; per graph versus about &lt;strong&gt;32 ms&lt;/strong&gt; for batched GNN prediction. The useful learned contribution to test is how it prioritizes evidence or reduces exact work.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;script type=&quot;application/json&quot; id=&quot;rf-graph-data&quot;&gt;{&quot;graph&quot;:{&quot;id&quot;:&quot;ext0&quot;,&quot;xy&quot;:[[0.3159,0.3756],[0.445,0.3811],[0.2383,0.88],[0.1596,0.4111],[0.3567,0.5176],[0.1721,0.2916],[0.4148,0.2912],[0.1568,0.5524],[0.2086,0.1726],[0.4104,0.5866],[0.055,0.3013],[0.1529,0.6882],[0.2707,0.422],[0.3015,0.13],[0.3661,0.8293],[0.3075,0.2405],[0.5,0.33],[0.5,0.68],[0.56,0.33],[0.56,0.68],[0.62,0.33],[0.62,0.68],[0.68,0.33],[0.68,0.68],[0.74,0.33],[0.74,0.68],[0.8,0.33],[0.8,0.68],[0.86,0.33],[0.86,0.68],[0.92,0.33],[0.92,0.68]],&quot;other&quot;:{&quot;edges&quot;:[[0,3,1,1],[0,4,1,1],[0,9,1,1],[0,12,1,1],[0,13,1,1],[0,15,1,1],[1,6,0,0],[1,9,0,0],[1,15,0,0],[2,11,0,0],[2,14,0,0],[3,5,1,1],[3,7,0,0],[3,8,1,1],[3,10,0,0],[3,11,0,0],[4,9,1,1],[4,12,1,1],[5,10,0,0],[5,12,1,1],[5,15,1,1],[6,12,0,0],[7,11,0,0],[7,16,0,0],[7,17,0,0],[8,13,1,1],[8,15,1,1],[9,14,0,0],[12,16,0,0],[12,17,0,0],[13,15,1,1],[16,18,0,0],[16,19,0,0],[17,18,0,0],[17,19,0,0],[18,20,0,0],[18,21,0,0],[19,20,0,0],[19,21,0,0],[20,22,0,0],[20,23,0,0],[21,22,0,0],[21,23,0,0],[22,24,0,0],[22,25,0,0],[23,24,0,0],[23,25,0,0],[24,26,0,0],[24,27,0,0],[25,26,0,0],[25,27,0,0],[26,28,0,0],[26,29,0,0],[27,28,0,0],[27,29,0,0],[28,30,0,0],[28,31,0,0],[29,30,0,0],[29,31,0,0],[30,31,0,0]],&quot;complete&quot;:true,&quot;valid&quot;:true,&quot;candidate&quot;:[3,9],&quot;proof&quot;:15,&quot;selected&quot;:15,&quot;correct&quot;:15},&quot;witness&quot;:{&quot;edges&quot;:[[0,3,1,1],[0,4,1,1],[0,9,1,1],[0,12,1,1],[0,13,1,1],[0,15,1,1],[1,6,0,1],[1,9,0,1],[1,15,0,1],[2,11,0,0],[2,14,0,1],[3,5,1,1],[3,7,0,1],[3,8,1,1],[3,10,0,0],[3,11,0,0],[4,9,1,1],[4,12,1,1],[5,10,0,0],[5,12,1,1],[5,15,1,1],[6,12,0,1],[7,11,0,0],[7,12,0,1],[8,13,1,1],[8,16,1,1],[8,17,1,1],[9,14,0,0],[13,15,1,1],[15,16,1,1],[15,17,1,1],[16,18,1,0],[16,19,1,0],[17,18,1,0],[17,19,1,0],[18,20,1,1],[18,21,1,0],[19,20,1,0],[19,21,1,0],[20,22,1,1],[20,23,1,1],[21,22,1,1],[21,23,1,1],[22,24,1,1],[22,25,1,1],[23,24,1,1],[23,25,1,1],[24,26,1,1],[24,27,1,1],[25,26,1,1],[25,27,1,1],[26,28,1,1],[26,29,1,1],[27,28,1,1],[27,29,1,1],[28,30,1,1],[28,31,1,1],[29,30,1,1],[29,31,1,1],[30,31,1,1]],&quot;complete&quot;:false,&quot;valid&quot;:false,&quot;candidate&quot;:[3,9],&quot;proof&quot;:47,&quot;selected&quot;:47,&quot;correct&quot;:40}},&quot;growth&quot;:{&quot;pair&quot;:[0.0921875,0.7828125],&quot;order&quot;:[0.8515625,0.9890625]},&quot;scores&quot;:{&quot;samples&quot;:{&quot;16&quot;:{&quot;id&quot;:&quot;equal_rank_min_degree-one_extension-16-0&quot;,&quot;MPNN&quot;:[6.930550575256348,-4.6563262939453125],&quot;F+rank&quot;:[3.4467668533325195,-11.588863372802734],&quot;F&quot;:[2.2570302486419678,-1.6911771297454834]},&quot;32&quot;:{&quot;id&quot;:&quot;equal_rank_min_degree-one_extension-32-4&quot;,&quot;MPNN&quot;:[5.5941362380981445,1.739132285118103],&quot;F+rank&quot;:[-9.779987335205078,-9.953290939331055],&quot;F&quot;:[-5.840888977050781,-6.1401472091674805]},&quot;48&quot;:{&quot;id&quot;:&quot;equal_rank_min_degree-one_extension-48-10&quot;,&quot;MPNN&quot;:[8.343271255493164,3.8311376571655273],&quot;F+rank&quot;:[-9.977018356323242,-10.158177375793457],&quot;F&quot;:[-5.992900848388672,-6.096014499664307]}},&quot;model&quot;:{&quot;MPNN&quot;:[{&quot;matched_order&quot;:1.0,&quot;matched_correct&quot;:0.875,&quot;redundant_correct&quot;:0.9833333333333333,&quot;independent_correct&quot;:0.8916666666666667},{&quot;matched_order&quot;:0.95,&quot;matched_correct&quot;:0.3,&quot;redundant_correct&quot;:0.9666666666666667,&quot;independent_correct&quot;:0.3333333333333333},{&quot;matched_order&quot;:0.8833333333333333,&quot;matched_correct&quot;:0.19166666666666668,&quot;redundant_correct&quot;:0.8416666666666667,&quot;independent_correct&quot;:0.3416666666666667}],&quot;F&quot;:[{&quot;matched_order&quot;:1.0,&quot;matched_correct&quot;:0.9083333333333333,&quot;redundant_correct&quot;:0.9083333333333333,&quot;independent_correct&quot;:1.0},{&quot;matched_order&quot;:0.6583333333333333,&quot;matched_correct&quot;:0.025,&quot;redundant_correct&quot;:0.041666666666666664,&quot;independent_correct&quot;:0.9833333333333333},{&quot;matched_order&quot;:0.5833333333333334,&quot;matched_correct&quot;:0.016666666666666666,&quot;redundant_correct&quot;:0.075,&quot;independent_correct&quot;:0.9333333333333333}],&quot;F+rank&quot;:[{&quot;matched_order&quot;:1.0,&quot;matched_correct&quot;:0.975,&quot;redundant_correct&quot;:0.9916666666666667,&quot;independent_correct&quot;:0.9833333333333333},{&quot;matched_order&quot;:0.65,&quot;matched_correct&quot;:0.041666666666666664,&quot;redundant_correct&quot;:0.058333333333333334,&quot;independent_correct&quot;:0.975},{&quot;matched_order&quot;:0.6666666666666666,&quot;matched_correct&quot;:0.025,&quot;redundant_correct&quot;:0.041666666666666664,&quot;independent_correct&quot;:0.9833333333333333}]}},&quot;occlusion&quot;:[[0.5852990483325425,0.0],[0.9912454692123981,0.8833333333333333]],&quot;frozen&quot;:{&quot;metrics&quot;:{&quot;original&quot;:{&quot;long_pair&quot;:0.0078125,&quot;short_pair&quot;:0.8984375,&quot;long_redundant&quot;:0.0078125,&quot;short_redundant&quot;:0.9,&quot;long_independent&quot;:1.0,&quot;short_independent&quot;:0.9984375,&quot;long_order&quot;:0.8265625,&quot;short_order&quot;:1.0,&quot;d4_pair&quot;:0.9695364238410596},&quot;calibrated&quot;:{&quot;long_pair&quot;:0.0390625,&quot;short_pair&quot;:0.925,&quot;long_redundant&quot;:0.0421875,&quot;short_redundant&quot;:0.9703125,&quot;long_independent&quot;:0.9890625,&quot;short_independent&quot;:0.9546875,&quot;long_order&quot;:0.8265625,&quot;short_order&quot;:1.0,&quot;d4_pair&quot;:0.9337748344370861},&quot;linear&quot;:{&quot;long_pair&quot;:0.159375,&quot;short_pair&quot;:0.846875,&quot;long_redundant&quot;:0.184375,&quot;short_redundant&quot;:0.9921875,&quot;long_independent&quot;:0.9546875,&quot;short_independent&quot;:0.8546875,&quot;long_order&quot;:0.8578125,&quot;short_order&quot;:1.0,&quot;d4_pair&quot;:0.7933774834437086}},&quot;long_gain_vs_original&quot;:{&quot;gain&quot;:0.1515625,&quot;ci95&quot;:[0.075,0.2296875]},&quot;long_gain_vs_calibrated&quot;:{&quot;gain&quot;:0.1203125,&quot;ci95&quot;:[0.0578125,0.1828125]},&quot;guardrail_changes&quot;:{&quot;short_pair&quot;:-0.051562499999999956,&quot;long_independent&quot;:-0.04531249999999998,&quot;short_independent&quot;:-0.14374999999999993,&quot;d4_pair&quot;:-0.17615894039735103},&quot;meets_criteria&quot;:false,&quot;explanations&quot;:{&quot;original&quot;:{&quot;long&quot;:{&quot;auc&quot;:0.5909783170884401,&quot;complete&quot;:0.0},&quot;short&quot;:{&quot;auc&quot;:1.0,&quot;complete&quot;:1.0}},&quot;linear&quot;:{&quot;long&quot;:{&quot;auc&quot;:0.5699813026832932,&quot;complete&quot;:0.008333333333333333},&quot;short&quot;:{&quot;auc&quot;:1.0,&quot;complete&quot;:1.0}}}},&quot;timing&quot;:{&quot;32&quot;:{&quot;exact_decision_and_evidence&quot;:0.15465571875,&quot;frozen_GNN_prediction_single&quot;:7.44877,&quot;frozen_GNN_prediction_batch32&quot;:2.75153396875},&quot;64&quot;:{&quot;exact_decision_and_evidence&quot;:0.3660755625,&quot;frozen_GNN_prediction_single&quot;:14.01623040625,&quot;frozen_GNN_prediction_batch32&quot;:10.24191459375},&quot;100&quot;:{&quot;exact_decision_and_evidence&quot;:0.65127575,&quot;frozen_GNN_prediction_single&quot;:36.12039584375,&quot;frozen_GNN_prediction_batch32&quot;:32.15190615625}},&quot;exact&quot;:{&quot;bipartite&quot;:{&quot;records&quot;:512,&quot;max_vertices&quot;:32,&quot;certificates_verified&quot;:256,&quot;independence_evidence_verified&quot;:256,&quot;median_decision_and_witness_ms&quot;:0.1611725,&quot;median_certificate_bars&quot;:32.0},&quot;D4L&quot;:{&quot;records&quot;:808,&quot;max_vertices&quot;:70,&quot;certificates_verified&quot;:404,&quot;independence_evidence_verified&quot;:404,&quot;median_decision_and_witness_ms&quot;:0.2404375,&quot;median_certificate_bars&quot;:17.0},&quot;OOD&quot;:{&quot;records&quot;:284,&quot;max_vertices&quot;:48,&quot;certificates_verified&quot;:142,&quot;independence_evidence_verified&quot;:142,&quot;median_decision_and_witness_ms&quot;:0.1249055,&quot;median_certificate_bars&quot;:29.0},&quot;OOD (100 vertices)&quot;:{&quot;records&quot;:66,&quot;max_vertices&quot;:100,&quot;certificates_verified&quot;:33,&quot;independence_evidence_verified&quot;:33,&quot;median_decision_and_witness_ms&quot;:0.783865,&quot;median_certificate_bars&quot;:25},&quot;OOD (64 vertices)&quot;:{&quot;records&quot;:72,&quot;max_vertices&quot;:64,&quot;certificates_verified&quot;:36,&quot;independence_evidence_verified&quot;:36,&quot;median_decision_and_witness_ms&quot;:0.391334,&quot;median_certificate_bars&quot;:22.0}},&quot;threshold&quot;:{&quot;columns&quot;:[&quot;long pair&quot;,&quot;short pair&quot;,&quot;long independent&quot;,&quot;short independent&quot;,&quot;D4 pair&quot;],&quot;pair_specific_threshold_ceiling&quot;:0.8265625,&quot;zero&quot;:[0.0078125,0.8984375,1.0,0.9984375,0.9695364238410596],&quot;hindsight_best&quot;:[0.3984375,0.3453125,0.578125,0.3453125,0.4066225165562914],&quot;hindsight_best_with_guardrails&quot;:[0.04375,0.9203125,0.9890625,0.9484375,0.928476821192053],&quot;hindsight_threshold&quot;:-8.306642532348633,&quot;guardrailed_hindsight_threshold&quot;:-2.141556739807129}}&lt;/script&gt;
+&lt;/div&gt;
+&lt;script&gt;
+(() =&gt; {
+  const root = document.getElementById(&#x27;rigidity-findings&#x27;);
+  const byId = (name) =&gt; document.getElementById(`rf-${name}`);
+  const data = JSON.parse(byId(&#x27;graph-data&#x27;).textContent);
+  const ns = &#x27;http://www.w3.org/2000/svg&#x27;;
+  const motion = matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+  const state = {context:&#x27;0&#x27;, growth:&#x27;other&#x27;, wheel:&#x27;wheel&#x27;, exact:&#x27;redundant&#x27;};
+  const previous = new WeakMap();
+  const rafs = new WeakMap();
+
+  function draw(tag, attrs, text) {
+    const el = document.createElementNS(ns, tag);
+    for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  function dimensions(svg) {
+    if (!svg.clientWidth) return null;
+    const box = [svg.clientWidth, svg.clientHeight];
+    svg.setAttribute(&#x27;viewBox&#x27;, `0 0 ${box.join(&#x27; &#x27;)}`);
+    return box;
+  }
+  function network(svg, picture, animate) {
+    const box = dimensions(svg);
+    if (!box) return;
+    const [w,h] = box;
+    const old = previous.get(svg);
+    cancelAnimationFrame(rafs.get(svg));
+    const xy = picture.xy.map(([x,y]) =&gt; [x*w,y*h]);
+    const from = old?.xy ?? xy;
+    const oldEdges = old?.edges ?? new Set(picture.edges.map(e=&gt;`${e[0]}-${e[1]}`));
+    const edges = picture.edges.map(([a,b,kind]) =&gt; ({a,b,key:`${a}-${b}`,line:draw(&#x27;line&#x27;,{class:`rf-${kind ?? &#x27;edge&#x27;}`})}));
+    const candidate = draw(&#x27;line&#x27;,{class:&#x27;rf-query&#x27;});
+    const joints = xy.map((_,i) =&gt; draw(&#x27;circle&#x27;,{r:picture.candidate.includes(i)?5.6:(xy.length&gt;20?2.8:4),class:picture.candidate.includes(i)?&#x27;rf-endpoint&#x27;:&#x27;rf-joint&#x27;}));
+    const labels = picture.candidate.map((i,j)=&gt;({i,label:draw(&#x27;text&#x27;,{&#x27;font-size&#x27;:12,&#x27;text-anchor&#x27;:&#x27;middle&#x27;},j===0?&#x27;u&#x27;:&#x27;v&#x27;)}));
+    const block = picture.block ? draw(&#x27;polygon&#x27;,{class:&#x27;rf-block&#x27;}) : null;
+    const active = new Set(picture.visible ?? xy.map((_,i)=&gt;i));
+    svg.replaceChildren(...(block ? [block] : []), ...edges.map(x=&gt;x.line), candidate,
+      ...joints.filter((_,i)=&gt;active.has(i)), ...labels.map(x=&gt;x.label));
+    const position = (i,t)=&gt;xy[i].map((v,j)=&gt;(from[i]?.[j] ?? v)*(1-t)+v*t);
+    const lineAt = (el,a,b)=&gt;{
+      el.setAttribute(&#x27;x1&#x27;,a[0]); el.setAttribute(&#x27;y1&#x27;,a[1]); el.setAttribute(&#x27;x2&#x27;,b[0]); el.setAttribute(&#x27;y2&#x27;,b[1]);
+    };
+    function frame(t) {
+      if (block) block.setAttribute(&#x27;points&#x27;,picture.block.map(i=&gt;position(i,t).join(&#x27;,&#x27;)).join(&#x27; &#x27;));
+      for (const e of edges) {
+        const a = position(e.a,t), b = position(e.b,t);
+        const end = oldEdges.has(e.key)?b:b.map((v,j)=&gt;a[j]+(v-a[j])*t);
+        lineAt(e.line,a,end);
+      }
+      lineAt(candidate,...picture.candidate.map(i=&gt;position(i,t)));
+      joints.forEach((el,i)=&gt;{const [x,y]=position(i,t); el.setAttribute(&#x27;cx&#x27;,x); el.setAttribute(&#x27;cy&#x27;,y);});
+      labels.forEach(({i,label})=&gt;{const [x,y]=position(i,t); label.setAttribute(&#x27;x&#x27;,x); label.setAttribute(&#x27;y&#x27;,y-12);});
+    }
+    previous.set(svg,{xy,edges:new Set(edges.map(x=&gt;x.key))});
+    if (animate &amp;&amp; old &amp;&amp; !motion.matches) {
+      const start=performance.now();
+      const step=now=&gt;{const t=Math.min(1,(now-start)/390); frame(1-(1-t)**3); if (t&lt;1) rafs.set(svg,requestAnimationFrame(step));};
+      frame(0);
+      rafs.set(svg,requestAnimationFrame(step));
+    } else frame(1);
+  }
+
+  const diamondXY = [[.095,.55],[.44,.55],[.27,.19],[.27,.87],[.60,.25],[.62,.80],[.76,.38],[.88,.18],[.90,.62]];
+  const diamond = [[0,2],[0,3],[1,2],[1,3],[2,3]];
+  const attach = [[1,4],[1,5],[4,5],[4,6],[5,6],[6,7],[6,8],[7,8]];
+  function showContext(animate) {
+    const added=state.context===&#x27;1&#x27;;
+    network(byId(&#x27;context-svg&#x27;), {xy:diamondXY, candidate:[0,1],block:[0,2,1,3],
+      visible:added?[0,1,2,3,4,5,6,7,8]:[0,1,2,3],
+      edges:[...diamond.map(e=&gt;[...e,&#x27;evidence&#x27;]),...(added?attach.map(e=&gt;[...e,&#x27;attached&#x27;]):[])]},animate);
+    byId(&#x27;context-status&#x27;).textContent = added ? &#x27;9 joints · candidate still redundant · same 4-joint block&#x27; :
+      state.context===&#x27;2&#x27; ? &#x27;Localized input: 4 joints · candidate redundant&#x27; : &#x27;4 joints · candidate redundant&#x27;;
+  }
+  function showGrowth(animate) {
+    const g=data.graph[state.growth];
+    network(byId(&#x27;growth-svg&#x27;),{xy:data.graph.xy,candidate:g.candidate,edges:g.edges.map(([a,b,t])=&gt;[a,b,t?&#x27;evidence&#x27;:&#x27;attached&#x27;])},animate);
+    byId(&#x27;growth-status&#x27;).textContent=`32 joints · 60 bars · ${g.proof} bars in the verified witness · redundant`;
+  }
+  function showWheel(animate) {
+    if (state.wheel === &#x27;ear&#x27;) {
+      const xy=[[.12,.35],[.12,.72],[.38,.24],[.38,.82],[.73,.24],[.73,.82]];
+      const edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]].map(e=&gt;[...e,&#x27;evidence&#x27;]);
+      edges.push([2,4,&#x27;attached&#x27;],[4,5,&#x27;attached&#x27;],[3,5,&#x27;attached&#x27;]);
+      network(byId(&#x27;wheel-svg&#x27;), {xy,edges,candidate:[3,4]},animate);
+      byId(&#x27;wheel-status&#x27;).textContent=&#x27;Exact label: independent · the attached path can flex&#x27;;
+      byId(&#x27;limits-note&#x27;).textContent=&#x27;6 joints · 9 bars · rigidity rank 8. The complete four-joint subgraph has an extra bar.&#x27;;
+      return;
+    }
+    const one=state.wheel===&#x27;wheel&#x27;;
+    const xy=one?Array.from({length:8},(_,i)=&gt;{const a=Math.PI+i*Math.PI/4;return [.50+.30*Math.cos(a),.52+.38*Math.sin(a)];}):
+      [[.07,.52],[.21,.18],[.36,.52],[.21,.86],[.93,.52],[.79,.86],[.64,.52],[.79,.18]];
+    xy.push([.50,.52]);
+    const edges=Array.from({length:8},(_,i)=&gt;[i,8,&#x27;edge&#x27;]);
+    for(let i=0;i&lt;8;i++) edges.push([i,one?(i+1)%8:Math.floor(i/4)*4+(i+1)%4,&#x27;evidence&#x27;]);
+    network(byId(&#x27;wheel-svg&#x27;),{xy,edges,candidate:[0,4]},animate);
+    byId(&#x27;wheel-status&#x27;).textContent=one?&#x27;Exact label: redundant · one rigid wheel&#x27;:&#x27;Exact label: independent · the wheels meet at one hinge&#x27;;
+    byId(&#x27;limits-note&#x27;).textContent=&#x27;Same endpoint-marked 1-WL signature for the wheel and the two hinged wheels.&#x27;;
+  }
+  function proofLegend(mode) {
+    const legend=byId(&#x27;proof-legend&#x27;);
+    const items = mode===&#x27;compare&#x27; ? [[&#x27;&#x27;,&#x27;Correctly selected&#x27;],[&#x27;rf-key-missed&#x27;,&#x27;Missed proof bar&#x27;],[&#x27;rf-key-error&#x27;,&#x27;Extra selected bar&#x27;]] : [[mode===&#x27;oracle&#x27;?&#x27;&#x27;:&#x27;rf-key-error&#x27;,mode===&#x27;oracle&#x27;?&#x27;Verified witness&#x27;:&#x27;Model selection&#x27;]];
+    items.push([&#x27;rf-key-candidate&#x27;,&#x27;Proposed bar&#x27;]);
+    legend.replaceChildren(...items.map(([style,label])=&gt;{
+      const key=document.createElement(&#x27;span&#x27;), mark=document.createElement(&#x27;span&#x27;);
+      key.className=&#x27;rf-key&#x27;; mark.className=`rf-swatch ${style}`;
+      key.append(mark,document.createTextNode(label)); return key;
+    }));
+  }
+  function showProof(animate) {
+    const which=byId(&#x27;proof-length&#x27;).value, mode=byId(&#x27;proof-mode&#x27;).value;
+    const g=data.graph[which];
+    const edges=g.edges.map(([a,b,t,p])=&gt;{
+      let kind=&#x27;quiet rf-edge&#x27;;
+      if (mode===&#x27;oracle&#x27; &amp;&amp; t) kind=&#x27;evidence&#x27;;
+      if (mode===&#x27;selected&#x27; &amp;&amp; p) kind=&#x27;wrong&#x27;;
+      if (mode===&#x27;compare&#x27;) kind=t?(p?&#x27;evidence&#x27;:&#x27;missed&#x27;):(p?&#x27;wrong&#x27;:&#x27;edge rf-quiet&#x27;);
+      return [a,b,kind];
+    });
+    network(byId(&#x27;proof-svg&#x27;),{xy:data.graph.xy,candidate:g.candidate,edges},animate);
+    proofLegend(mode);
+    byId(&#x27;proof-status&#x27;).textContent=mode===&#x27;oracle&#x27;?`Verified witness · ${g.proof} bars`:
+      `${g.correct} of ${g.proof} proof bars recovered · ${g.complete?&#x27;valid complete witness&#x27;:(g.valid?&#x27;valid witness&#x27;:&#x27;incomplete witness&#x27;)}`;
+  }
+  function showScores() {
+    const svg=byId(&#x27;score-svg&#x27;), box=dimensions(svg);
+    if (!box) return;
+    const [w,h]=box;
+    const model=byId(&#x27;model&#x27;).value, sample=data.scores.samples[byId(&#x27;size&#x27;).value];
+    const r=sample[model], all=[0,...sample.MPNN,...sample[&#x27;F+rank&#x27;],...sample.F];
+    const lo=Math.min(...all), hi=Math.max(...all), extent=Math.max(1,hi-lo);
+    const x=v=&gt;20+(v-lo+extent*.11)/(extent*1.22)*(w-40);
+    const y=h-28, threshold=x(0);
+    const labels=[[&#x27;Redundant&#x27;,r[0],30,&#x27;var(--proof)&#x27;],[&#x27;Independent&#x27;,r[1],61,&#x27;var(--candidate)&#x27;]];
+    const elements=[draw(&#x27;line&#x27;,{x1:14,x2:w-14,y1:y,y2:y,class:&#x27;rf-separator&#x27;}),
+      draw(&#x27;line&#x27;,{x1:threshold,x2:threshold,y1:15,y2:y,stroke:&#x27;var(--muted-foreground)&#x27;,&#x27;stroke-dasharray&#x27;:&#x27;3 4&#x27;}),
+      draw(&#x27;text&#x27;,{x:threshold,y:y+17,&#x27;text-anchor&#x27;:&#x27;middle&#x27;,&#x27;font-size&#x27;:11,class:&#x27;rf-muted-label&#x27;},&#x27;0 · decision threshold&#x27;)];
+    for(const [label,value,level,color] of labels) {
+      const px=x(value);
+      elements.push(draw(&#x27;line&#x27;,{x1:px,x2:px,y1:level,y2:y,stroke:color,&#x27;stroke-opacity&#x27;:.35}));
+      const dot=draw(&#x27;circle&#x27;,{cx:px,cy:level,r:4.5,fill:color,&#x27;data-tooltip&#x27;:`${label}: ${value.toFixed(2)}`});
+      const onRight=px&gt;w*.53;
+      elements.push(dot,draw(&#x27;text&#x27;,{x:px+(onRight?-8:8),y:level+4,&#x27;text-anchor&#x27;:onRight?&#x27;end&#x27;:&#x27;start&#x27;,&#x27;font-size&#x27;:12},`${label} ${value.toFixed(2)}`));
+    }
+    svg.replaceChildren(...elements);
+    const prior=previous.get(svg);
+    if(prior?.score &amp;&amp; !motion.matches) Array.from(svg.querySelectorAll(&#x27;circle&#x27;)).forEach((dot,i)=&gt;{
+      const d=x(prior.score[i])-x(r[i]);
+      if (Math.abs(d)&gt;1) dot.animate([{transform:`translateX(${d}px)`},{transform:&#x27;translateX(0)&#x27;}],{duration:270,easing:&#x27;ease-out&#x27;});
+    });
+    previous.set(svg,{score:r});
+    byId(&#x27;score-status&#x27;).textContent=`${r[0]&gt;r[1]?&#x27;Correct order&#x27;:&#x27;Order missed&#x27;} · ${r[0]&gt;0&amp;&amp;r[1]&lt;=0?&#x27;both labels correct&#x27;:r[0]&gt;0&amp;&amp;r[1]&gt;0?&#x27;predicts redundant for both&#x27;:r[0]&lt;=0&amp;&amp;r[1]&lt;=0?&#x27;predicts independent for both&#x27;:&#x27;both labels wrong&#x27;}`;
+  }
+  function showExact(animate) {
+    if (state.exact===&#x27;redundant&#x27;) {
+      network(byId(&#x27;exact-svg&#x27;),{xy:diamondXY,visible:[0,1,2,3],candidate:[0,1],edges:diamond.map(e=&gt;[...e,&#x27;evidence&#x27;])},animate);
+      byId(&#x27;exact-status&#x27;).textContent=&#x27;Rejected by the pebble game · the five bars already constrain u and v.&#x27;;
+    } else {
+      const xy=[[.10,.53],[.90,.53],[.50,.73],[.27,.21],[.73,.21]];
+      const edges=[[0,2],[0,3],[2,3],[1,2],[1,4],[2,4]].map(e=&gt;[...e,&#x27;evidence&#x27;]);
+      network(byId(&#x27;exact-svg&#x27;),{xy,candidate:[0,1],edges},animate);
+      byId(&#x27;exact-status&#x27;).textContent=&#x27;Accepted by the pebble game · the basis stays independent after adding the bar.&#x27;;
+    }
+  }
+  const redraw = {context:showContext,growth:showGrowth,wheel:showWheel,proof:showProof,exact:showExact,scores:showScores};
+  const activeView=()=&gt;({ &#x27;rf-context&#x27;:&#x27;context&#x27;,&#x27;rf-growth&#x27;:&#x27;growth&#x27;,&#x27;rf-limits&#x27;:&#x27;wheel&#x27;,&#x27;rf-scores&#x27;:&#x27;scores&#x27;,&#x27;rf-proof&#x27;:&#x27;proof&#x27;,&#x27;rf-exact&#x27;:&#x27;exact&#x27; }[root.querySelector(&#x27;[role=tabpanel]:not([hidden])&#x27;)?.id]);
+  function updateActive(){ const view=activeView(); if(view) redraw[view](false); }
+  root.querySelectorAll(&#x27;[data-context],[data-growth],[data-wheel],[data-exact]&#x27;).forEach(button=&gt;{
+    const name=Object.keys(button.dataset)[0];
+    button.addEventListener(&#x27;click&#x27;,()=&gt;{
+      state[name]=button.dataset[name];
+      root.querySelectorAll(`[data-${name}]`).forEach(peer=&gt;peer.setAttribute(&#x27;aria-pressed&#x27;,String(peer===button)));
+      redraw[name](true);
+    });
+  });
+  for (const n of [&#x27;model&#x27;,&#x27;size&#x27;,&#x27;proof-length&#x27;,&#x27;proof-mode&#x27;]) byId(n).addEventListener(&#x27;change&#x27;,()=&gt;redraw[n.startsWith(&#x27;proof&#x27;)?&#x27;proof&#x27;:&#x27;scores&#x27;](true));
+  function showGuide(prefix, selected, options) {
+    for (const option of options) byId(`guide-${prefix}-${option}`).hidden=option!==selected;
+  }
+  byId(&#x27;fix&#x27;).addEventListener(&#x27;change&#x27;,()=&gt;{
+    const selected=byId(&#x27;fix&#x27;).value;
+    const head=selected===&#x27;head&#x27;;
+    showGuide(&#x27;fix&#x27;,selected,[&#x27;head&#x27;,&#x27;loss&#x27;]);
+    byId(&#x27;fix-caption&#x27;).textContent=head?&#x27;Experiment 9 · fresh bipartite circuit family and the D4 guardrail · archived test results&#x27;:&#x27;Experiment 8 · five seeds · full checkpoints trained with different auxiliary objectives&#x27;;
+    byId(&#x27;fix-note&#x27;).textContent=head?&#x27;The new readout improved long-witness pair accuracy. Complete long-proof recovery rose from 0% to 0.8%, and three guardrails failed.&#x27;:
+      &#x27;Certificate supervision harmed D4 and the largest D4L bin. The rank head preserved those results and left the witness-size gap largely intact.&#x27;;
+  });
+  byId(&#x27;explanation-result&#x27;).addEventListener(&#x27;change&#x27;,()=&gt;{
+    const view=byId(&#x27;explanation-result&#x27;).value;
+    showGuide(&#x27;explanation&#x27;,view,[&#x27;recovery&#x27;,&#x27;posthoc&#x27;,&#x27;bottleneck&#x27;]);
+    const copy={
+      recovery:[&#x27;Pair-state F · 24 paired diamond bases · five seeds · exact witness-size budget&#x27;,
+        &#x27;Complete recovery requires every proof bar. The left view shows one matched diamond example.&#x27;],
+      posthoc:[&#x27;Early MPNN · decoy graphs · raw masks at the witness-size budget · three seeds&#x27;,
+        &#x27;Faithfulness means keeping the model’s redundant prediction on the selected bars. Validity means those bars prove redundancy.&#x27;],
+      bottleneck:[&#x27;Experiment 7 · certificate-supervised bottleneck · three seeds · different denominators&#x27;,
+        &#x27;Validity is among sampled true redundant cases predicted redundant. On D4L, only 13% of independent cases were labeled correctly.&#x27;]};
+    [byId(&#x27;explanation-caption&#x27;).textContent,byId(&#x27;explanation-note&#x27;).textContent]=copy[view];
+  });
+  for (const panel of root.querySelectorAll(&#x27;[role=tabpanel]&#x27;)) new MutationObserver(updateActive).observe(panel,{attributes:true,attributeFilter:[&#x27;hidden&#x27;]});
+  new ResizeObserver(updateActive).observe(root);
+  updateActive();
+})();
+&lt;/script&gt;
+&lt;script type=&quot;module&quot;&gt;
+  let mountChart;
+  try {
+    ({ mountChart } = await import(&quot;https://persistent.oaistatic.com/plugins/visualize/charts/1.2.3/element.js&quot;));
+  } catch {
+    mountChart = (container, config) =&gt; {
+      const element = document.createElement(&#x27;div&#x27;);
+      element.className = &#x27;rf-fallback&#x27;;
+      container.replaceChildren(element);
+      const update = ({title, spec, columns, rows}) =&gt; {
+        const tracks = [];
+        const ys = Array.isArray(spec.y) ? spec.y : [spec.y];
+        const xs = columns.indexOf(spec.x);
+        const limit = spec.yDomain?.[1] ?? 1;
+        for (const row of rows) for (const [i,key] of ys.entries()) {
+          const value = row[columns.indexOf(key)];
+          const text = spec.valueFormat?.style === &#x27;percent&#x27; ? `${+(100*value).toFixed(1)}%` : `${+value.toFixed(2)} ms`;
+          const group=document.createElement(&#x27;div&#x27;), label=document.createElement(&#x27;span&#x27;), number=document.createElement(&#x27;span&#x27;);
+          group.className=&#x27;rf-fallback-row&#x27;; label.className=&#x27;text-small&#x27;; number.className=&#x27;tabular-nums&#x27;;
+          label.textContent = ys.length&gt;1 ? `${row[xs]} · ${key}` : row[xs]; number.textContent=text;
+          const track=document.createElement(&#x27;div&#x27;), bar=document.createElement(&#x27;div&#x27;);
+          track.className=&#x27;progress&#x27;; track.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;); bar.className=&#x27;progress-bar&#x27;;
+          bar.style.width=`${Math.max(0,Math.min(1,value/limit))*100}%`;
+          bar.style.background=`var(--viz-series-${i+1},var(--blue))`;
+          track.append(bar); group.append(label,number,track); tracks.push(group);
+        }
+        element.setAttribute(&#x27;role&#x27;,&#x27;group&#x27;); element.setAttribute(&#x27;aria-label&#x27;,title); element.replaceChildren(...tracks);
+      };
+      Object.defineProperty(element,&#x27;config&#x27;,{set:update});
+      update(config);
+      return element;
+    };
+  }
+  const root = document.getElementById(&#x27;rigidity-findings&#x27;);
+  const panels = [...root.querySelectorAll(&#x27;[data-viz-composition]&#x27;)];
+  const mounts = new Map();
+  function render(panel) {
+    if (panel.closest(&#x27;[hidden]&#x27;)) return;
+    const id = panel.closest(&#x27;[role=tabpanel]&#x27;).id;
+    const alternate = id === &#x27;rf-scores&#x27; ? `scores-${document.getElementById(&#x27;rf-model&#x27;).value}` :
+      id === &#x27;rf-fixes&#x27; ? `fix-${document.getElementById(&#x27;rf-fix&#x27;).value}` :
+      id === &#x27;rf-proof&#x27; ? `proof-${document.getElementById(&#x27;rf-explanation-result&#x27;).value}` : null;
+    const script = alternate ? [...panel.querySelectorAll(&#x27;[data-viz-chart]&#x27;)].find(node=&gt;node.dataset.config===alternate) : panel.querySelector(&#x27;[data-viz-chart]&#x27;);
+    const config = JSON.parse(script.textContent);
+    const current = mounts.get(panel);
+    if (!current) mounts.set(panel, {key:script.dataset.config,element:mountChart(panel.querySelector(&#x27;[data-viz-container]&#x27;),config)});
+    else if (current.key !== script.dataset.config) {current.element.config=config;current.key=script.dataset.config;}
+  }
+  const renderVisible=()=&gt;panels.forEach(render);
+  for(const node of root.querySelectorAll(&#x27;[role=tabpanel]&#x27;)) new MutationObserver(renderVisible).observe(node,{attributes:true,attributeFilter:[&#x27;hidden&#x27;]});
+  for(const name of [&#x27;rf-model&#x27;,&#x27;rf-fix&#x27;,&#x27;rf-explanation-result&#x27;]) document.getElementById(name).addEventListener(&#x27;change&#x27;,renderVisible);
+  renderVisible();
+&lt;/script&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) =&gt; {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest(&quot;[data-tooltip]&quot;);
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip(false);
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) =&gt; {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.shadowRoot) listen(node.shadowRoot);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) {
+      if (element.shadowRoot) listen(element.shadowRoot);
+    }
+  };
+  const listen = (root) =&gt; {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) =&gt; {
+      for (const { addedNodes } of records) {
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host &amp;&amp; !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip(false);
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    roots.set(root, () =&gt; {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
+  const disabled = &#x27;:disabled,[aria-disabled=&quot;true&quot;]&#x27;;
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll(&#x27;.nav[role=&quot;tablist&quot;]&#x27;)) {
+    const selected =
+      list.querySelector(&#x27;[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;].active&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;]&#x27;);
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, () =&gt; {
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  }, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-carousel&quot;&gt;
+  (() =&gt; {
+    for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
+      const panels = Array.from(
+        root.querySelectorAll(&quot;:scope &gt; [data-variant]&quot;),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      panels.forEach((panel, index) =&gt; {
+        panel.hidden = index !== 0;
+        panel.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        if (!panel.hasAttribute(&quot;aria-label&quot;)) {
+          panel.setAttribute(&quot;aria-label&quot;, panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement(&quot;div&quot;);
+      controls.className = &quot;viz-carousel-controls&quot;;
+      // Portable copy of the settings dropdown&#x27;s legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;details class=&quot;viz-carousel-picker&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;
+          &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
+          &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
+      const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
+      const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
+      const summary = picker.querySelector(&quot;summary&quot;);
+      const count = controls.querySelector(&quot;.viz-carousel-count&quot;);
+      const name = controls.querySelector(&quot;.viz-carousel-name&quot;);
+      const options = controls.querySelector(&quot;.viz-carousel-options&quot;);
+      const status = document.createElement(&quot;span&quot;);
+      status.className = &quot;sr-only&quot;;
+      status.setAttribute(&quot;role&quot;, &quot;status&quot;);
+      status.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+      status.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+      previous.setAttribute(
+        &quot;aria-label&quot;,
+        root.dataset.previousLabel ?? &quot;Previous variant&quot;,
+      );
+      next.setAttribute(&quot;aria-label&quot;, root.dataset.nextLabel ?? &quot;Next variant&quot;);
+
+      let active = 0;
+      let mousePointerId = null;
+      let summaryPointerHandled = false;
+      summary.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+        summaryPointerHandled =
+          event.pointerType === &quot;mouse&quot; &amp;&amp; event.button === 0 &amp;&amp; !event.ctrlKey;
+        if (!summaryPointerHandled) {
+          return;
+        }
+        event.preventDefault();
+        summary.focus({ preventScroll: true });
+        picker.open = !picker.open;
+        mousePointerId = picker.open ? event.pointerId : null;
+      });
+      summary.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (summaryPointerHandled &amp;&amp; event.detail &gt; 0) {
+          event.preventDefault();
+        }
+      });
+      const choices = panels.map((panel, index) =&gt; {
+        const choice = document.createElement(&quot;button&quot;);
+        choice.type = &quot;button&quot;;
+        choice.className = &quot;cursor-interaction&quot;;
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener(&quot;click&quot;, () =&gt; {
+          select(index);
+          summary.focus();
+        });
+        choice.addEventListener(&quot;pointerup&quot;, (event) =&gt; {
+          if (
+            picker.open &amp;&amp;
+            event.pointerType === &quot;mouse&quot; &amp;&amp;
+            event.button === 0 &amp;&amp;
+            event.pointerId === mousePointerId
+          ) {
+            choice.click();
+          }
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) =&gt; {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) =&gt; {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            &quot;aria-current&quot;,
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        mousePointerId = null;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          mousePointerId = null;
+          summary.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        const index = choices.indexOf(document.activeElement);
+        let nextIndex;
+        if (event.key === &quot;ArrowDown&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + 1) % choices.length;
+        } else if (event.key === &quot;ArrowUp&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + choices.length - 1) % choices.length;
+        } else if (picker.open &amp;&amp; event.key === &quot;Home&quot;) {
+          nextIndex = 0;
+        } else if (picker.open &amp;&amp; event.key === &quot;End&quot;) {
+          nextIndex = choices.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        picker.open = true;
+        choices[nextIndex].focus();
+      });
+      picker.addEventListener(&quot;focusout&quot;, (event) =&gt; {
+        if (!picker.contains(event.relatedTarget)) {
+          picker.open = false;
+          mousePointerId = null;
+        }
+      });
+      const dismiss = (event) =&gt; {
+        if (!summary.contains(event.target)) {
+          mousePointerId = null;
+        }
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const endPointerSelection = () =&gt; {
+        mousePointerId = null;
+      };
+      const sizePicker = () =&gt; {
+        root.style.setProperty(
+          &quot;--viz-carousel-picker-height&quot;,
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener(&quot;toggle&quot;, sizePicker);
+      window.addEventListener(&quot;resize&quot;, sizePicker);
+      document.addEventListener(&quot;pointerdown&quot;, dismiss);
+      document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
+      document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
+      window.addEventListener(&quot;blur&quot;, endPointerSelection);
+      window.addEventListener(
+        &quot;pagehide&quot;,
+        () =&gt; {
+          document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+          document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+          document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+          window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+          window.removeEventListener(&quot;resize&quot;, sizePicker);
+        },
+        { once: true },
+      );
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+<script>(() => {
+  const frame = document.getElementById("codex-visualization");
+  if (!(frame instanceof HTMLIFrameElement)) {
+    return;
+  }
+  const isShare = document.documentElement.classList.contains(
+    "visualization-share-root",
+  );
+  let viewportHeight = globalThis.innerHeight;
+  let sizeFingerprint = null;
+  let sizeWriteTimeout;
+  let lastSize = null;
+  let pendingSize = null;
+  const storageKey = `codex:visualization-widget-state-v2:${JSON.stringify([
+    globalThis.location.pathname,
+    globalThis.location.search,
+  ])}`;
+  const sizeStorageKey = `${storageKey}:share-size-v1`;
+  const parseState = (serializedState) => {
+    if (
+      typeof serializedState !== "string" ||
+      new TextEncoder().encode(serializedState).length > 16 * 1024
+    ) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    /** @type {unknown} */
+    const state = JSON.parse(serializedState);
+    if (
+      state == null ||
+      typeof state !== "object" ||
+      Array.isArray(state) ||
+      ("imageIds" in state &&
+        (!Array.isArray(state.imageIds) || state.imageIds.length > 0))
+    ) {
+      throw new TypeError("Widget state must be a JSON object");
+    }
+    const storedState = { modelContent: null, privateContent: null, ...state };
+    const canonicalState = JSON.stringify(
+      storedState,
+      (_key, /** @type {unknown} */ value) => {
+        if (typeof value === "number" && !Number.isFinite(value)) {
+          throw new TypeError("Widget state must contain finite numbers");
+        }
+        return value;
+      },
+    );
+    if (new TextEncoder().encode(canonicalState).length > 16 * 1024) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    return storedState;
+  };
+  let storage = null;
+  let state = null;
+  try {
+    const localStorage = globalThis.localStorage;
+    const probeKey = `${storageKey}:probe`;
+    localStorage.setItem(probeKey, "1");
+    localStorage.removeItem(probeKey);
+    storage = localStorage;
+    const savedState = storage.getItem(storageKey);
+    if (savedState != null) {
+      try {
+        state = parseState(savedState);
+      } catch {
+        // Invalid saved state does not disable future writes.
+      }
+    }
+  } catch {
+    storage = null;
+  }
+  const persistSize = () => {
+    globalThis.clearTimeout(sizeWriteTimeout);
+    if (pendingSize == null) {
+      return;
+    }
+    try {
+      storage?.setItem(sizeStorageKey, pendingSize);
+    } catch {
+      // A denied or full cache must not affect the visualization.
+    }
+    pendingSize = null;
+  };
+  if (isShare) {
+    globalThis.addEventListener("pagehide", persistSize);
+  }
+  const initialGlobals = {
+    widgetState: state,
+    statePersistence: storage == null ? "none" : "local",
+  };
+
+  const channel = new MessageChannel();
+  channel.port1.addEventListener("message", (event) => {
+    const data = event.data;
+    if (typeof data !== "object" || data == null) {
+      return;
+    }
+    if (data.type === "widget-state-write") {
+      if (!Number.isSafeInteger(data.id) || data.id <= 0) {
+        return;
+      }
+      let ok = false;
+      try {
+        if (storage != null) {
+          const state = parseState(data.state);
+          storage.setItem(storageKey, JSON.stringify(state));
+          ok = true;
+        }
+      } catch {
+        // Storage denial, quota limits, and invalid state return a failed receipt.
+      }
+      channel.port1.postMessage({
+        type: "widget-state-result",
+        id: data.id,
+        ok,
+      });
+      return;
+    }
+    if (data.type === "height") {
+      const height = data.height;
+      if (
+        typeof height !== "number" ||
+        !Number.isFinite(height) ||
+        height < 0
+      ) {
+        return;
+      }
+      if (height <= 10_000) {
+        const width = isShare && storage != null ? frame.clientWidth : null;
+        frame.style.height = Math.ceil(height) + "px";
+        if (isShare && storage != null) {
+          const size = JSON.stringify({
+            fingerprint: sizeFingerprint,
+            width,
+            viewportHeight: globalThis.innerHeight,
+            dark: globalThis.matchMedia("(prefers-color-scheme: dark)").matches,
+            scale: globalThis.devicePixelRatio,
+            height: Math.ceil(height),
+          });
+          if (size !== lastSize) {
+            lastSize = size;
+            pendingSize = size;
+            globalThis.clearTimeout(sizeWriteTimeout);
+            sizeWriteTimeout = globalThis.setTimeout(persistSize, 100);
+          }
+        }
+      }
+      if (isShare) {
+        // Keep unusually tall content accessible without accepting an unbounded height.
+        if (height > 10_000 && Number.parseFloat(frame.style.height) === 0) {
+          frame.style.removeProperty("height");
+        }
+        frame.scrolling = height > 10_000 ? "auto" : "no";
+        document.documentElement.classList.add("visualization-share-ready");
+      }
+      return;
+    }
+    if (data.type === "scroll-to") {
+      const top = data.top;
+      if (
+        typeof top === "number" &&
+        Number.isFinite(top) &&
+        top >= 0 &&
+        globalThis.navigator.userActivation?.isActive === true
+      ) {
+        globalThis.scrollTo({
+          top: Math.ceil(
+            globalThis.scrollY + frame.getBoundingClientRect().top + top,
+          ),
+        });
+      }
+      return;
+    }
+    if (data.type === "open-external") {
+      const rawHref = data.href;
+      if (typeof rawHref !== "string") {
+        return;
+      }
+      let href;
+      try {
+        const url = new URL(rawHref, document.baseURI);
+        if (url.protocol !== "https:") {
+          return;
+        }
+        href = url.href;
+      } catch {
+        return;
+      }
+      if (globalThis.navigator.userActivation?.isActive === true) {
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.rel = "noopener noreferrer";
+        anchor.target = "_blank";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      }
+      return;
+    }
+    if (data.type === "follow-up") {
+      const prompt = data.prompt;
+      if (
+        typeof prompt !== "string" ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      const title = data.title;
+      globalThis.prompt(typeof title === "string" ? title : prompt, prompt);
+    }
+  });
+  channel.port1.start();
+  const srcdoc = frame.dataset.srcdoc;
+  if (srcdoc == null) {
+    return;
+  }
+  globalThis.addEventListener("resize", () => {
+    const height = Number.parseFloat(frame.style.height);
+    if (!isShare && (!Number.isFinite(height) || height <= viewportHeight)) {
+      frame.style.removeProperty("height");
+    }
+    viewportHeight = globalThis.innerHeight;
+    channel.port1.postMessage({ type: "measure" });
+  });
+  frame.addEventListener(
+    "load",
+    () => {
+      frame.contentWindow?.postMessage(
+        { type: "codex-visualization-initialize" },
+        "*",
+        [channel.port2],
+      );
+    },
+    { once: true },
+  );
+  // Match the trusted bootstrap element, not the same text in an authored title.
+  const frameHtml = srcdoc.replace(
+    '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
+    () =>
+      '<script type="application/json" id="codex-visualization-widget-state">' +
+      JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
+      "<\/script>",
+  );
+  if (isShare && storage != null) {
+    // Fingerprint the rendered document, including restored widget state, without
+    // storing its content. This is a layout cache, not a security identity.
+    let hash = 5381;
+    for (let index = 0; index < frameHtml.length; index += 1) {
+      hash = (hash * 33 + frameHtml.charCodeAt(index)) % 4_294_967_296;
+    }
+    sizeFingerprint = hash.toString(36);
+    try {
+      const size = JSON.parse(storage.getItem(sizeStorageKey) ?? "null");
+      if (
+        size?.fingerprint === sizeFingerprint &&
+        size.width === frame.clientWidth &&
+        size.viewportHeight === globalThis.innerHeight &&
+        size.dark ===
+          globalThis.matchMedia("(prefers-color-scheme: dark)").matches &&
+        size.scale === globalThis.devicePixelRatio &&
+        typeof size.height === "number" &&
+        Number.isFinite(size.height) &&
+        size.height >= 0 &&
+        size.height <= 10_000
+      ) {
+        frame.style.height = size.height + "px";
+      }
+    } catch {
+      // Ignore missing or invalid cache entries and measure the live frame.
+    }
+  }
+  frame.srcdoc = frameHtml;
+  delete frame.dataset.srcdoc;
+})();
+</script>
+</body>
+</html>

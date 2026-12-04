@@ -30,12 +30,32 @@ redundancy).
 Running notes, findings and design decisions are in
 [`notes/edge_task_design.md`](notes/edge_task_design.md).
 
-## Results at a Glance
+## Results at a Glance (updated Dec 4)
 
-Six figures summarizing what we have found so far. Regenerate them from the
-saved results with `python scripts/make_figures.py` (writes `figures/*.png`).
-The full log of everything tried, with all tables, is in
-[`notes/edge_task_design.md`](notes/edge_task_design.md).
+The current findings in seven figures; the full index with the status of every figure is
+[`figures/README.md`](figures/README.md), and the frozen write-up is
+[`notes/established_results.md`](notes/established_results.md).
+
+![The model can check short proofs of rigidity, but not long ones](figures/presentation_main.png)
+
+| | Figure |
+|---|---|
+| Benchmark success is counting; the look-alike counterexamples separate the models | [fig_shortcut_vs_reasoning](figures/paper/fig_shortcut_vs_reasoning.png) |
+| Failures grow with relevant size, not irrelevant size (held-back data) | [failure_growth](figures/failure_growth.png) |
+| MPNN drifts toward "redundant" bar by bar; the pair-state model waits for the proof | [fig_circuit_closing](figures/paper/fig_circuit_closing.png) |
+| The original pair-state model still encodes rigidity after growth but decides at chance | [fig_knows_vs_decides](figures/paper/fig_knows_vs_decides.png) |
+| Post-hoc explanations are rarely valid proofs; a self-explaining model's are, yet it still misjudges harder graphs | [fig_explanations](figures/paper/fig_explanations.png) |
+| Mathematical training signals did not fix long proofs | [fig_training_signals](figures/paper/fig_training_signals.png) |
+
+Regenerate with `python scripts/make_presentation_figure.py`, `scripts/make_failure_growth.py` and
+`scripts/make_paper_figures.py`.
+
+## Early results (Nov 19)
+
+The six figures below were made on Nov 19, before the controlled benchmarks (Experiments 2-8). Their numbers are valid
+for what they measured, but they do not show the later conclusions; each carries an amber status banner. Figure 6 (a
+proved result) is still current. Regenerate with `python scripts/make_figures.py` (then re-run
+`scripts/stamp_figure_status.py`).
 
 **1. Accuracy across training regimes.** Mixed and masked training make every
 model near-perfect on familiar graph families and transfer to Elijah's unseen
@@ -83,7 +103,7 @@ and depth are needed. See `src/wl_family.py`.
 
 ## Setup
 
-Python 3.11. Everything runs on CPU (graphs have at most ~20 nodes).
+Python 3.11. Everything runs on CPU (training graphs: 95% have at most 20 joints, largest 31; test graphs go up to ~100).
 
 **Linux / macOS**
 

@@ -1,0 +1,18 @@
+{
+ "figures/fig1_accuracy.png": "64821910fdbdc0b10bebab2f4feebceff2c9eebeaf0bdd25882c6e00add3c0fa",
+ "figures/fig2_certificate_acceptance.png": "abaae33c31ab2fa2aadd20dfa519e78289eeb2b1361793757d4020017ca0905a",
+ "figures/fig3_explainers.png": "fe0bdeb57b701866487106033d9c472a9550a64464dfcbc77ca9ce15939d1b86",
+ "figures/fig4_rule_tests.png": "1a09602b6cad55bc44c2ee8f006c9a910e62eaf71cb64faf95607c650009b278",
+ "figures/fig5_reach_and_size.png": "ce87eb3c33d6b4e69cae751ca8265ff310f7e8c9a7d5cf560af8bfc449fb3d1b",
+ "figures/fig6_wl_family.png": "6250c0fe95de920755f8e3e1de726e6477dd12a884d1f2e968c02a9894190b21",
+ "results/discovery/figures/A3_coefficients.png": "099ebd901d69685731da2d8f13f17c875fa7d794cdec3b3f4ac5767565c8530e",
+ "results/discovery/figures/A3_falsification.png": "2f2e28fd4fe0efc904bf9c88fac3034b1bdc2f2084a0a030ae193f3815c3f4c9",
+ "results/discovery/figures/A4_drift_a4_discovery.png": "86f0edcf407b4ef074fc130767c0f317ed71cd1edaad28b26267608f40a1bd42",
+ "results/discovery/figures/A4_drift_a4_confirm.png": "dc17741a69ca3e9b4810cd29b32661e2a034f67e65f1703b14a8ef6aad606860",
+ "results/discovery/figures/A4_surface_a4_discovery.png": "a1d9e9e1e0ba012bb0891da1c4cdf3d862d489f15c54361a7c3036f9996511df",
+ "results/discovery/figures/A4_surface_a4_confirm.png": "619a53a4d7d280b383012d44cdfac3d5d34ddcf1987d2c01e3a79b7fd392679d",
+ "results/discovery/figures/A6_controlled_witness_a6_discovery.png": "b6b412533f791854ec60fa9f78ae5c33a88cdc46db1b22863fafb15d4d1edff3",
+ "results/discovery/figures/A6_controlled_witness_a6_confirm.png": "a513bc578094d2fad84469d7d8739a62e656d762dc8c0b2fb363a1a831b704c4",
+ "results/discovery/figures/A6_predictors.png": "29f19b114f14f204e9573264e68a9935d87b55e9070a5ad4a2d65d1a58c01dec",
+ "results/discovery/figures/matroid_transition.png": "f055a14524bbe9e601bbebf8be24fedd8ab73dc04aa18e9c896e6440ef875ef5"
+}
