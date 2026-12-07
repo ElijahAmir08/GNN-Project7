@@ -1,0 +1,31 @@
+{
+  "verified_records": 1440,
+  "groups_by_regime": {
+    "spanning_witness": 144,
+    "equal_rank": 144,
+    "equal_rank_min_degree": 72
+  },
+  "audited_cells": 18,
+  "mean_witness_edges": {
+    "spanning_witness": {
+      "16": 29,
+      "32": 61,
+      "48": 93
+    },
+    "equal_rank": {
+      "16": 21,
+      "32": 53,
+      "48": 85
+    },
+    "equal_rank_min_degree": {
+      "16": 17,
+      "32": 49,
+      "48": 81
+    }
+  },
+  "deletion_comparator_biconnected_share": {
+    "spanning_witness": 1,
+    "equal_rank": 0,
+    "equal_rank_min_degree": 1
+  }
+}

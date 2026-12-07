@@ -1,0 +1,146 @@
+{
+  "checkpoint": "maskaug_mpnn",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "cohorts": {
+    "multi": {
+      "graphs": 120,
+      "edge_counts": [
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "graph_seed_counts": {
+        "queries": 360,
+        "correct_gnn": 360,
+        "true_redundant": 180,
+        "true_redundant_pred_redundant": 180
+      },
+      "orders": {
+        "lexicographic": {
+          "audited_decisions": 360,
+          "valid_at_75pct": 0.26666666666666666,
+          "mean_first_valid_prefix_bars": 16.8,
+          "mean_first_valid_prefix_fraction": 0.8471466265216266,
+          "mean_proof_bars": 5.9,
+          "retains_redundant": 1.0,
+          "mean_proof_probability": 0.9998293479283651
+        },
+        "random": {
+          "audited_decisions": 1080,
+          "valid_at_75pct": 0.21666666666666667,
+          "mean_first_valid_prefix_bars": 17.072222222222223,
+          "mean_first_valid_prefix_fraction": 0.8619332981832976,
+          "mean_proof_bars": 5.888888888888889,
+          "retains_redundant": 1.0,
+          "mean_proof_probability": 0.9998310910330879
+        },
+        "EdgeGrad": {
+          "audited_decisions": 360,
+          "valid_at_75pct": 1.0,
+          "mean_first_valid_prefix_bars": 7.233333333333333,
+          "mean_first_valid_prefix_fraction": 0.3728605807772475,
+          "mean_proof_bars": 6.166666666666667,
+          "retains_redundant": 1.0,
+          "mean_proof_probability": 0.999790472123358
+        }
+      }
+    },
+    "symmetric": {
+      "graphs": 120,
+      "edge_counts": [
+        12,
+        16,
+        18,
+        20,
+        24,
+        30
+      ],
+      "graph_seed_counts": {
+        "queries": 360,
+        "correct_gnn": 360,
+        "true_redundant": 180,
+        "true_redundant_pred_redundant": 180
+      },
+      "orders": {
+        "lexicographic": {
+          "audited_decisions": 360,
+          "valid_at_75pct": 0.45,
+          "mean_first_valid_prefix_bars": 17.45,
+          "mean_first_valid_prefix_fraction": 0.750810185185185,
+          "mean_proof_bars": 6.8,
+          "retains_redundant": 1.0,
+          "mean_proof_probability": 0.9997076488203472
+        },
+        "random": {
+          "audited_decisions": 1080,
+          "valid_at_75pct": 0.29444444444444445,
+          "mean_first_valid_prefix_bars": 19.133333333333333,
+          "mean_first_valid_prefix_fraction": 0.8210725308641968,
+          "mean_proof_bars": 6.8,
+          "retains_redundant": 1.0,
+          "mean_proof_probability": 0.9997076488203472
+        },
+        "EdgeGrad": {
+          "audited_decisions": 360,
+          "valid_at_75pct": 0.6,
+          "mean_first_valid_prefix_bars": 15.394444444444444,
+          "mean_first_valid_prefix_fraction": 0.662384259259259,
+          "mean_proof_bars": 6.8,
+          "retains_redundant": 1.0,
+          "mean_proof_probability": 0.9997076488203472
+        }
+      }
+    },
+    "strict_48": {
+      "graphs": 48,
+      "edge_counts": [
+        92
+      ],
+      "graph_seed_counts": {
+        "queries": 144,
+        "correct_gnn": 78,
+        "true_redundant": 72,
+        "true_redundant_pred_redundant": 66
+      },
+      "orders": {
+        "lexicographic": {
+          "audited_decisions": 144,
+          "valid_at_75pct": 0.0,
+          "mean_first_valid_prefix_bars": 91.91666666666667,
+          "mean_first_valid_prefix_fraction": 0.9990942028985508,
+          "mean_proof_bars": 81.0,
+          "retains_redundant": 0.9848484848484849,
+          "mean_proof_probability": 0.9876128200328711
+        },
+        "random": {
+          "audited_decisions": 432,
+          "valid_at_75pct": 0.0,
+          "mean_first_valid_prefix_bars": 91.94444444444444,
+          "mean_first_valid_prefix_fraction": 0.9993961352657004,
+          "mean_proof_bars": 81.0,
+          "retains_redundant": 0.9848484848484849,
+          "mean_proof_probability": 0.9876128200328711
+        },
+        "EdgeGrad": {
+          "audited_decisions": 144,
+          "valid_at_75pct": 0.0,
+          "mean_first_valid_prefix_bars": 86.80555555555556,
+          "mean_first_valid_prefix_fraction": 0.9435386473429952,
+          "mean_proof_bars": 81.0,
+          "retains_redundant": 0.9848484848484849,
+          "mean_proof_probability": 0.9876128200328711
+        }
+      }
+    }
+  }
+}

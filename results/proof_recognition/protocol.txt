@@ -1,0 +1,59 @@
+Experiment 10. Frozen-checkpoint proof recognition under degree-preserving edits
+Recorded before generating the evaluation examples or running the models.
+
+Two separately scored regimes at 16, 32, and 48 vertices. Both use fresh 2D
+rigidity circuits from two generator families: randomized 1-extensions and
+chains of 2-sums of complete-four and wheel circuits. Each regime/family/size
+cell has 24 base groups. Use PRNG seed 10102026 and keep the first eligible
+examples without inspecting model scores. Exclude isomorphic graphs across
+base groups and against available earlier graphs using an unmarked WL hash.
+Keep the original and both swapped graphs biconnected, with every vertex used.
+
+Spanning witness: start from a circuit minus the candidate, with 2n-3 bars.
+A matched independent label at this count necessarily has lower base rank.
+Require exactly one rank lost. Equal-rank control: add two three-bar ears
+(four fresh vertices) to the original witness, then generate edited mates
+whose base rank remains identical to the original. Both regimes preserve the
+candidate, labeled degree at every vertex, edge count, candidate distance,
+common neighbors, and endpoint neighbor sets under the swap.
+
+Each accepted group has the original, one proof-breaking two-edge swap,
+one label-preserving two-edge swap, and a deletion-only comparison formed by
+omitting both replacement bars from the proof-breaking swap. Both swaps must
+have exactly two removed and two added edges and preserve endpoint neighbors.
+The label-preserving swap must preserve the original proof length.
+The deletion comparator need only preserve the vertex roster and candidate;
+its two missing edges are an intentional count cue. Validate all labels with
+numerical rank and the instrumented pebble game, using PyRigi-independent
+spanning bases and verified circuits for independent and redundant cases.
+Oracle disagreement aborts. Filter only on graph eligibility and the oracles.
+
+Primary: strict ordering of the label-preserving swap above the proof-breaking
+swap in the equal-rank regime, averaged over the two generator families, with
+size cells reported separately. Secondary: original-versus-breaking ordering,
+both predictions correct, both independent errors and redundant errors, and
+original-versus-deletion ordering. Compare to graph-level counts and rank,
+whose scores tie on the equal-rank controls. A chance-level ordering gives
+50% credit for tied scores. Report paired differences versus the deletion
+comparator and uncertainty bootstrapping bases within size/family strata and
+encoder seeds. Use the frozen original heads of five F, five rank-supervised F,
+and five Experiment 3 MPNN checkpoints (10 rounds for pair-state). No fitting,
+threshold selection, model choice, or tuning on the evaluation set.
+
+Before any model scoring, add a preplanned stress control for low-degree
+pruning. Use 12 groups per size and generator family. Replace the two ears
+with a six-vertex cycle and its diameter chord, and connect the four other
+cycle vertices to four distinct core vertices. The graph remains independent
+with one spare degree of freedom. Match global base rank as above and require
+every non-candidate vertex to have degree at least three, in both swapped
+graphs and the original. Protecting the two candidate endpoints, iterated
+degree-two pruning is then inert in these controls. This is a secondary
+diagnostic with its own strata and the same untouched checkpoints.
+
+Generation-only implementation correction, before any model scoring: use the
+existing composer's component indices 0 and 2 for K4 and W5. The initial data
+build stopped at that mismatch and wrote no dataset or scores. Also check
+within-group hash collisions before accepting matched edits.
+The subsequent build exposed that the composer also returns depth. Unpack
+that third value as documented, and generate the three non-overlapping vertex
+sizes concurrently, with a final global hash check. No predictions were run.

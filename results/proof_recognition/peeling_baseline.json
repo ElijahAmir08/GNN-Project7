@@ -1,0 +1,104 @@
+{
+  "spanning_witness": {
+    "16": {
+      "matched_order": 0.5,
+      "matched_correct": 0.0,
+      "same_base_order": 0.5,
+      "deletion_order": 1.0,
+      "redundant_correct": 1.0,
+      "independent_correct": 0.0
+    },
+    "32": {
+      "matched_order": 0.5,
+      "matched_correct": 0.0,
+      "same_base_order": 0.5,
+      "deletion_order": 1.0,
+      "redundant_correct": 1.0,
+      "independent_correct": 0.0
+    },
+    "48": {
+      "matched_order": 0.5,
+      "matched_correct": 0.0,
+      "same_base_order": 0.5,
+      "deletion_order": 1.0,
+      "redundant_correct": 1.0,
+      "independent_correct": 0.0
+    },
+    "pooled": {
+      "matched_order": 0.5,
+      "matched_correct": 0.0,
+      "same_base_order": 0.5,
+      "deletion_order": 1.0,
+      "redundant_correct": 1.0,
+      "independent_correct": 0.0
+    }
+  },
+  "equal_rank": {
+    "16": {
+      "matched_order": 1.0,
+      "matched_correct": 1.0,
+      "same_base_order": 1.0,
+      "deletion_order": 1.0,
+      "redundant_correct": 1.0,
+      "independent_correct": 1.0
+    },
+    "32": {
+      "matched_order": 1.0,
+      "matched_correct": 1.0,
+      "same_base_order": 1.0,
+      "deletion_order": 1.0,
+      "redundant_correct": 1.0,
+      "independent_correct": 1.0
+    },
+    "48": {
+      "matched_order": 1.0,
+      "matched_correct": 1.0,
+      "same_base_order": 1.0,
+      "deletion_order": 1.0,
+      "redundant_correct": 1.0,
+      "independent_correct": 1.0
+    },
+    "pooled": {
+      "matched_order": 1.0,
+      "matched_correct": 1.0,
+      "same_base_order": 1.0,
+      "deletion_order": 1.0,
+      "redundant_correct": 1.0,
+      "independent_correct": 1.0
+    }
+  },
+  "equal_rank_min_degree": {
+    "16": {
+      "matched_order": 0.5,
+      "matched_correct": 0.0,
+      "same_base_order": 0.5,
+      "deletion_order": 0.7291666666666666,
+      "redundant_correct": 0.0,
+      "independent_correct": 1.0
+    },
+    "32": {
+      "matched_order": 0.5,
+      "matched_correct": 0.0,
+      "same_base_order": 0.5,
+      "deletion_order": 0.5,
+      "redundant_correct": 0.0,
+      "independent_correct": 1.0
+    },
+    "48": {
+      "matched_order": 0.5,
+      "matched_correct": 0.0,
+      "same_base_order": 0.5,
+      "deletion_order": 0.5,
+      "redundant_correct": 0.0,
+      "independent_correct": 1.0
+    },
+    "pooled": {
+      "matched_order": 0.5,
+      "matched_correct": 0.0,
+      "same_base_order": 0.5,
+      "deletion_order": 0.5763888888888888,
+      "redundant_correct": 0.0,
+      "independent_correct": 1.0
+    }
+  }
+}

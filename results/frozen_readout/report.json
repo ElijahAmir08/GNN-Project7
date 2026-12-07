@@ -1,0 +1,140 @@
+{
+  "rank": {
+    "metrics": {
+      "original": {
+        "long_pair": 0.0078125,
+        "short_pair": 0.8984375,
+        "long_redundant": 0.0078125,
+        "short_redundant": 0.9,
+        "long_independent": 1.0,
+        "short_independent": 0.9984375,
+        "long_order": 0.8265625,
+        "short_order": 1.0,
+        "d4_pair": 0.9695364238410596
+      },
+      "calibrated": {
+        "long_pair": 0.0390625,
+        "short_pair": 0.925,
+        "long_redundant": 0.0421875,
+        "short_redundant": 0.9703125,
+        "long_independent": 0.9890625,
+        "short_independent": 0.9546875,
+        "long_order": 0.8265625,
+        "short_order": 1.0,
+        "d4_pair": 0.9337748344370861
+      },
+      "linear": {
+        "long_pair": 0.159375,
+        "short_pair": 0.846875,
+        "long_redundant": 0.184375,
+        "short_redundant": 0.9921875,
+        "long_independent": 0.9546875,
+        "short_independent": 0.8546875,
+        "long_order": 0.8578125,
+        "short_order": 1.0,
+        "d4_pair": 0.7933774834437086
+      }
+    },
+    "long_gain_vs_original": {
+      "gain": 0.1515625,
+      "ci95": [
+        0.075,
+        0.2296875
+      ]
+    },
+    "long_gain_vs_calibrated": {
+      "gain": 0.1203125,
+      "ci95": [
+        0.0578125,
+        0.1828125
+      ]
+    },
+    "guardrail_changes": {
+      "short_pair": -0.051562499999999956,
+      "long_independent": -0.04531249999999998,
+      "short_independent": -0.14374999999999993,
+      "d4_pair": -0.17615894039735103
+    },
+    "meets_criteria": false,
+    "explanations": {
+      "original": {
+        "long": {
+          "auc": 0.5909783170884401,
+          "complete": 0.0
+        },
+        "short": {
+          "auc": 1.0,
+          "complete": 1.0
+        }
+      },
+      "linear": {
+        "long": {
+          "auc": 0.5699813026832932,
+          "complete": 0.008333333333333333
+        },
+        "short": {
+          "auc": 1.0,
+          "complete": 1.0
+        }
+      }
+    }
+  },
+  "baseline_f": {
+    "metrics": {
+      "original": {
+        "long_pair": 0.0359375,
+        "short_pair": 0.8390625,
+        "long_redundant": 0.0375,
+        "short_redundant": 0.884375,
+        "long_independent": 0.99375,
+        "short_independent": 0.9546875,
+        "long_order": 0.7234375,
+        "short_order": 0.9921875,
+        "d4_pair": 0.9841059602649007
+      },
+      "calibrated": {
+        "long_pair": 0.0796875,
+        "short_pair": 0.81875,
+        "long_redundant": 0.0921875,
+        "short_redundant": 0.903125,
+        "long_independent": 0.978125,
+        "short_independent": 0.915625,
+        "long_order": 0.7234375,
+        "short_order": 0.9921875,
+        "d4_pair": 0.9845474613686535
+      },
+      "linear": {
+        "long_pair": 0.1546875,
+        "short_pair": 0.79375,
+        "long_redundant": 0.190625,
+        "short_redundant": 0.9796875,
+        "long_independent": 0.940625,
+        "short_independent": 0.8140625,
+        "long_order": 0.803125,
+        "short_order": 0.99375,
+        "d4_pair": 0.8794701986754967
+      }
+    },
+    "long_gain_vs_original": {
+      "gain": 0.11875,
+      "ci95": [
+        0.071875,
+        0.1671875
+      ]
+    },
+    "long_gain_vs_calibrated": {
+      "gain": 0.075,
+      "ci95": [
+        0.0140625,
+        0.13125
+      ]
+    },
+    "guardrail_changes": {
+      "short_pair": -0.04531250000000009,
+      "long_independent": -0.05312499999999998,
+      "short_independent": -0.140625,
+      "d4_pair": -0.10463576158940402
+    },
+    "meets_criteria": false
+  }
+}

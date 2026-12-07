@@ -1000,3 +1000,50 @@ Pre-registered conclusion: neither arm is promising, so D is not run, and no fur
 project. Supervising mathematical outcomes (certificate counterfactuals, rank increments) does not remove the
 certificate-size failure of this architecture; the counterfactual loss moves accuracy between regimes rather than
 extending reasoning to larger certificates.
+
+## Experiment 9: frozen linear readout (Dec 4, written before generating data or scoring checkpoints)
+
+Question: can an affine readout on the frozen Experiment 8 rank-supervised encoder turn its score ordering into
+correct decisions on a circuit family held out from readout fitting and selection? Experiment 8 and the subsequent
+diamond/wheel pilots motivate the hypothesis. Their data and scores are excluded from fitting and selection here.
+
+- Fit on 96 fresh diamond-extension bases (seed 908101), select on 64 fresh wheel-extension bases (seed 908102),
+  and test on 128 fresh bases with chained copies of the circuit obtained by deleting a two-edge matching from
+  K4,4 (seed 908103). There are four records per base, the Cartesian product of extension placement (inside or
+  outside the witness) and deletion type (breaks the candidate's dependency or leaves it redundant). All records
+  have 32 vertices, 60 bars and one biconnected block. The four graphs must agree in full degree histogram, candidate
+  endpoint degrees, common neighbors and distance. Replacement sites and deletion sites are separately matched by
+  endpoint degree and distance to the candidate. Witness size grows exactly by 32, 36 and 36 bars, respectively.
+  Node IDs are randomly permuted across bases with the same permutation for all four records within a base.
+- Reject isomorphic parent or resulting graphs across splits and against available pre-existing datasets and the
+  two pilot datasets (conservative unmarked WL-hash gate). Keep every eligible base in generator order until the
+  fixed quota. Verify every base graph's independence, both candidate labels and both redundant witnesses with
+  PyRigi, cross-check all labels by numerical rank and the project pebble game, and verify each witness plus its
+  candidate is a circuit. An oracle disagreement stops the experiment. Report the number of attempts and audit
+  coverage. This holds out a readout family and fresh inputs. Prior exposure of the frozen encoders to local motifs
+  is possible. The existing D4 suite is a locked secondary guardrail on transfer to a different construction.
+- Use all five validation-selected rank-supervised checkpoints (primary), and all five F checkpoints as a
+  prespecified control. Freeze weights and use ten rounds with localization off. Model inputs contain the graph
+  and marked candidate only. For each seed, standardize the 32 terminal pair-state coordinates using only fit data
+  and fit one affine logistic classifier on both classes and placements using each penalty in {0.001, 0.01, 0.1, 1}.
+  Choose one penalty per encoder across seeds on validation. Compare to the untouched classifier and its margin
+  with one validation-selected shared threshold from {-6, -4, -2, -1, -0.5, 0, 0.5, 1, 2, 4, 6}.
+  For both selections maximize mean long-witness pair accuracy subject to losses of at most 5 percentage points
+  in short-witness pair accuracy and independent-candidate accuracy in each placement, against the untouched head.
+  When no setting qualifies, minimize summed excess over those three allowances, then maximize long-witness pair
+  accuracy. For ties choose the stronger penalty or threshold closest to zero (then lower threshold). Hold all
+  settings and test metrics fixed before producing any test predictions. Do not refit on validation or test data.
+- Primary success requires a gain of at least 10 percentage points over the untouched rank-supervised classifier
+  in long-witness pair accuracy and a paired 95% bootstrap CI excluding zero (resample bases and encoder seeds).
+  The three validation protections and D4 pair accuracy must each stay within 5 points of the untouched checkpoint
+  on the evaluated sets. Report both members' accuracy, pair accuracy, and within-pair score ordering by placement.
+  Compare with threshold calibration to assess whether a new readout adds value beyond a bias shift. Report the
+  F control and explanation metrics descriptively. A shortcut-only classifier using the matched scalar and
+  degree-profile features is limited to zero pair accuracy. Verify this by checking the inputs and the matched
+  features directly, without fitting a classifier on test examples.
+- Explanation diagnostic on the first 24 held-out bases fixed in generation order. For each redundant graph,
+  evaluate all single-edge deletions with the original and selected readout on the same frozen rank-supervised
+  encoder. Report AUC for pivotal edges and complete circuit-witness recovery at the true witness size, giving ties
+  credit only when every tie-break recovers the witness. Verify every pivotal label with the pebble game. The
+  oracle-sized budget is used for evaluation only. Include all redundant examples in this diagnostic regardless
+  of prediction correctness.
