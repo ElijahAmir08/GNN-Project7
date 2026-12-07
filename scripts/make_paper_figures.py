@@ -36,7 +36,7 @@ def frame(title, subtitle, footnote, size=(11, 5.6)):
     fig.text(0.04, 0.95, title, fontsize=16, fontweight="bold", color=TEXT, va="top")
     fig.text(0.04, 0.885, subtitle, fontsize=11, color=TEXT2, va="top")
     import textwrap
-    fig.text(0.04, 0.012, "\n".join(textwrap.wrap(footnote, int(size[0] * 15.5))), fontsize=8.5, color=TEXT2,
+    fig.text(0.04, 0.012, "\n".join(textwrap.wrap(footnote, int(size[0] * 14.6))), fontsize=8.5, color=TEXT2,
              va="bottom")
     return fig
 
@@ -83,10 +83,10 @@ def fig_shortcut_vs_reasoning():
     tidy(ax, "pairs fully correct")
     ax.legend(loc="upper center", ncol=2, frameon=False, fontsize=10, bbox_to_anchor=(0.5, 1.1))
     fig.text(0.74, 0.70, "Message-passing models", fontsize=11, fontweight="bold", color=TEXT)
-    fig.text(0.74, 0.58, "do well on the benchmark by\ncounting bars, so they fail\nwhen counts are matched.",
+    fig.text(0.74, 0.58, "use cues that work on the\nbenchmark but fail when one\ngraph holds both answers.",
              fontsize=10, color=TEXT)
     fig.text(0.74, 0.43, "The pair-state model", fontsize=11, fontweight="bold", color=TEXT)
-    fig.text(0.74, 0.31, "tracks real rigidity on small\ngraphs, but loses the deep\n(larger) benchmark graphs.",
+    fig.text(0.74, 0.31, "separates the two bars in\ngraphs of up to 34 joints, but\nfails the deep benchmark.",
              fontsize=10, color=TEXT)
     save(fig, "fig_shortcut_vs_reasoning")
 
@@ -96,15 +96,19 @@ def fig_knows_vs_decides():
     grow = [0, 10, 20, 40]
     dec = {"pair-state": [1.00, 0.96, 0.77, 0.53], "pair-state + padding training": [1.00, 1.00, 0.99, 0.98]}
     probe40 = {"pair-state": 0.89, "pair-state + padding training": 0.99}
-    fig = frame("The original pair-state model still encodes rigidity, but its decision falls to chance",
+    fig = frame("As the graph grows, the pair-state decision fails before its internal signal does",
                 "Look-alike counterexamples while the relevant part of the graph grows (answer provably unchanged)",
                 "Decision = ranking quality (AUROC) of the model's own score; 0.5 = coin flip. Encoded = a linear probe "
-                "reading which joint pairs are rigidly linked, on the +40 graphs. 5 seeds. Sources: "
+                "reading which joint pairs are rigidly linked, on the +40 graphs; the grey diamond is the same probe given only simple "
+                "graph features. The probe and the decision answer different questions. 5 seeds. Sources: "
                 "results/mech_threshold.md, mech_probe.md")
     ax = fig.add_axes([0.08, 0.17, 0.60, 0.62])
     for (lab, ys), col in zip(dec.items(), (S2, S3)):
         ax.plot(grow, ys, color=col, lw=2.5, marker="o", ms=8, mec="white", mew=1.5, zorder=3)
         ax.plot([40], [probe40[lab]], marker="D", ms=10, mfc="white", mec=col, mew=2.2, zorder=4)
+    ax.plot([40], [0.82], marker="D", ms=10, mfc="white", mec=GREY, mew=2.2, zorder=4)
+    ax.annotate("simple features: 0.82", (40, 0.82), xytext=(-132, -4), textcoords="offset points", fontsize=10,
+                color=TEXT, va="center")
     ax.axhline(0.5, color=GREY, lw=1.2, ls=(0, (4, 3)))
     ax.text(25, 0.475, "coin flip", fontsize=9, color=TEXT2)
     ax.annotate("encoded: 0.89", (40, 0.89), xytext=(-95, -2), textcoords="offset points", fontsize=10,
@@ -122,9 +126,9 @@ def fig_knows_vs_decides():
                Line2D([], [], color=S3, lw=2.5, marker="o", label="+ padding training: decision"),
                Line2D([], [], color=TEXT2, lw=0, marker="D", mfc="white", mec=TEXT2, label="what a probe can read")]
     ax.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.0, 0.33), frameon=False, fontsize=9.5)
-    fig.text(0.72, 0.66, "Knowing is not deciding", fontsize=11, fontweight="bold", color=TEXT)
-    fig.text(0.72, 0.42, "After growth, a probe still reads\nrigidity from the original model's\ninternal state "
-             "(0.89), but the\nmodel's own decision is at chance.\nPadding training keeps both intact.",
+    fig.text(0.72, 0.66, "Some signal outlives the decision", fontsize=11, fontweight="bold", color=TEXT)
+    fig.text(0.72, 0.42, "After +40 joints the original\nmodel's decision is near chance.\nA probe still reads rigidity at\n0.89, but simple "
+             "graph features\nalready give 0.82, so the extra\nsignal is modest. Padding\ntraining keeps both high.",
              fontsize=10, color=TEXT)
     save(fig, "fig_knows_vs_decides")
 
@@ -144,7 +148,7 @@ def fig_circuit_closing():
                 if -12 <= d <= 0:
                     acc[d].append(v)
         curves[lab] = sorted((d, float(np.mean(v))) for d, v in acc.items())
-    fig = frame("MPNN drifts toward 'redundant' bar by bar; the pair-state model waits for the proof",
+    fig = frame("MPNN drifts toward 'redundant' early; the pair-state model waits for the proof",
                 "Bars of a rigidity circuit added one at a time; the dashed bar becomes redundant only when the last one lands",
                 "80 circuit sequences (10- and 20-joint circuits), mean model probability over 5 seeds. "
                 "Source: results/discovery/logits/matroid_sequences.json, data_new/generated/discovery_matroid_sequences.json")
@@ -160,19 +164,20 @@ def fig_circuit_closing():
     ax.set_xlabel("bars still missing before the circuit closes", fontsize=10.5)
     ax.set_xticks(range(-12, 1, 2), [str(-d) if d else "closed" for d in range(-12, 1, 2)])
     tidy(ax, "model's probability of 'redundant'")
-    fig.text(0.72, 0.66, "Counting vs proving", fontsize=11, fontweight="bold", color=TEXT)
-    fig.text(0.72, 0.40, "MPNN's confidence rises with\nevery bar, a density heuristic,\nso it calls 'redundant' too early\n"
-             "(48% of sequences). The pair-\nstate model switches only when\nthe circuit closes, though often\nnot all the way (late in 35%).",
+    fig.text(0.72, 0.66, "Gradual vs sudden", fontsize=11, fontweight="bold", color=TEXT)
+    fig.text(0.72, 0.40, "MPNN's confidence climbs as\nbars are added, and it calls\n'redundant' too early at least once\n"
+             "in 48% of sequences. The pair-\nstate model switches only when\nthe circuit closes, though often\nnot all the way (late in 35%).",
              fontsize=10, color=TEXT)
     save(fig, "fig_circuit_closing")
 
 
 def fig_explanations():
     # results/eval_bottleneck.md (hard_eval: valid at the bottleneck's |S|), eval_bottleneck_perclass.md
-    fig = frame("Trained to show its proof, the model's evidence is usually valid, but that is not enough",
+    fig = frame("Trained to show its proof, the model does so on small graphs but not on harder ones",
                 "Every highlighted subgraph checked by the exact rigidity checker",
-                "Left: held-out test set, same number of highlighted bars for every method, checked by the exact rank "
-                "oracle (3-5 seeds). Right: certificate-supervised bottleneck, 3 seeds. Sources: results/eval_bottleneck.md, "
+                "Left: held-out test set, bars predicted redundant, same number of highlighted bars per graph; the three "
+                "explainers explain a masked-trained MPNN, the fourth model explains itself (3 seeds each). Right: on the "
+                "counterexamples it keeps about 20-51 bars, so its evidence is valid but far from minimal. Sources: results/eval_bottleneck.md, "
                 "eval_bottleneck_perclass.md", size=(12, 5.6))
     ax = fig.add_axes([0.07, 0.17, 0.38, 0.52])  # explanations: left panel
     meth = [("GNNExplainer", 0.03), ("PGExplainer", 0.03), ("EdgeGrad", 0.54), ("trained to show\nits proof", 0.86)]
@@ -187,11 +192,11 @@ def fig_explanations():
     ax2.set_title("...but the self-explaining model still misjudges harder graphs", loc="left", fontsize=11,
                   color=TEXT, pad=30)
     sets = ["small test\ngraphs", "look-alike\ncounterexamples", "larger look-alike\ncounterexamples"]
-    rec, ind = [0.71, 0.99, 0.86], [1.00, 0.36, 0.13]
+    rec, ind = [0.84, 0.06, 0.02], [1.00, 0.36, 0.13]
     x = np.arange(3)
     w = 0.36
-    b1 = ax2.bar(x - w / 2, rec, w, color=S1, label="its evidence contains a valid proof")
-    b2 = ax2.bar(x + w / 2, ind, w, color=S2, label="answers 'independent' bars correctly")
+    b1 = ax2.bar(x - w / 2, rec, w, color=S1, label="valid evidence is a minimal proof")
+    b2 = ax2.bar(x + w / 2, ind, w, color=S2, label="'independent' bars answered right")
     for bb in (b1, b2):
         for r in bb:
             ax2.text(r.get_x() + r.get_width() / 2, r.get_height() + 0.02, f"{r.get_height():.0%}", ha="center",
@@ -226,7 +231,87 @@ def fig_training_signals():
     save(fig, "fig_training_signals")
 
 
+def fig_opposite_failures():
+    # results/proof_length_range.json (held-back split, 24 joints); replicated on three more graph sets
+    d = json.loads((ROOT / "results/proof_length_range.json").read_text())
+    rows = [d[f"held-back split|24|{t}"] for t in ("small", "medium", "large")]
+    models = [("Pair-state (F): misses the redundant bars", "pair-state + padding (F)"),
+              ("MPNN: misses the independent bars", "MPNN (exp3C)")]
+    fig = frame("On the same graphs, the two networks fail in opposite directions",
+                "Graphs fixed at 24 joints; the proof gets longer from left to right",
+                "Held-back split, 40 pairs per point, 5 seeds. Ranking = the redundant graph of a pair gets the higher score. "
+                "24 joints is inside the training size range (up to 31), but the longest training proof has 33 bars. The same "
+                "pattern appears on three other graph sets. Post-hoc analysis. Source: results/proof_length_range.md",
+                size=(12, 6))
+    for k, (title, key) in enumerate(models):
+        ax = fig.add_axes([0.07 + 0.47 * k, 0.23, 0.36, 0.49])
+        for j, (lab, col, st) in enumerate((("redundant bars right", S2, "-"), ("independent bars right", S1, "-"),
+                                            ("pair ranked correctly", GREY, (0, (4, 3))))):
+            ys = [r[key][j] for r in rows]
+            ax.plot(range(3), ys, color=col, lw=2.5, ls=st, marker="o", ms=8, mec="white", mew=1.5, label=lab,
+                    zorder=3 if j < 2 else 2)
+            dy = {(0, 1): -9, (0, 2): 9, (1, 0): 9, (1, 2): -9}.get((k, j), 0)
+            ax.annotate(f"{ys[-1]:.0%}", (2, ys[-1]), xytext=(9, dy), textcoords="offset points", va="center",
+                        fontsize=11, color=TEXT, fontweight="bold" if ys[-1] < 0.5 else "normal")
+        ax.set_xticks(range(3), [f"{r['bars']:.0f}" for r in rows])
+        ax.set_xlim(-0.15, 2.3)
+        ax.set_xlabel("bars in the proof (median)", fontsize=10.5)
+        tidy(ax, "share of cases" if k == 0 else None)
+        ax.set_title(title, loc="left", fontsize=12, color=TEXT, fontweight="bold", pad=12)
+        if k == 0:
+            h = ax.get_legend_handles_labels()
+    fig.legend(*h, loc="upper left", bbox_to_anchor=(0.035, 0.855), ncol=3, frameon=False, fontsize=10.5)
+    save(fig, "fig_opposite_failures")
+
+
+def fig_symmetry():
+    # drawn example checked with the oracle; bars from results/oracle_maskaug_features.md (symmetric family, MPNN)
+    from src.oracle import is_redundant
+    u, v, a, b, c, d = range(6)
+    pos = {u: (0, 1.15), v: (0, -1.15), a: (-0.75, 0), b: (-1.75, 0), c: (0.75, 0), d: (1.75, 0)}
+    left = [(u, a), (u, b), (v, a), (v, b), (a, b)]
+    right = [(u, c), (u, d), (v, c), (v, d), (c, d)]
+    allb = left + right
+    ok = lambda s: is_redundant(6, [tuple(sorted(e)) for e in s], (u, v))  # noqa: E731
+    half = [(u, a), (v, a), (u, c), (v, c), (a, b)]
+    assert ok(left) and ok(right) and ok(allb) and not ok(half)
+    assert all(not ok([e for e in left if e != x]) for x in left)
+    fig = frame("With mirror-image proofs, no single explanation is both symmetric and minimal",
+                "The dashed bar is held in place twice, by two mirror-image groups of five bars, so the honest answer is the set of both",
+                "Left: every claim checked by the exact rigidity checker. Right: 60 redundant symmetric graphs, MPNN with "
+                "masked training (100% accurate), EdgeGrad ranking, 5 seeds; the budget is the proof's own size, and whole orbits may add a bar. The set is built with the exact checker, which "
+                "guarantees validity; a random ranking also reaches 100%. Source: results/oracle_maskaug_features.md",
+                size=(12, 6))
+    panels = [("One proof: minimal,\nnot symmetric", left, S3), ("All symmetric bars: symmetric,\nnot minimal (10 bars)", allb, S2),
+              ("Five top bars, split by ties:\nproves nothing", half, "#ec4647")]
+    for k, (title, sel, col) in enumerate(panels):
+        ax = fig.add_axes([0.03 + 0.185 * k, 0.24, 0.17, 0.42])
+        for e in allb:
+            on = e in sel
+            ax.plot(*zip(pos[e[0]], pos[e[1]]), color=col if on else "#d0d0d0", lw=3.5 if on else 2,
+                    solid_capstyle="round", zorder=2 if on else 1)
+        ax.plot(*zip(pos[u], pos[v]), color=TEXT, lw=2, ls=(0, (4, 3)), zorder=2)
+        for x, y in pos.values():
+            ax.plot(x, y, "o", ms=8, color="white", mec=TEXT, mew=1.6, zorder=3)
+        ax.set_xlim(-2, 2)
+        ax.set_ylim(-1.4, 1.4)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        fig.text(0.115 + 0.185 * k, 0.755, title, fontsize=10, color=TEXT, ha="center", va="center")
+    ax = fig.add_axes([0.66, 0.27, 0.31, 0.45])
+    vals = [0, 0, 0.017, 1.0]
+    bars = ax.bar(range(4), vals, 0.6, color=[GREY, GREY, GREY, S3])
+    for r, lab in zip(bars, ("0%", "0%", "1.7%", "100%")):
+        ax.text(r.get_x() + r.get_width() / 2, r.get_height() + 0.02, lab, ha="center", fontsize=11, color=TEXT)
+    ax.set_xticks(range(4), ["raw\ntop bars", "averaged\nover orbit", "whole\norbits", "set of\nproofs"], fontsize=9.5)
+    tidy(ax)
+    ax.set_title("Explanations that are faithful and valid proofs", loc="left", fontsize=11, color=TEXT, pad=10)
+    save(fig, "fig_symmetry")
+
+
 def main() -> None:
+    fig_opposite_failures()
+    fig_symmetry()
     fig_shortcut_vs_reasoning()
     fig_knows_vs_decides()
     fig_circuit_closing()

@@ -90,10 +90,10 @@ def main() -> None:
     ax.text(40, 0.09, "MPNN", color=TEXT, fontsize=9, ha="center", va="bottom")
     fig.legend(*axes[2].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False,
                bbox_to_anchor=(0.5, -0.02), labelcolor=TEXT)
-    fig.suptitle("Failures grow along relevant size, not irrelevant size  (held-back confirmation data)",
+    fig.suptitle("Padding training handles irrelevant growth, not relevant growth  (held-back data)",
                  x=0.01, ha="left", fontsize=13, color=TEXT)
-    fig.text(0.01, 0.905, "Pair accuracy = both graphs of a matched pair answered correctly; MPNN is near 0 even at "
-             "small sizes because these are counterexample pairs.", fontsize=9, color=TEXT2)
+    fig.text(0.01, 0.905, "Pair accuracy = both graphs of a matched pair right. Panels 1-2: same-graph counterexamples, which the MPNN "
+             "fails at every size. Panel 3: most long proofs exceed the longest in training (33 bars).", fontsize=9, color=TEXT2)
     fig.tight_layout(rect=(0, 0.06, 1, 0.9))
     for ext in ("png", "pdf"):
         fig.savefig(ROOT / f"figures/failure_growth.{ext}", dpi=200, bbox_inches="tight")

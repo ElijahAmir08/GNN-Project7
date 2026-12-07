@@ -1,0 +1,650 @@
+{
+ "held-back split|24|small": {
+  "bars": 5.0,
+  "pair-state + padding (F)": [
+   1.0,
+   0.995,
+   1.0
+  ],
+  "pair-state (A')": [
+   1.0,
+   0.925,
+   1.0
+  ],
+  "MPNN (exp3C)": [
+   0.82,
+   0.82,
+   0.965
+  ]
+ },
+ "held-back split|24|medium": {
+  "bars": 21.0,
+  "pair-state + padding (F)": [
+   0.97,
+   0.82,
+   0.985
+  ],
+  "pair-state (A')": [
+   0.915,
+   0.745,
+   0.99
+  ],
+  "MPNN (exp3C)": [
+   0.995,
+   0.455,
+   0.895
+  ]
+ },
+ "held-back split|24|large": {
+  "bars": 37.0,
+  "pair-state + padding (F)": [
+   0.3,
+   0.965,
+   0.965
+  ],
+  "pair-state (A')": [
+   0.495,
+   0.915,
+   0.915
+  ],
+  "MPNN (exp3C)": [
+   0.965,
+   0.185,
+   0.79
+  ]
+ },
+ "held-back split|36|small": {
+  "bars": 5.0,
+  "pair-state + padding (F)": [
+   1.0,
+   0.995,
+   1.0
+  ],
+  "pair-state (A')": [
+   0.875,
+   1.0,
+   1.0
+  ],
+  "MPNN (exp3C)": [
+   0.245,
+   0.945,
+   0.875
+  ]
+ },
+ "held-back split|36|medium": {
+  "bars": 33.0,
+  "pair-state + padding (F)": [
+   0.605,
+   0.965,
+   0.97
+  ],
+  "pair-state (A')": [
+   0.175,
+   0.97,
+   0.885
+  ],
+  "MPNN (exp3C)": [
+   0.85,
+   0.475,
+   0.895
+  ]
+ },
+ "held-back split|36|large": {
+  "bars": 60.0,
+  "pair-state + padding (F)": [
+   0.205,
+   0.95,
+   0.795
+  ],
+  "pair-state (A')": [
+   0.17,
+   0.94,
+   0.845
+  ],
+  "MPNN (exp3C)": [
+   0.945,
+   0.345,
+   0.84
+  ]
+ },
+ "held-back split|48|small": {
+  "bars": 5.0,
+  "pair-state + padding (F)": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "pair-state (A')": [
+   0.645,
+   1.0,
+   0.83
+  ],
+  "MPNN (exp3C)": [
+   0.08,
+   0.93,
+   0.725
+  ]
+ },
+ "held-back split|48|medium": {
+  "bars": 45.0,
+  "pair-state + padding (F)": [
+   0.24,
+   0.905,
+   0.84
+  ],
+  "pair-state (A')": [
+   0.0,
+   1.0,
+   0.68
+  ],
+  "MPNN (exp3C)": [
+   0.67,
+   0.59,
+   0.815
+  ]
+ },
+ "held-back split|48|large": {
+  "bars": 85.0,
+  "pair-state + padding (F)": [
+   0.155,
+   0.93,
+   0.67
+  ],
+  "pair-state (A')": [
+   0.0,
+   1.0,
+   0.655
+  ],
+  "MPNN (exp3C)": [
+   0.805,
+   0.39,
+   0.88
+  ]
+ },
+ "discovery split|24|small": {
+  "bars": 5.0,
+  "pair-state + padding (F)": [
+   1.0,
+   0.95,
+   1.0
+  ],
+  "pair-state (A')": [
+   1.0,
+   0.86,
+   1.0
+  ],
+  "MPNN (exp3C)": [
+   0.895,
+   0.905,
+   1.0
+  ]
+ },
+ "discovery split|24|medium": {
+  "bars": 21.0,
+  "pair-state + padding (F)": [
+   0.945,
+   0.825,
+   0.97
+  ],
+  "pair-state (A')": [
+   0.895,
+   0.74,
+   0.95
+  ],
+  "MPNN (exp3C)": [
+   0.995,
+   0.34,
+   0.93
+  ]
+ },
+ "discovery split|24|large": {
+  "bars": 37.0,
+  "pair-state + padding (F)": [
+   0.29,
+   0.97,
+   0.96
+  ],
+  "pair-state (A')": [
+   0.56,
+   0.88,
+   0.945
+  ],
+  "MPNN (exp3C)": [
+   0.905,
+   0.22,
+   0.74
+  ]
+ },
+ "discovery split|36|small": {
+  "bars": 5.0,
+  "pair-state + padding (F)": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "pair-state (A')": [
+   0.905,
+   1.0,
+   1.0
+  ],
+  "MPNN (exp3C)": [
+   0.19,
+   0.93,
+   0.82
+  ]
+ },
+ "discovery split|36|medium": {
+  "bars": 33.0,
+  "pair-state + padding (F)": [
+   0.495,
+   0.99,
+   1.0
+  ],
+  "pair-state (A')": [
+   0.165,
+   0.985,
+   0.915
+  ],
+  "MPNN (exp3C)": [
+   0.885,
+   0.505,
+   0.905
+  ]
+ },
+ "discovery split|36|large": {
+  "bars": 60.0,
+  "pair-state + padding (F)": [
+   0.205,
+   0.95,
+   0.76
+  ],
+  "pair-state (A')": [
+   0.17,
+   0.95,
+   0.835
+  ],
+  "MPNN (exp3C)": [
+   0.87,
+   0.365,
+   0.855
+  ]
+ },
+ "discovery split|48|small": {
+  "bars": 5.0,
+  "pair-state + padding (F)": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "pair-state (A')": [
+   0.655,
+   1.0,
+   0.865
+  ],
+  "MPNN (exp3C)": [
+   0.1,
+   0.95,
+   0.76
+  ]
+ },
+ "discovery split|48|medium": {
+  "bars": 45.0,
+  "pair-state + padding (F)": [
+   0.275,
+   0.94,
+   0.88
+  ],
+  "pair-state (A')": [
+   0.005,
+   1.0,
+   0.715
+  ],
+  "MPNN (exp3C)": [
+   0.625,
+   0.65,
+   0.91
+  ]
+ },
+ "discovery split|48|large": {
+  "bars": 85.0,
+  "pair-state + padding (F)": [
+   0.23,
+   0.875,
+   0.575
+  ],
+  "pair-state (A')": [
+   0.0,
+   1.0,
+   0.635
+  ],
+  "MPNN (exp3C)": [
+   0.825,
+   0.36,
+   0.79
+  ]
+ },
+ "Experiment 8 G-in|24|small": {
+  "bars": 5.0,
+  "pair-state + padding (F)": [
+   1.0,
+   0.99,
+   1.0
+  ],
+  "pair-state (A')": [
+   1.0,
+   0.89,
+   1.0
+  ],
+  "MPNN (exp3C)": [
+   0.86,
+   0.89,
+   1.0
+  ]
+ },
+ "Experiment 8 G-in|24|medium": {
+  "bars": 21.0,
+  "pair-state + padding (F)": [
+   0.975,
+   0.79,
+   0.98
+  ],
+  "pair-state (A')": [
+   0.925,
+   0.765,
+   0.975
+  ],
+  "MPNN (exp3C)": [
+   0.975,
+   0.26,
+   0.895
+  ]
+ },
+ "Experiment 8 G-in|24|large": {
+  "bars": 37.0,
+  "pair-state + padding (F)": [
+   0.3,
+   0.94,
+   0.965
+  ],
+  "pair-state (A')": [
+   0.525,
+   0.885,
+   0.955
+  ],
+  "MPNN (exp3C)": [
+   0.97,
+   0.26,
+   0.86
+  ]
+ },
+ "Experiment 8 G-in|36|small": {
+  "bars": 5.0,
+  "pair-state + padding (F)": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "pair-state (A')": [
+   0.88,
+   1.0,
+   1.0
+  ],
+  "MPNN (exp3C)": [
+   0.185,
+   0.97,
+   0.89
+  ]
+ },
+ "Experiment 8 G-in|36|medium": {
+  "bars": 33.0,
+  "pair-state + padding (F)": [
+   0.595,
+   0.925,
+   0.955
+  ],
+  "pair-state (A')": [
+   0.215,
+   0.93,
+   0.845
+  ],
+  "MPNN (exp3C)": [
+   0.795,
+   0.48,
+   0.855
+  ]
+ },
+ "Experiment 8 G-in|36|large": {
+  "bars": 61.0,
+  "pair-state + padding (F)": [
+   0.19,
+   0.89,
+   0.675
+  ],
+  "pair-state (A')": [
+   0.115,
+   0.96,
+   0.9
+  ],
+  "MPNN (exp3C)": [
+   0.93,
+   0.19,
+   0.715
+  ]
+ },
+ "Experiment 8 G-in|48|small": {
+  "bars": 5.0,
+  "pair-state + padding (F)": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "pair-state (A')": [
+   0.64,
+   1.0,
+   0.85
+  ],
+  "MPNN (exp3C)": [
+   0.115,
+   0.92,
+   0.705
+  ]
+ },
+ "Experiment 8 G-in|48|medium": {
+  "bars": 60.0,
+  "pair-state + padding (F)": [
+   0.325,
+   0.885,
+   0.83
+  ],
+  "pair-state (A')": [
+   0.0,
+   1.0,
+   0.755
+  ],
+  "MPNN (exp3C)": [
+   0.545,
+   0.615,
+   0.84
+  ]
+ },
+ "Experiment 8 G-in|48|large": {
+  "bars": 85.0,
+  "pair-state + padding (F)": [
+   0.19,
+   0.9,
+   0.575
+  ],
+  "pair-state (A')": [
+   0.0,
+   1.0,
+   0.685
+  ],
+  "MPNN (exp3C)": [
+   0.81,
+   0.35,
+   0.79
+  ]
+ },
+ "Experiment 8 G-out|24|small": {
+  "bars": 9.0,
+  "pair-state + padding (F)": [
+   1.0,
+   0.945,
+   1.0
+  ],
+  "pair-state (A')": [
+   1.0,
+   0.835,
+   1.0
+  ],
+  "MPNN (exp3C)": [
+   0.735,
+   0.655,
+   0.825
+  ]
+ },
+ "Experiment 8 G-out|24|medium": {
+  "bars": 21.0,
+  "pair-state + padding (F)": [
+   0.91,
+   0.875,
+   0.98
+  ],
+  "pair-state (A')": [
+   0.73,
+   0.85,
+   0.955
+  ],
+  "MPNN (exp3C)": [
+   0.985,
+   0.39,
+   0.945
+  ]
+ },
+ "Experiment 8 G-out|24|large": {
+  "bars": 37.0,
+  "pair-state + padding (F)": [
+   0.24,
+   0.975,
+   0.925
+  ],
+  "pair-state (A')": [
+   0.33,
+   0.94,
+   0.9
+  ],
+  "MPNN (exp3C)": [
+   0.945,
+   0.23,
+   0.825
+  ]
+ },
+ "Experiment 8 G-out|36|small": {
+  "bars": 9.0,
+  "pair-state + padding (F)": [
+   0.995,
+   0.985,
+   1.0
+  ],
+  "pair-state (A')": [
+   0.76,
+   1.0,
+   0.975
+  ],
+  "MPNN (exp3C)": [
+   0.295,
+   0.805,
+   0.82
+  ]
+ },
+ "Experiment 8 G-out|36|medium": {
+  "bars": 33.0,
+  "pair-state + padding (F)": [
+   0.225,
+   0.975,
+   0.95
+  ],
+  "pair-state (A')": [
+   0.03,
+   0.985,
+   0.765
+  ],
+  "MPNN (exp3C)": [
+   0.825,
+   0.475,
+   0.925
+  ]
+ },
+ "Experiment 8 G-out|36|large": {
+  "bars": 61.0,
+  "pair-state + padding (F)": [
+   0.025,
+   1.0,
+   0.665
+  ],
+  "pair-state (A')": [
+   0.02,
+   0.99,
+   0.855
+  ],
+  "MPNN (exp3C)": [
+   0.94,
+   0.175,
+   0.825
+  ]
+ },
+ "Experiment 8 G-out|48|small": {
+  "bars": 9.0,
+  "pair-state + padding (F)": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "pair-state (A')": [
+   0.14,
+   1.0,
+   0.805
+  ],
+  "MPNN (exp3C)": [
+   0.1,
+   0.955,
+   0.705
+  ]
+ },
+ "Experiment 8 G-out|48|medium": {
+  "bars": 45.0,
+  "pair-state + padding (F)": [
+   0.04,
+   0.995,
+   0.805
+  ],
+  "pair-state (A')": [
+   0.0,
+   0.995,
+   0.69
+  ],
+  "MPNN (exp3C)": [
+   0.715,
+   0.62,
+   0.895
+  ]
+ },
+ "Experiment 8 G-out|48|large": {
+  "bars": 85.0,
+  "pair-state + padding (F)": [
+   0.055,
+   0.98,
+   0.62
+  ],
+  "pair-state (A')": [
+   0.01,
+   0.995,
+   0.645
+  ],
+  "MPNN (exp3C)": [
+   0.955,
+   0.17,
+   0.78
+  ]
+ }
+}

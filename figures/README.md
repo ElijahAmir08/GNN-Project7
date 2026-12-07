@@ -1,6 +1,6 @@
 # Figure index
 
-Status of every figure and visualization in the repository (updated Dec 4). **Current** = use in the paper or a
+Status of every figure and visualization in the repository (updated Dec 7). **Current** = use in the paper or a
 presentation; **early** = valid for what it measured but predates the controlled benchmarks; **diagnostic** = an
 analysis plot, kept for the record. Older and diagnostic PNGs carry a coloured status banner
 (`scripts/stamp_figure_status.py`); regenerating them from their script removes the banner, so re-run the stamper.
@@ -9,17 +9,19 @@ analysis plot, kept for the record. Older and diagnostic PNGs carry a coloured s
 
 | Figure | Takeaway | Made by |
 |---|---|---|
-| [presentation_main.png](presentation_main.png) | The model can check short proofs of rigidity, but not long ones (one-slide summary for a general audience) | `scripts/make_presentation_figure.py` |
-| [failure_growth.png](failure_growth.png) | Failures grow with relevant size, not irrelevant size: three kinds of "bigger" (held-back data) | `scripts/make_failure_growth.py` |
+| [paper/fig_opposite_failures.png](paper/fig_opposite_failures.png) | **Lead figure:** on the same graphs, the two networks fail in opposite directions as proofs get longer | `scripts/make_paper_figures.py` |
+| [paper/fig_symmetry.png](paper/fig_symmetry.png) | With mirror-image proofs, no single explanation is both symmetric and minimal | `scripts/make_paper_figures.py` |
+| [presentation_main.png](presentation_main.png) | Our best model ignores clutter but misses long proofs (one slide for a general audience) | `scripts/make_presentation_figure.py` |
+| [failure_growth.png](failure_growth.png) | Padding training handles irrelevant growth, not relevant growth: three kinds of "bigger" (held-back data) | `scripts/make_failure_growth.py` |
 | [paper/fig_shortcut_vs_reasoning.png](paper/fig_shortcut_vs_reasoning.png) | The best benchmark models fail the look-alike counterexamples, and vice versa | `scripts/make_paper_figures.py` |
-| [paper/fig_circuit_closing.png](paper/fig_circuit_closing.png) | MPNN drifts toward "redundant" bar by bar; the pair-state model waits for the circuit to close | `scripts/make_paper_figures.py` |
-| [paper/fig_knows_vs_decides.png](paper/fig_knows_vs_decides.png) | After the relevant block grows, the original pair-state model still encodes rigidity but decides at chance | `scripts/make_paper_figures.py` |
-| [paper/fig_explanations.png](paper/fig_explanations.png) | Post-hoc explanations are rarely valid proofs; a model trained to show its proof is usually valid but still misjudges harder graphs | `scripts/make_paper_figures.py` |
+| [paper/fig_circuit_closing.png](paper/fig_circuit_closing.png) | MPNN drifts toward "redundant" early; the pair-state model waits for the circuit to close | `scripts/make_paper_figures.py` |
+| [paper/fig_knows_vs_decides.png](paper/fig_knows_vs_decides.png) | As the relevant block grows, the pair-state decision fails before its internal signal does (probe 0.89 vs 0.82 for simple features) | `scripts/make_paper_figures.py` |
+| [paper/fig_explanations.png](paper/fig_explanations.png) | A model trained to show its proof does so on small graphs but not on harder ones | `scripts/make_paper_figures.py` |
 | [paper/fig_training_signals.png](paper/fig_training_signals.png) | Certificate-counterfactual and rank-increment losses did not fix long proofs (Experiment 8) | `scripts/make_paper_figures.py` |
 | [fig6_wl_family.png](fig6_wl_family.png) | Proved: 1-WL GNNs cannot separate wheel vs hinged wheels at any size (Nov 19, still current) | `scripts/make_figures.py` |
 
-Suggested order for a talk: presentation_main → shortcut_vs_reasoning → failure_growth → circuit_closing →
-knows_vs_decides → explanations → training_signals.
+Suggested order for a talk: presentation_main → fig_symmetry → fig_shortcut_vs_reasoning → fig_opposite_failures →
+fig_training_signals. The rest are backup slides.
 
 ## Early results (Nov 19), banner: amber
 

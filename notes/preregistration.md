@@ -1047,3 +1047,52 @@ diamond/wheel pilots motivate the hypothesis. Their data and scores are excluded
   credit only when every tie-break recovers the witness. Verify every pivotal label with the pebble game. The
   oracle-sized budget is used for evaluation only. Include all redundant examples in this diagnostic regardless
   of prediction correctness.
+
+## Matched truss test (written Dec 7, before any model is run on these files)
+Evaluation only, frozen checkpoints, no fitting or selection. Data: Elijah's branch elijah/truss-benchmark at commit
+5b3a83e, cross_panel_eval_matched.json (80 records, 40 pairs; primary) and panel_eval_matched.json (30 records, 15 pairs;
+secondary, because a local K4 rule already scores 100% on it). Each pair shares a truss and all seven simple features.
+Models (5 seeds each): maskaug_mpnn, maskaug_gin, exp3C_mpnn, exp3D_gin, e6C_mpnn (localized), pairstate_circ (A'),
+e6F_pairstate (F, 10 rounds). Labels re-checked with the oracle; WL-hash overlap with training reported.
+Report: pair accuracy with a 95% CI (bootstrap over pairs and seeds), accuracy on redundant and on independent bars,
+and ordering within pairs. Expectation: F and A' beat every message-passing model on cross-panel pair accuracy, because
+the trusses are small (10-18 joints). Falsified if any message-passing model is at or above F. With 40 pairs, differences
+under about 0.15 are not interpreted.
+
+### Matched truss test outcome (Dec 7; results/eval_truss_matched.md)
+0 label disagreements, 0 training overlap. Cross-panel pair accuracy: A' 0.98 [0.94, 1.00], F 0.96 [0.86, 1.00]; best
+message-passing model exp3C 0.91 [0.82, 0.97], then GIN exp3D 0.85, masked MPNN 0.85, localized MPNN 0.81, masked GIN
+0.73. Expectation met nominally, but F minus exp3C is 0.05, under the 0.15 set in advance, so no ranking is claimed.
+Every model ranks the pair correctly 0.98-1.00. Panel set (15 pairs): pair-states 1.00, message passing 0.63-0.97.
+These trusses are small (10-18 joints) and mostly have proofs inside the training range.
+
+### Experiment 9 outcome (run Dec 4, written Dec 7; results/frozen_readout/report.json)
+Integrity re-checked Dec 7 before this was written: all 30 locked files and the test manifest match their hashes.
+Rank-supervised encoder, held-out circuit family, 128 bases. Long-witness pair accuracy: original head 0.01, shifted
+threshold 0.04, new linear readout 0.16 (gain +0.152 [+0.075, +0.230] over the original; +0.120 [+0.058, +0.183] over the
+threshold). The gain condition is met, but the guardrails fail: short-witness pairs -0.05, short-witness independent
+accuracy -0.14, D4 pairs 0.97 -> 0.79. VERDICT: criteria NOT met. F control: the same pattern (+0.119, D4 0.98 -> 0.88).
+Ordering within long-witness pairs was already 0.83 (F 0.72) while redundant accuracy was 0.01 (F 0.04): the score
+carries some signal that the decision does not use. Complete witness recovery on long cases by edge deletion: 0.00-0.01.
+
+### Experiment 10 outcome (run Dec 4, written Dec 7; results/proof_recognition/; protocol in protocol.txt)
+Data, protocol and script match the manifest hashes. Frozen checkpoints; 1,440 verified records; two-edge swaps that keep
+every joint's degree, the bar count and (equal-rank regimes) the base rank. Ordering / both right, at 16, 32, 48 joints:
+- equal rank (primary): F 0.94, 0.50, 0.45 / 0.67, 0.03, 0.00; rank-supervised F 0.98, 0.53, 0.52 / 0.85, 0.02, 0.01;
+  MPNN (exp3C) 1.00, 0.98, 0.99 / 0.96, 0.72, 0.55. Repeatedly pruning degree-2 joints solves this regime exactly, so the
+  MPNN's success does not show proof-following.
+- equal rank with minimum degree 3 (pruning does nothing): F 1.00, 0.66, 0.58 / 0.91, 0.03, 0.02; MPNN 1.00, 0.95, 0.88 /
+  0.88, 0.30, 0.19.
+- spanning witness (rank not matched): every model orders near chance at 32 and 48 joints (0.45-0.58).
+Reading: the pair-state advantage on D4 does not carry over to these edits beyond 16 joints, where the MPNN is better. No
+architecture dominates. "The MPNN only counts bars" is withdrawn: with counts and degrees fixed it still ranks pairs.
+
+### Errors by class as proofs lengthen (post-hoc, Dec 6-7; results/proof_length_range.md)
+Found while reading a6_confirm, then checked on a6_discovery and the two Experiment 8 grids; not pre-registered.
+At 24 joints, short -> long proofs (median 5 -> 37 bars; 9 -> 37 in G-out), redundant right / independent right:
+F 1.00 / 0.94-0.99 -> 0.24-0.30 / 0.94-0.97; MPNN 0.73-0.90 / 0.66-0.91 -> 0.91-0.97 / 0.18-0.26, in all four sets. F still ranks
+the redundant member higher in 0.93-0.96 of these pairs. At 36 and 48 joints F's ordering on long proofs falls to
+0.57-0.80, and the MPNN calls short-proof redundant bars independent (0.08-0.29 right), so its bias depends on size as well.
+Limit: the longest training proof has 33 bars and only 4.5% have 20 or more, so length and novelty are confounded. The
+pairs match joints and bars but not degree profiles. Earlier wording that the model "cannot check long proofs", or that
+the architecture cannot reuse a dependency operation, is withdrawn.

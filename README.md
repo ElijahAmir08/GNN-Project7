@@ -30,21 +30,24 @@ redundancy).
 Running notes, findings and design decisions are in
 [`notes/edge_task_design.md`](notes/edge_task_design.md).
 
-## Results at a Glance (updated Dec 4)
+## Results at a Glance (updated Dec 7)
 
-The current findings in seven figures; the full index with the status of every figure is
-[`figures/README.md`](figures/README.md), and the frozen write-up is
+The full index with the status of every figure is [`figures/README.md`](figures/README.md); the written findings are in
 [`notes/established_results.md`](notes/established_results.md).
 
-![The model can check short proofs of rigidity, but not long ones](figures/presentation_main.png)
+**On the same graphs, the two networks fail in opposite directions as the proof gets longer.**
 
-| | Figure |
+![Opposite failures as proofs get longer](figures/paper/fig_opposite_failures.png)
+
+| Finding | Figure |
 |---|---|
-| Benchmark success is counting; the look-alike counterexamples separate the models | [fig_shortcut_vs_reasoning](figures/paper/fig_shortcut_vs_reasoning.png) |
-| Failures grow with relevant size, not irrelevant size (held-back data) | [failure_growth](figures/failure_growth.png) |
-| MPNN drifts toward "redundant" bar by bar; the pair-state model waits for the proof | [fig_circuit_closing](figures/paper/fig_circuit_closing.png) |
-| The original pair-state model still encodes rigidity after growth but decides at chance | [fig_knows_vs_decides](figures/paper/fig_knows_vs_decides.png) |
-| Post-hoc explanations are rarely valid proofs; a self-explaining model's are, yet it still misjudges harder graphs | [fig_explanations](figures/paper/fig_explanations.png) |
+| With mirror-image proofs, no single explanation is both symmetric and minimal | [fig_symmetry](figures/paper/fig_symmetry.png) |
+| The best benchmark models fail the look-alike counterexamples, and vice versa | [fig_shortcut_vs_reasoning](figures/paper/fig_shortcut_vs_reasoning.png) |
+| Our best model ignores clutter but misses long proofs (general-audience slide) | [presentation_main](figures/presentation_main.png) |
+| Padding training handles irrelevant growth, not relevant growth | [failure_growth](figures/failure_growth.png) |
+| MPNN drifts toward "redundant" early; the pair-state model waits for the proof | [fig_circuit_closing](figures/paper/fig_circuit_closing.png) |
+| The pair-state decision fails before its internal signal does | [fig_knows_vs_decides](figures/paper/fig_knows_vs_decides.png) |
+| A model trained to show its proof does so on small graphs, not harder ones | [fig_explanations](figures/paper/fig_explanations.png) |
 | Mathematical training signals did not fix long proofs | [fig_training_signals](figures/paper/fig_training_signals.png) |
 
 Regenerate with `python scripts/make_presentation_figure.py`, `scripts/make_failure_growth.py` and

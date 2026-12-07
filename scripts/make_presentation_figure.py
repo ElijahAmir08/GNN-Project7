@@ -76,10 +76,10 @@ def main() -> None:
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.edgecolor": GRID, "xtick.color": TEXT2,
                          "ytick.color": TEXT2})
     fig = plt.figure(figsize=(13.33, 7.5))
-    fig.text(0.035, 0.945, "The model can check short proofs of rigidity, but not long ones",
+    fig.text(0.035, 0.945, "Our best model ignores clutter but misses long proofs",
              fontsize=22, color=TEXT, fontweight="bold", va="top")
     fig.text(0.035, 0.885, "Task: is the dashed bar already held in place by the others (redundant), or would it add stiffness?\n"
-             "The orange bars are the proof that it is held; each dashed bar has exactly one such proof.", fontsize=12.5, color=TEXT2, va="top")
+             "The orange bars are the proof that it is held; in this frame each dashed bar has exactly one.", fontsize=12.5, color=TEXT2, va="top")
 
     # left: three frames
     k1 = draw_frame(fig.add_axes([0.03, 0.535, 0.30, 0.265]), (0, 2), label="Asking about nearby joints")
@@ -99,7 +99,7 @@ def main() -> None:
         ax.plot(xs, [100 * y for y in ys], color=col, lw=3, marker="o", ms=9, mec="white", mew=2, zorder=3)
         ax.text(2.1, 100 * ys[-1], f"{100 * ys[-1]:.0f}%", color=TEXT, fontsize=13, va="center", fontweight="bold")
         ax.text(2.42, 100 * ys[-1], lab, color=TEXT, fontsize=11, va="center")
-    ax.set_xticks(xs, ["none", "some", "a lot"])
+    ax.set_xticks(xs, ["least", "middle", "most"])
     ax.set_xlim(-0.15, 2.05)
     ax.set_ylim(-3, 106)
     ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
@@ -107,21 +107,21 @@ def main() -> None:
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     ax.tick_params(labelsize=11)
-    ax.set_xlabel("how much is added", fontsize=11.5, color=TEXT2)
+    ax.set_xlabel("amount of clutter, or length of proof", fontsize=11.5, color=TEXT2)
     fig.text(0.53, 0.80, "Best model, held-back test data", fontsize=13.5, color=TEXT, fontweight="bold")
-    fig.text(0.53, 0.765, "score = look-alike frame pairs with both answers right", fontsize=10.5, color=TEXT2)
+    fig.text(0.53, 0.765, "score = same-size frame pairs with both answers right", fontsize=10.5, color=TEXT2)
 
     # bottom: takeaways
-    tk = [("Standard GNNs mostly count bars:", "on look-alike frames they score 14%; our best model 98%."),
-          ("The best model really tracks rigidity,", "but only while the proof is short (99% \u2192 17%)."),
-          ("Irrelevant extras are solvable (exactly by math, or learned);", "extra training signals did not fix long proofs.")]
+    tk = [("A standard GNN is fooled by look-alike questions:", "it scores 14% on same-graph pairs; our best model 98%."),
+          ("When the proof is long, our best model says 'not redundant':", "pairs fully right fall from 99% to 17%."),
+          ("Clutter can be removed exactly by math;", "extra training signals did not fix long proofs.")]
     for i, (a, b) in enumerate(tk):
         y = 0.245 - 0.068 * i
         fig.text(0.53, y, "\u25CF", color=[BLUE, ORANGE, AQUA][i], fontsize=11, va="top")
         fig.text(0.55, y, a, fontsize=11, color=TEXT, fontweight="bold", va="top")
         fig.text(0.55, y - 0.028, b, fontsize=10.5, color=TEXT, va="top")
-    fig.text(0.035, 0.015, "Data: extra bars on a 12-joint frame (larger frames are harder); proof length at fixed frame "
-             "size of 24-48 joints. Orange bars computed exactly by a rigidity checker.", fontsize=9, color=TEXT2)
+    fig.text(0.035, 0.015, "Data: clutter = 0, 32, 64 joints added to a 12-joint frame (larger frames are harder). Proofs: frame size fixed at 24, 36 "
+             "or 48 joints; most long proofs exceed the longest in training (33 bars).", fontsize=9, color=TEXT2)
     for ext in ("png", "pdf"):
         fig.savefig(ROOT / f"figures/presentation_main.{ext}", dpi=200)
     print("wrote figures/presentation_main.png / .pdf", extras, proof)
