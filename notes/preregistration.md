@@ -1096,3 +1096,8 @@ the redundant member higher in 0.93-0.96 of these pairs. At 36 and 48 joints F's
 Limit: the longest training proof has 33 bars and only 4.5% have 20 or more, so length and novelty are confounded. The
 pairs match joints and bars but not degree profiles. Earlier wording that the model "cannot check long proofs", or that
 the architecture cannot reuse a dependency operation, is withdrawn.
+
+### Circuit closing split by size (post-hoc, Dec 9; from the discovery matroid-sequence logits)
+The pooled M1 result (MPNN premature 0.48) comes entirely from the 20-joint circuits. At 10 joints neither network passes 0.5
+before closure in any sequence, and both reach 1.00 at closure. At 20 joints the MPNN passes 0.5 early in 0.975 of sequences
+(mean P(redundant) 0.60-0.78 over the last 8 steps), and F reaches only 0.30 at closure. Same direction as the opposite failures.

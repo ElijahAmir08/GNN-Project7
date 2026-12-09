@@ -137,37 +137,34 @@ def fig_circuit_closing():
     from scripts.diag_common import records
     recs = records("discovery_matroid_sequences.json")
     P = json.loads((ROOT / "results/discovery/logits/matroid_sequences.json").read_text())
-    use = {"MPNN": "MPNN (exp3C)", "pair-state + padding training": "pair-state + padding (F)"}
-    curves = {}
-    for lab, key in use.items():
-        p = np.mean(np.array(P[key]), axis=0)
-        acc = collections.defaultdict(list)
-        for r, v in zip(recs, p):
-            if r["family"] == "circuit" and r["kstar"] is not None:
-                d = r["k"] - r["kstar"]
-                if -12 <= d <= 0:
-                    acc[d].append(v)
-        curves[lab] = sorted((d, float(np.mean(v))) for d, v in acc.items())
-    fig = frame("MPNN drifts toward 'redundant' early; the pair-state model waits for the proof",
+    use = {"MPNN": ("MPNN (exp3C)", S1), "pair-state + padding training": ("pair-state + padding (F)", S3)}
+    fig = frame("Small circuits: both networks are right. Larger circuits: they fail in opposite ways",
                 "Bars of a rigidity circuit added one at a time; the dashed bar becomes redundant only when the last one lands",
-                "80 circuit sequences (10- and 20-joint circuits), mean model probability over 5 seeds. "
-                "Source: results/discovery/logits/matroid_sequences.json, data_new/generated/discovery_matroid_sequences.json")
-    ax = fig.add_axes([0.08, 0.17, 0.60, 0.62])
-    xs = [d for d, _ in curves["MPNN"]]
-    ax.step(xs, [0 if d < 0 else 1 for d in xs], where="post", color=TEXT, lw=1.5, ls=(0, (4, 3)), zorder=2)
-    ax.text(-11.8, 0.105, "true answer: independent", fontsize=9.5, color=TEXT2)
-    ax.text(-0.15, 1.03, "redundant", fontsize=9.5, color=TEXT2, ha="right")
-    for c, col in zip(curves.values(), (S1, S3)):
-        ax.plot([d for d, _ in c], [v for _, v in c], color=col, lw=2.5, marker="o", ms=6, mec="white", zorder=3)
-    ax.text(-6, 0.43, "MPNN", fontsize=10.5, color=TEXT, fontweight="bold")
-    ax.text(-6, 0.10, "pair-state + padding training", fontsize=10.5, color=TEXT, fontweight="bold")
-    ax.set_xlabel("bars still missing before the circuit closes", fontsize=10.5)
-    ax.set_xticks(range(-12, 1, 2), [str(-d) if d else "closed" for d in range(-12, 1, 2)])
-    tidy(ax, "model's probability of 'redundant'")
-    fig.text(0.72, 0.66, "Gradual vs sudden", fontsize=11, fontweight="bold", color=TEXT)
-    fig.text(0.72, 0.40, "MPNN's confidence climbs as\nbars are added, and it calls\n'redundant' too early at least once\n"
-             "in 48% of sequences. The pair-\nstate model switches only when\nthe circuit closes, though often\nnot all the way (late in 35%).",
-             fontsize=10, color=TEXT)
+                "40 sequences per circuit size, mean model probability over 5 seeds. At 20 joints the MPNN passes 50% before the "
+                "circuit closes in 98% of sequences. Source: results/discovery/logits/matroid_sequences.json", size=(12, 5.6))
+    for k, size in enumerate((10, 20)):
+        ax = fig.add_axes([0.07 + 0.47 * k, 0.17, 0.40, 0.58])
+        for lab, (key, col) in use.items():
+            p = np.mean(np.array(P[key]), axis=0)
+            acc = collections.defaultdict(list)
+            for r, v in zip(recs, p):
+                if r["family"] == "circuit" and r["size"] == size and r["kstar"] is not None and r["k"] - r["kstar"] >= -12:
+                    acc[r["k"] - r["kstar"]].append(v)
+            c = sorted((d, float(np.mean(v))) for d, v in acc.items())
+            ax.plot([d for d, _ in c], [v for _, v in c], color=col, lw=2.5, marker="o", ms=5.5, mec="white", zorder=3,
+                    label=lab)
+            dy = (-12 if key.startswith("pair") else 0) if size == 10 else 0
+            ax.annotate(f"{c[-1][1]:.0%}", (0, c[-1][1]), xytext=(8, dy), textcoords="offset points", va="center",
+                        fontsize=10.5, color=col, fontweight="bold")
+        xs = sorted(acc)
+        ax.step(xs, [0 if d < 0 else 1 for d in xs], where="post", color=TEXT, lw=1.3, ls=(0, (4, 3)), zorder=2)
+        ax.set_xticks(range(xs[0], 1, 2), [str(-d) if d else "closed" for d in range(xs[0], 1, 2)])
+        ax.set_xlim(xs[0] - 0.5, 1.4)
+        ax.set_xlabel("bars still missing before the circuit closes", fontsize=10.5)
+        tidy(ax, "model's probability of 'redundant'" if k == 0 else None)
+        ax.set_title(f"{size}-joint circuits", loc="left", fontsize=12, color=TEXT, fontweight="bold", pad=10)
+        if k == 0:
+            ax.legend(loc="upper left", frameon=False, fontsize=10)
     save(fig, "fig_circuit_closing")
 
 

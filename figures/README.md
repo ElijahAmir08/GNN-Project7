@@ -1,11 +1,14 @@
 # Figure index
 
-Status of every figure and visualization in the repository (updated Dec 7). **Current** = use in the paper or a
+Status of every figure and visualization in the repository (updated Dec 9). **Current** = use in the paper or a
 presentation; **early** = valid for what it measured but predates the controlled benchmarks; **diagnostic** = an
 analysis plot, kept for the record. Older and diagnostic PNGs carry a coloured status banner
 (`scripts/stamp_figure_status.py`); regenerating them from their script removes the banner, so re-run the stamper.
 
 ## Current: start here
+
+Paper selection with draft captions: [paper/captions.md](paper/captions.md). Animated versions: [gifs/](gifs/).
+
 
 | Figure | Takeaway | Made by |
 |---|---|---|
@@ -14,7 +17,7 @@ analysis plot, kept for the record. Older and diagnostic PNGs carry a coloured s
 | [presentation_main.png](presentation_main.png) | Our best model ignores clutter but misses long proofs (one slide for a general audience) | `scripts/make_presentation_figure.py` |
 | [failure_growth.png](failure_growth.png) | Padding training handles irrelevant growth, not relevant growth: three kinds of "bigger" (held-back data) | `scripts/make_failure_growth.py` |
 | [paper/fig_shortcut_vs_reasoning.png](paper/fig_shortcut_vs_reasoning.png) | The best benchmark models fail the look-alike counterexamples, and vice versa | `scripts/make_paper_figures.py` |
-| [paper/fig_circuit_closing.png](paper/fig_circuit_closing.png) | MPNN drifts toward "redundant" early; the pair-state model waits for the circuit to close | `scripts/make_paper_figures.py` |
+| [paper/fig_circuit_closing.png](paper/fig_circuit_closing.png) | Small circuits: both networks right; 20-joint circuits: MPNN early, pair-state late | `scripts/make_paper_figures.py` |
 | [paper/fig_knows_vs_decides.png](paper/fig_knows_vs_decides.png) | As the relevant block grows, the pair-state decision fails before its internal signal does (probe 0.89 vs 0.82 for simple features) | `scripts/make_paper_figures.py` |
 | [paper/fig_explanations.png](paper/fig_explanations.png) | A model trained to show its proof does so on small graphs but not on harder ones | `scripts/make_paper_figures.py` |
 | [paper/fig_training_signals.png](paper/fig_training_signals.png) | Certificate-counterfactual and rank-increment losses did not fix long proofs (Experiment 8) | `scripts/make_paper_figures.py` |

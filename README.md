@@ -39,13 +39,17 @@ The full index with the status of every figure is [`figures/README.md`](figures/
 
 ![Opposite failures as proofs get longer](figures/paper/fig_opposite_failures.png)
 
+<p align="center"><img src="figures/gifs/gif_proof_length.gif" width="49%"> <img src="figures/gifs/gif_circuit_closing.gif" width="49%"></p>
+
+Paper figure selection and draft captions: [`figures/paper/captions.md`](figures/paper/captions.md).
+
 | Finding | Figure |
 |---|---|
 | With mirror-image proofs, no single explanation is both symmetric and minimal | [fig_symmetry](figures/paper/fig_symmetry.png) |
 | The best benchmark models fail the look-alike counterexamples, and vice versa | [fig_shortcut_vs_reasoning](figures/paper/fig_shortcut_vs_reasoning.png) |
 | Our best model ignores clutter but misses long proofs (general-audience slide) | [presentation_main](figures/presentation_main.png) |
 | Padding training handles irrelevant growth, not relevant growth | [failure_growth](figures/failure_growth.png) |
-| MPNN drifts toward "redundant" early; the pair-state model waits for the proof | [fig_circuit_closing](figures/paper/fig_circuit_closing.png) |
+| Small circuits: both networks right; 20-joint circuits: the MPNN calls redundant early, the pair-state model late | [fig_circuit_closing](figures/paper/fig_circuit_closing.png) |
 | The pair-state decision fails before its internal signal does | [fig_knows_vs_decides](figures/paper/fig_knows_vs_decides.png) |
 | A model trained to show its proof does so on small graphs, not harder ones | [fig_explanations](figures/paper/fig_explanations.png) |
 | Mathematical training signals did not fix long proofs | [fig_training_signals](figures/paper/fig_training_signals.png) |
