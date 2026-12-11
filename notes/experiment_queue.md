@@ -33,6 +33,16 @@ Results: `notes/self_certify_results.md`.
 - Rigid component: 100% symmetric but 3× minimal on the symmetric family.
 - The degraded searcher's false "redundant" answers are 100% flagged.
 
+### Experiment 14: group-orbit explanations (done)
+
+Results: `notes/proof_orbits_results.md`.
+- Relabel sampling (16 random relabelings and insertion orders of the same hybrid) gives a family that is 100% /
+  99.8% symmetric, with every member valid and minimal.
+- It covers about 100% of the proof orbit at 2.5 times minimal size (rigid component: 3.1), with no automorphism
+  search.
+- On graphs with non-equivalent proofs it covers 88% of the reference proofs, against 73% for the orbit.
+- It is slower than VF2 on these small graphs.
+
 ## Next experiments (priority order, set Dec 10)
 
 | # | Experiment | Builds on |
