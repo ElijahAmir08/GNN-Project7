@@ -24,6 +24,40 @@ Pre-registration: `notes/neuralization_preregistration.md`. Code: `scripts/neura
 - **Controls:** random and first-choice policies, identity transition.
 - **Tests:** the eight model-card tests, the strict 32- and 48-joint pairs, and the new families up to 64 joints.
 
+### Experiment 13: self-certifying explanations
+
+Results: `notes/self_certify_results.md`.
+- E1+E3 with 3 independent seeds: 100% on 537 fresh confirmation graphs, with zero illegal states.
+- Search-region certificate: passes the local check 100%, oracle-valid and independent 100%, minimal-size (median),
+  faithful by construction, extraction under 1 ms.
+- Rigid component: 100% symmetric but 3× minimal on the symmetric family.
+- The degraded searcher's false "redundant" answers are 100% flagged.
+
+## Next experiments (priority order, set Dec 10)
+
+| # | Experiment | Builds on |
+|---|---|---|
+| 14 | Group-orbit representations of equivalent minimal proofs | Experiment 13 symmetry result |
+| 15 | Learned path reconstruction by bidirectional relational composition | item 3 below (E2b) |
+| 16 | Learned termination and final decision (E4), trained with intact/broken proof pairs | E1+E3 |
+| 17 | Algebraic constraint composition with sheaf-inspired representations | separate branch, Phase 4 |
+| 18 | Parallel distillation into a fully neural GNN | must beat Experiment 11 |
+
+### Experiment 14 notes
+
+**Witness orbit.** For a minimal witness W and the group Γ_e of automorphisms fixing the candidate setwise, the
+explanation is the orbit Orb(W) = {gW : g ∈ Γ_e}.
+- Each member is minimal, and the family is symmetric by construction.
+- An orbit need not contain every minimal proof: proofs unrelated by any automorphism can exist. So report:
+  - coverage of all minimal proofs (enumerated exactly on small graphs);
+  - the number of orbits.
+- The research question is whether a model can produce the orbit, or one representative per orbit, without listing
+  Aut(G) by search. A first baseline is the E1+E3 certificate plus its automorphic images.
+- Compare against the rigid component, which is 100% symmetric but 3× minimal in Experiment 13, and against the
+  oracle-built "set of proofs" from Figure 3.
+- Claims about universal self-certification need the invariants proved or verified on every run. They are verified
+  per run today; that is not a general proof.
+
 ## Current architecture
 
 **E1+E3 (rounded)**, kept frozen as the reference:
