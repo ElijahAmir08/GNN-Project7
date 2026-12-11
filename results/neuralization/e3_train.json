@@ -1,0 +1,8 @@
+{
+ "val_loss": {
+  "conservative": 0.00023913952463772148,
+  "unconstrained": 0.00030305807013064623
+ },
+ "train_moves": 2644,
+ "train_accepts": 1752
+}

@@ -1,0 +1,3573 @@
+{
+ "E1": {
+  "rounded": {
+   "0": {
+    "model_card": {
+     "familiar": 1.0,
+     "d4": 1.0,
+     "d4l": 1.0,
+     "v2": 1.0,
+     "truss": 1.0,
+     "long_red": 1.0,
+     "long_ind": 1.0,
+     "clutter": 1.0
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.1519024534801589
+   },
+   "1": {
+    "model_card": {
+     "familiar": 1.0,
+     "d4": 1.0,
+     "d4l": 1.0,
+     "v2": 1.0,
+     "truss": 1.0,
+     "long_red": 1.0,
+     "long_ind": 1.0,
+     "clutter": 1.0
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.14964564112709114
+   },
+   "2": {
+    "model_card": {
+     "familiar": 1.0,
+     "d4": 1.0,
+     "d4l": 1.0,
+     "v2": 1.0,
+     "truss": 1.0,
+     "long_red": 1.0,
+     "long_ind": 1.0,
+     "clutter": 1.0
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.15592847703365847
+   }
+  }
+ },
+ "E2": {
+  "rounded": {
+   "0": {
+    "model_card": {
+     "familiar": 0.9888888888888889,
+     "d4": 0.7240618101545254,
+     "d4l": 0.3292079207920792,
+     "v2": 0.25,
+     "truss": 0.85,
+     "long_red": 0.975,
+     "long_ind": 0.175,
+     "clutter": 0.7275
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.5384615384615384,
+      "false_redundant": 59,
+      "false_independent": 50
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.5828571428571429,
+      "false_redundant": 57,
+      "false_independent": 29
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 5,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.45161290322580644,
+      "false_redundant": 27,
+      "false_independent": 11
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.32142857142857145,
+      "false_redundant": 58,
+      "false_independent": 57
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.2814814814814815,
+      "false_redundant": 86,
+      "false_independent": 25
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.20833333333333334,
+      "false_redundant": 17,
+      "false_independent": 6
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.5555555555555556,
+      "false_redundant": 55,
+      "false_independent": 38
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.16666666666666666,
+      "false_redundant": 15,
+      "false_independent": 6
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.5575757575757576,
+      "false_redundant": 54,
+      "false_independent": 24
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.5238095238095238,
+      "false_redundant": 15,
+      "false_independent": 8
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.9769230769230769,
+      "false_redundant": 2,
+      "false_independent": 2
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.9080459770114943,
+      "false_redundant": 8,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.9333333333333333,
+      "false_redundant": 5,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 2.2311645515013385
+   },
+   "1": {
+    "model_card": {
+     "familiar": 0.9972222222222222,
+     "d4": 0.8852097130242825,
+     "d4l": 0.3589108910891089,
+     "v2": 0.25416666666666665,
+     "truss": 0.85,
+     "long_red": 0.975,
+     "long_ind": 0.425,
+     "clutter": 0.6675
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.5435897435897435,
+      "false_redundant": 49,
+      "false_independent": 52
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.5428571428571428,
+      "false_redundant": 65,
+      "false_independent": 22
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 5,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.4032258064516129,
+      "false_redundant": 31,
+      "false_independent": 11
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.35,
+      "false_redundant": 48,
+      "false_independent": 58
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.35555555555555557,
+      "false_redundant": 74,
+      "false_independent": 23
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.16666666666666666,
+      "false_redundant": 15,
+      "false_independent": 8
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.6888888888888889,
+      "false_redundant": 29,
+      "false_independent": 29
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.4166666666666667,
+      "false_redundant": 11,
+      "false_independent": 4
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.8363636363636363,
+      "false_redundant": 14,
+      "false_independent": 13
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.6904761904761905,
+      "false_redundant": 11,
+      "false_independent": 2
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.9769230769230769,
+      "false_redundant": 3,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.9770114942528736,
+      "false_redundant": 2,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 2.161006011315462
+   },
+   "2": {
+    "model_card": {
+     "familiar": 1.0,
+     "d4": 0.9183222958057395,
+     "d4l": 0.5123762376237624,
+     "v2": 0.4708333333333333,
+     "truss": 0.9,
+     "long_red": 0.925,
+     "long_ind": 0.825,
+     "clutter": 0.77
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.717948717948718,
+      "false_redundant": 36,
+      "false_independent": 23
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.6914285714285714,
+      "false_redundant": 32,
+      "false_independent": 30
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.4,
+      "false_redundant": 3,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.3870967741935484,
+      "false_redundant": 30,
+      "false_independent": 16
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.42857142857142855,
+      "false_redundant": 46,
+      "false_independent": 48
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.5333333333333333,
+      "false_redundant": 59,
+      "false_independent": 7
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.375,
+      "false_redundant": 11,
+      "false_independent": 8
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.8166666666666667,
+      "false_redundant": 25,
+      "false_independent": 9
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.4583333333333333,
+      "false_redundant": 6,
+      "false_independent": 8
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.8424242424242424,
+      "false_redundant": 18,
+      "false_independent": 8
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.7619047619047619,
+      "false_redundant": 8,
+      "false_independent": 2
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.9846153846153847,
+      "false_redundant": 2,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.9770114942528736,
+      "false_redundant": 2,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 2.1212073705228818
+   }
+  }
+ },
+ "E2-random": {
+  "rounded": {
+   "0": {
+    "model_card": {
+     "familiar": 0.8805555555555555,
+     "d4": 0.5474613686534217,
+     "d4l": 0.3688118811881188,
+     "v2": 0.2125,
+     "truss": 0.275,
+     "long_red": 0.925,
+     "long_ind": 0.2,
+     "clutter": 0.7075
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.5846153846153846,
+      "false_redundant": 31,
+      "false_independent": 61
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.6457142857142857,
+      "false_redundant": 38,
+      "false_independent": 33
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.4,
+      "false_redundant": 3,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.46774193548387094,
+      "false_redundant": 18,
+      "false_independent": 17
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.39285714285714285,
+      "false_redundant": 38,
+      "false_independent": 63
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.3925925925925926,
+      "false_redundant": 59,
+      "false_independent": 28
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.16666666666666666,
+      "false_redundant": 14,
+      "false_independent": 12
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.6055555555555555,
+      "false_redundant": 46,
+      "false_independent": 33
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.20833333333333334,
+      "false_redundant": 17,
+      "false_independent": 7
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.5878787878787879,
+      "false_redundant": 48,
+      "false_independent": 28
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.4523809523809524,
+      "false_redundant": 17,
+      "false_independent": 9
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.7153846153846154,
+      "false_redundant": 15,
+      "false_independent": 25
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.7126436781609196,
+      "false_redundant": 21,
+      "false_independent": 4
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.5333333333333333,
+      "false_redundant": 22,
+      "false_independent": 17
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.01810047650199982
+   },
+   "1": {
+    "model_card": {
+     "familiar": 0.8722222222222222,
+     "d4": 0.5474613686534217,
+     "d4l": 0.33910891089108913,
+     "v2": 0.2375,
+     "truss": 0.325,
+     "long_red": 0.925,
+     "long_ind": 0.15,
+     "clutter": 0.6775
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.6512820512820513,
+      "false_redundant": 39,
+      "false_independent": 38
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.68,
+      "false_redundant": 38,
+      "false_independent": 25
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.8,
+      "false_redundant": 1,
+      "false_independent": 1
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.46774193548387094,
+      "false_redundant": 24,
+      "false_independent": 16
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.37857142857142856,
+      "false_redundant": 35,
+      "false_independent": 64
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.4666666666666667,
+      "false_redundant": 58,
+      "false_independent": 20
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.25,
+      "false_redundant": 12,
+      "false_independent": 9
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.5944444444444444,
+      "false_redundant": 45,
+      "false_independent": 31
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.25,
+      "false_redundant": 15,
+      "false_independent": 7
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.6848484848484848,
+      "false_redundant": 38,
+      "false_independent": 20
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.42857142857142855,
+      "false_redundant": 18,
+      "false_independent": 10
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.6307692307692307,
+      "false_redundant": 21,
+      "false_independent": 31
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.7471264367816092,
+      "false_redundant": 14,
+      "false_independent": 12
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.5733333333333334,
+      "false_redundant": 25,
+      "false_independent": 11
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.017844480591265328
+   },
+   "2": {
+    "model_card": {
+     "familiar": 0.8916666666666667,
+     "d4": 0.5099337748344371,
+     "d4l": 0.35396039603960394,
+     "v2": 0.2875,
+     "truss": 0.3,
+     "long_red": 0.975,
+     "long_ind": 0.25,
+     "clutter": 0.6925
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.6461538461538462,
+      "false_redundant": 37,
+      "false_independent": 43
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.6571428571428571,
+      "false_redundant": 31,
+      "false_independent": 35
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.2,
+      "false_redundant": 4,
+      "false_independent": 1
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.5,
+      "false_redundant": 16,
+      "false_independent": 19
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.45,
+      "false_redundant": 38,
+      "false_independent": 48
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.48148148148148145,
+      "false_redundant": 57,
+      "false_independent": 21
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.25,
+      "false_redundant": 12,
+      "false_independent": 10
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.5722222222222222,
+      "false_redundant": 48,
+      "false_independent": 32
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.2916666666666667,
+      "false_redundant": 14,
+      "false_independent": 10
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.6303030303030303,
+      "false_redundant": 42,
+      "false_independent": 21
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.35714285714285715,
+      "false_redundant": 18,
+      "false_independent": 11
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.7153846153846154,
+      "false_redundant": 17,
+      "false_independent": 21
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.8275862068965517,
+      "false_redundant": 11,
+      "false_independent": 4
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.6666666666666666,
+      "false_redundant": 20,
+      "false_independent": 7
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.017581639972543608
+   }
+  }
+ },
+ "E2-first": {
+  "rounded": {
+   "0": {
+    "model_card": {
+     "familiar": 0.8027777777777778,
+     "d4": 0.41501103752759383,
+     "d4l": 0.2524752475247525,
+     "v2": 0.22083333333333333,
+     "truss": 0.025,
+     "long_red": 1.0,
+     "long_ind": 0.025,
+     "clutter": 0.86
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.47692307692307695,
+      "false_redundant": 78,
+      "false_independent": 39
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.5542857142857143,
+      "false_redundant": 63,
+      "false_independent": 22
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.2,
+      "false_redundant": 4,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.25806451612903225,
+      "false_redundant": 37,
+      "false_independent": 20
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.16428571428571428,
+      "false_redundant": 93,
+      "false_independent": 47
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.3925925925925926,
+      "false_redundant": 71,
+      "false_independent": 21
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.375,
+      "false_redundant": 14,
+      "false_independent": 1
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.4888888888888889,
+      "false_redundant": 73,
+      "false_independent": 30
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.16666666666666666,
+      "false_redundant": 17,
+      "false_independent": 7
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.48484848484848486,
+      "false_redundant": 70,
+      "false_independent": 25
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.5,
+      "false_redundant": 15,
+      "false_independent": 6
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.5923076923076923,
+      "false_redundant": 33,
+      "false_independent": 23
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.6091954022988506,
+      "false_redundant": 25,
+      "false_independent": 10
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.4266666666666667,
+      "false_redundant": 36,
+      "false_independent": 11
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.017317604855748164
+   },
+   "1": {
+    "model_card": {
+     "familiar": 0.8027777777777778,
+     "d4": 0.41501103752759383,
+     "d4l": 0.2524752475247525,
+     "v2": 0.22083333333333333,
+     "truss": 0.025,
+     "long_red": 1.0,
+     "long_ind": 0.025,
+     "clutter": 0.86
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.47692307692307695,
+      "false_redundant": 78,
+      "false_independent": 39
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.5542857142857143,
+      "false_redundant": 63,
+      "false_independent": 22
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.2,
+      "false_redundant": 4,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.25806451612903225,
+      "false_redundant": 37,
+      "false_independent": 20
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.16428571428571428,
+      "false_redundant": 93,
+      "false_independent": 47
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.3925925925925926,
+      "false_redundant": 71,
+      "false_independent": 21
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.375,
+      "false_redundant": 14,
+      "false_independent": 1
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.4888888888888889,
+      "false_redundant": 73,
+      "false_independent": 30
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.16666666666666666,
+      "false_redundant": 17,
+      "false_independent": 7
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.48484848484848486,
+      "false_redundant": 70,
+      "false_independent": 25
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.5,
+      "false_redundant": 15,
+      "false_independent": 6
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.5923076923076923,
+      "false_redundant": 33,
+      "false_independent": 23
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.6091954022988506,
+      "false_redundant": 25,
+      "false_independent": 10
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.4266666666666667,
+      "false_redundant": 36,
+      "false_independent": 11
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.016869502582965126
+   },
+   "2": {
+    "model_card": {
+     "familiar": 0.8027777777777778,
+     "d4": 0.41501103752759383,
+     "d4l": 0.2524752475247525,
+     "v2": 0.22083333333333333,
+     "truss": 0.025,
+     "long_red": 1.0,
+     "long_ind": 0.025,
+     "clutter": 0.86
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.47692307692307695,
+      "false_redundant": 78,
+      "false_independent": 39
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.5542857142857143,
+      "false_redundant": 63,
+      "false_independent": 22
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.2,
+      "false_redundant": 4,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.25806451612903225,
+      "false_redundant": 37,
+      "false_independent": 20
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.16428571428571428,
+      "false_redundant": 93,
+      "false_independent": 47
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.3925925925925926,
+      "false_redundant": 71,
+      "false_independent": 21
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.375,
+      "false_redundant": 14,
+      "false_independent": 1
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.4888888888888889,
+      "false_redundant": 73,
+      "false_independent": 30
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.16666666666666666,
+      "false_redundant": 17,
+      "false_independent": 7
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.48484848484848486,
+      "false_redundant": 70,
+      "false_independent": 25
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.5,
+      "false_redundant": 15,
+      "false_independent": 6
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.5923076923076923,
+      "false_redundant": 33,
+      "false_independent": 23
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.6091954022988506,
+      "false_redundant": 25,
+      "false_independent": 10
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.4266666666666667,
+      "false_redundant": 36,
+      "false_independent": 11
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.015941281283053377
+   }
+  }
+ },
+ "E3c": {
+  "rounded": {
+   "0": {
+    "model_card": {
+     "familiar": 1.0,
+     "d4": 1.0,
+     "d4l": 1.0,
+     "v2": 1.0,
+     "truss": 1.0,
+     "long_red": 1.0,
+     "long_ind": 1.0,
+     "clutter": 1.0
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 322188,
+     "legal": 322188,
+     "accepts": 201637,
+     "accept_legal": 201637,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.17560237696671857
+   },
+   "1": {
+    "model_card": {
+     "familiar": 1.0,
+     "d4": 1.0,
+     "d4l": 1.0,
+     "v2": 1.0,
+     "truss": 1.0,
+     "long_red": 1.0,
+     "long_ind": 1.0,
+     "clutter": 1.0
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 322189,
+     "legal": 322189,
+     "accepts": 201637,
+     "accept_legal": 201637,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.1875873494596581
+   },
+   "2": {
+    "model_card": {
+     "familiar": 1.0,
+     "d4": 1.0,
+     "d4l": 1.0,
+     "v2": 1.0,
+     "truss": 1.0,
+     "long_red": 1.0,
+     "long_ind": 1.0,
+     "clutter": 1.0
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 322189,
+     "legal": 322189,
+     "accepts": 201637,
+     "accept_legal": 201637,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.1869819716281881
+   }
+  },
+  "continuous": {
+   "0": {
+    "model_card": {
+     "familiar": 0.49166666666666664,
+     "d4": 0.2229580573951435,
+     "d4l": 0.21287128712871287,
+     "v2": 0.2,
+     "truss": 0.175,
+     "long_red": 0.575,
+     "long_ind": 0.425,
+     "clutter": 0.9525
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.2512820512820513,
+      "false_redundant": 124,
+      "false_independent": 65
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.1657142857142857,
+      "false_redundant": 130,
+      "false_independent": 51
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.2,
+      "false_redundant": 3,
+      "false_independent": 1
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.16129032258064516,
+      "false_redundant": 45,
+      "false_independent": 18
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.19285714285714287,
+      "false_redundant": 97,
+      "false_independent": 47
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.25925925925925924,
+      "false_redundant": 80,
+      "false_independent": 44
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 17,
+      "false_independent": 7
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.2222222222222222,
+      "false_redundant": 117,
+      "false_independent": 59
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.041666666666666664,
+      "false_redundant": 13,
+      "false_independent": 10
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.1696969696969697,
+      "false_redundant": 120,
+      "false_independent": 49
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.2619047619047619,
+      "false_redundant": 26,
+      "false_independent": 15
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.24615384615384617,
+      "false_redundant": 82,
+      "false_independent": 42
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.16091954022988506,
+      "false_redundant": 62,
+      "false_independent": 30
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.21333333333333335,
+      "false_redundant": 53,
+      "false_independent": 24
+     }
+    },
+    "transition_stats": {
+     "moves": 116660,
+     "legal": 0,
+     "accepts": 81450,
+     "accept_legal": 0,
+     "max_conservation_error": 3.8743019104003906e-07,
+     "non_integer": 116660
+    },
+    "sec_per_query": 0.15013869790589557
+   },
+   "1": {
+    "model_card": {
+     "familiar": 0.49166666666666664,
+     "d4": 0.2229580573951435,
+     "d4l": 0.21287128712871287,
+     "v2": 0.2,
+     "truss": 0.175,
+     "long_red": 0.575,
+     "long_ind": 0.425,
+     "clutter": 0.9525
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.2512820512820513,
+      "false_redundant": 124,
+      "false_independent": 65
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.1657142857142857,
+      "false_redundant": 130,
+      "false_independent": 51
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.2,
+      "false_redundant": 3,
+      "false_independent": 1
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.16129032258064516,
+      "false_redundant": 45,
+      "false_independent": 18
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.19285714285714287,
+      "false_redundant": 97,
+      "false_independent": 47
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.25925925925925924,
+      "false_redundant": 80,
+      "false_independent": 44
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 17,
+      "false_independent": 7
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.2222222222222222,
+      "false_redundant": 117,
+      "false_independent": 59
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.041666666666666664,
+      "false_redundant": 13,
+      "false_independent": 10
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.1696969696969697,
+      "false_redundant": 120,
+      "false_independent": 49
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.2619047619047619,
+      "false_redundant": 26,
+      "false_independent": 15
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.24615384615384617,
+      "false_redundant": 82,
+      "false_independent": 42
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.16091954022988506,
+      "false_redundant": 62,
+      "false_independent": 30
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.21333333333333335,
+      "false_redundant": 53,
+      "false_independent": 24
+     }
+    },
+    "transition_stats": {
+     "moves": 116660,
+     "legal": 0,
+     "accepts": 81450,
+     "accept_legal": 0,
+     "max_conservation_error": 3.8743019104003906e-07,
+     "non_integer": 116660
+    },
+    "sec_per_query": 0.15469615869879236
+   },
+   "2": {
+    "model_card": {
+     "familiar": 0.49166666666666664,
+     "d4": 0.2229580573951435,
+     "d4l": 0.21287128712871287,
+     "v2": 0.2,
+     "truss": 0.175,
+     "long_red": 0.575,
+     "long_ind": 0.425,
+     "clutter": 0.9525
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.2512820512820513,
+      "false_redundant": 124,
+      "false_independent": 65
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.1657142857142857,
+      "false_redundant": 130,
+      "false_independent": 51
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.2,
+      "false_redundant": 3,
+      "false_independent": 1
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.16129032258064516,
+      "false_redundant": 45,
+      "false_independent": 18
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.19285714285714287,
+      "false_redundant": 97,
+      "false_independent": 47
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.25925925925925924,
+      "false_redundant": 80,
+      "false_independent": 44
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 17,
+      "false_independent": 7
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.2222222222222222,
+      "false_redundant": 117,
+      "false_independent": 59
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.041666666666666664,
+      "false_redundant": 13,
+      "false_independent": 10
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.1696969696969697,
+      "false_redundant": 120,
+      "false_independent": 49
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.2619047619047619,
+      "false_redundant": 26,
+      "false_independent": 15
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.24615384615384617,
+      "false_redundant": 82,
+      "false_independent": 42
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.16091954022988506,
+      "false_redundant": 62,
+      "false_independent": 30
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.21333333333333335,
+      "false_redundant": 53,
+      "false_independent": 24
+     }
+    },
+    "transition_stats": {
+     "moves": 116660,
+     "legal": 0,
+     "accepts": 81450,
+     "accept_legal": 0,
+     "max_conservation_error": 3.8743019104003906e-07,
+     "non_integer": 116660
+    },
+    "sec_per_query": 0.1552883198058497
+   }
+  }
+ },
+ "E3u": {
+  "rounded": {
+   "0": {
+    "model_card": {
+     "familiar": 1.0,
+     "d4": 1.0,
+     "d4l": 1.0,
+     "v2": 1.0,
+     "truss": 1.0,
+     "long_red": 1.0,
+     "long_ind": 1.0,
+     "clutter": 1.0
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 322188,
+     "legal": 322188,
+     "accepts": 201637,
+     "accept_legal": 201637,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.18838800015410037
+   },
+   "1": {
+    "model_card": {
+     "familiar": 1.0,
+     "d4": 1.0,
+     "d4l": 1.0,
+     "v2": 1.0,
+     "truss": 1.0,
+     "long_red": 1.0,
+     "long_ind": 1.0,
+     "clutter": 1.0
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 322189,
+     "legal": 322189,
+     "accepts": 201637,
+     "accept_legal": 201637,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.17764224526478217
+   },
+   "2": {
+    "model_card": {
+     "familiar": 1.0,
+     "d4": 1.0,
+     "d4l": 1.0,
+     "v2": 1.0,
+     "truss": 1.0,
+     "long_red": 1.0,
+     "long_ind": 1.0,
+     "clutter": 1.0
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 322189,
+     "legal": 322189,
+     "accepts": 201637,
+     "accept_legal": 201637,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.17858503355189692
+   }
+  },
+  "continuous": {
+   "0": {
+    "model_card": {
+     "familiar": 0.4861111111111111,
+     "d4": 0.24724061810154527,
+     "d4l": 0.15099009900990099,
+     "v2": 0.18333333333333332,
+     "truss": 0.2,
+     "long_red": 0.6,
+     "long_ind": 0.325,
+     "clutter": 0.785
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.19487179487179487,
+      "false_redundant": 25,
+      "false_independent": 154
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.10285714285714286,
+      "false_redundant": 14,
+      "false_independent": 156
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 5
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.016129032258064516,
+      "false_redundant": 5,
+      "false_independent": 61
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.02857142857142857,
+      "false_redundant": 11,
+      "false_independent": 135
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.1111111111111111,
+      "false_redundant": 8,
+      "false_independent": 120
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.041666666666666664,
+      "false_redundant": 6,
+      "false_independent": 17
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.3277777777777778,
+      "false_redundant": 43,
+      "false_independent": 108
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.041666666666666664,
+      "false_redundant": 8,
+      "false_independent": 17
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.23636363636363636,
+      "false_redundant": 57,
+      "false_independent": 105
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.2619047619047619,
+      "false_redundant": 16,
+      "false_independent": 27
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.34615384615384615,
+      "false_redundant": 60,
+      "false_independent": 51
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.1724137931034483,
+      "false_redundant": 51,
+      "false_independent": 43
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.28,
+      "false_redundant": 45,
+      "false_independent": 32
+     }
+    },
+    "transition_stats": {
+     "moves": 159483,
+     "legal": 0,
+     "accepts": 150901,
+     "accept_legal": 0,
+     "max_conservation_error": 8686.392578125,
+     "non_integer": 159483
+    },
+    "sec_per_query": 0.1272718333778692
+   },
+   "1": {
+    "model_card": {
+     "familiar": 0.4861111111111111,
+     "d4": 0.24724061810154527,
+     "d4l": 0.15099009900990099,
+     "v2": 0.18333333333333332,
+     "truss": 0.2,
+     "long_red": 0.6,
+     "long_ind": 0.325,
+     "clutter": 0.785
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.19487179487179487,
+      "false_redundant": 25,
+      "false_independent": 154
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.10285714285714286,
+      "false_redundant": 14,
+      "false_independent": 156
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 5
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.016129032258064516,
+      "false_redundant": 5,
+      "false_independent": 61
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.02857142857142857,
+      "false_redundant": 11,
+      "false_independent": 135
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.1111111111111111,
+      "false_redundant": 8,
+      "false_independent": 120
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.041666666666666664,
+      "false_redundant": 6,
+      "false_independent": 17
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.3277777777777778,
+      "false_redundant": 43,
+      "false_independent": 108
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.041666666666666664,
+      "false_redundant": 8,
+      "false_independent": 17
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.23636363636363636,
+      "false_redundant": 57,
+      "false_independent": 105
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.2619047619047619,
+      "false_redundant": 16,
+      "false_independent": 27
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.34615384615384615,
+      "false_redundant": 60,
+      "false_independent": 51
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.1724137931034483,
+      "false_redundant": 51,
+      "false_independent": 43
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.28,
+      "false_redundant": 45,
+      "false_independent": 32
+     }
+    },
+    "transition_stats": {
+     "moves": 159483,
+     "legal": 0,
+     "accepts": 150901,
+     "accept_legal": 0,
+     "max_conservation_error": 8686.392578125,
+     "non_integer": 159483
+    },
+    "sec_per_query": 0.12401934936708757
+   },
+   "2": {
+    "model_card": {
+     "familiar": 0.4861111111111111,
+     "d4": 0.24724061810154527,
+     "d4l": 0.15099009900990099,
+     "v2": 0.18333333333333332,
+     "truss": 0.2,
+     "long_red": 0.6,
+     "long_ind": 0.325,
+     "clutter": 0.785
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.19487179487179487,
+      "false_redundant": 25,
+      "false_independent": 154
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.10285714285714286,
+      "false_redundant": 14,
+      "false_independent": 156
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 5
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.016129032258064516,
+      "false_redundant": 5,
+      "false_independent": 61
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.02857142857142857,
+      "false_redundant": 11,
+      "false_independent": 135
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.1111111111111111,
+      "false_redundant": 8,
+      "false_independent": 120
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.041666666666666664,
+      "false_redundant": 6,
+      "false_independent": 17
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.3277777777777778,
+      "false_redundant": 43,
+      "false_independent": 108
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.041666666666666664,
+      "false_redundant": 8,
+      "false_independent": 17
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.23636363636363636,
+      "false_redundant": 57,
+      "false_independent": 105
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.2619047619047619,
+      "false_redundant": 16,
+      "false_independent": 27
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.34615384615384615,
+      "false_redundant": 60,
+      "false_independent": 51
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.1724137931034483,
+      "false_redundant": 51,
+      "false_independent": 43
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.28,
+      "false_redundant": 45,
+      "false_independent": 32
+     }
+    },
+    "transition_stats": {
+     "moves": 159482,
+     "legal": 0,
+     "accepts": 150901,
+     "accept_legal": 0,
+     "max_conservation_error": 8686.392578125,
+     "non_integer": 159482
+    },
+    "sec_per_query": 0.13143240747914375
+   }
+  }
+ },
+ "E3-identity": {
+  "rounded": {
+   "0": {
+    "model_card": {
+     "familiar": 0.5,
+     "d4": 0.0,
+     "d4l": 0.0,
+     "v2": 0.0,
+     "truss": 0.0,
+     "long_red": 0.0,
+     "long_ind": 1.0,
+     "clutter": 1.0
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 195
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 175
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 5
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 62
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 140
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 135
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 24
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 180
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 24
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 165
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 42
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 130
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 87
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 75
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.00041165649531533274
+   },
+   "1": {
+    "model_card": {
+     "familiar": 0.5,
+     "d4": 0.0,
+     "d4l": 0.0,
+     "v2": 0.0,
+     "truss": 0.0,
+     "long_red": 0.0,
+     "long_ind": 1.0,
+     "clutter": 1.0
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 195
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 175
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 5
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 62
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 140
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 135
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 24
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 180
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 24
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 165
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 42
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 130
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 87
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 75
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.0004255654989345444
+   },
+   "2": {
+    "model_card": {
+     "familiar": 0.5,
+     "d4": 0.0,
+     "d4l": 0.0,
+     "v2": 0.0,
+     "truss": 0.0,
+     "long_red": 0.0,
+     "long_ind": 1.0,
+     "clutter": 1.0
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 195
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 175
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 5
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 62
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 140
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 135
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 24
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 180
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 24
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 165
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 42
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 130
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 87
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 0,
+      "false_independent": 75
+     }
+    },
+    "transition_stats": {
+     "moves": 0,
+     "legal": 0,
+     "accepts": 0,
+     "accept_legal": 0,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 0.000448285590324066
+   }
+  }
+ },
+ "E2+E3c": {
+  "rounded": {
+   "0": {
+    "model_card": {
+     "familiar": 0.9888888888888889,
+     "d4": 0.7240618101545254,
+     "d4l": 0.3292079207920792,
+     "v2": 0.25,
+     "truss": 0.85,
+     "long_red": 0.975,
+     "long_ind": 0.175,
+     "clutter": 0.7275
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.5384615384615384,
+      "false_redundant": 59,
+      "false_independent": 50
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.5828571428571429,
+      "false_redundant": 57,
+      "false_independent": 29
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 5,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.45161290322580644,
+      "false_redundant": 27,
+      "false_independent": 11
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.32142857142857145,
+      "false_redundant": 58,
+      "false_independent": 57
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.2814814814814815,
+      "false_redundant": 86,
+      "false_independent": 25
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.20833333333333334,
+      "false_redundant": 17,
+      "false_independent": 6
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.5555555555555556,
+      "false_redundant": 55,
+      "false_independent": 38
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.16666666666666666,
+      "false_redundant": 15,
+      "false_independent": 6
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.5575757575757576,
+      "false_redundant": 54,
+      "false_independent": 24
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.5238095238095238,
+      "false_redundant": 15,
+      "false_independent": 8
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.9769230769230769,
+      "false_redundant": 2,
+      "false_independent": 2
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.9080459770114943,
+      "false_redundant": 8,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.9333333333333333,
+      "false_redundant": 5,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 302424,
+     "legal": 302424,
+     "accepts": 194247,
+     "accept_legal": 194247,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 2.3995864928415567
+   },
+   "1": {
+    "model_card": {
+     "familiar": 0.9972222222222222,
+     "d4": 0.8852097130242825,
+     "d4l": 0.3589108910891089,
+     "v2": 0.25416666666666665,
+     "truss": 0.85,
+     "long_red": 0.975,
+     "long_ind": 0.425,
+     "clutter": 0.6675
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.5435897435897435,
+      "false_redundant": 49,
+      "false_independent": 52
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.5428571428571428,
+      "false_redundant": 65,
+      "false_independent": 22
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 5,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.4032258064516129,
+      "false_redundant": 31,
+      "false_independent": 11
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.35,
+      "false_redundant": 48,
+      "false_independent": 58
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.35555555555555557,
+      "false_redundant": 74,
+      "false_independent": 23
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.16666666666666666,
+      "false_redundant": 15,
+      "false_independent": 8
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.6888888888888889,
+      "false_redundant": 29,
+      "false_independent": 29
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.4166666666666667,
+      "false_redundant": 11,
+      "false_independent": 4
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.8363636363636363,
+      "false_redundant": 14,
+      "false_independent": 13
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.6904761904761905,
+      "false_redundant": 11,
+      "false_independent": 2
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.9769230769230769,
+      "false_redundant": 3,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.9770114942528736,
+      "false_redundant": 2,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 310332,
+     "legal": 310332,
+     "accepts": 196443,
+     "accept_legal": 196443,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 2.1179993080696313
+   },
+   "2": {
+    "model_card": {
+     "familiar": 1.0,
+     "d4": 0.9183222958057395,
+     "d4l": 0.5123762376237624,
+     "v2": 0.4708333333333333,
+     "truss": 0.9,
+     "long_red": 0.925,
+     "long_ind": 0.825,
+     "clutter": 0.77
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.717948717948718,
+      "false_redundant": 36,
+      "false_independent": 23
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.6914285714285714,
+      "false_redundant": 32,
+      "false_independent": 30
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.4,
+      "false_redundant": 3,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.3870967741935484,
+      "false_redundant": 30,
+      "false_independent": 16
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.42857142857142855,
+      "false_redundant": 46,
+      "false_independent": 48
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.5333333333333333,
+      "false_redundant": 59,
+      "false_independent": 7
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.375,
+      "false_redundant": 11,
+      "false_independent": 8
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.8166666666666667,
+      "false_redundant": 25,
+      "false_independent": 9
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.4583333333333333,
+      "false_redundant": 6,
+      "false_independent": 8
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.8424242424242424,
+      "false_redundant": 18,
+      "false_independent": 8
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.7619047619047619,
+      "false_redundant": 8,
+      "false_independent": 2
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.9846153846153847,
+      "false_redundant": 2,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.9770114942528736,
+      "false_redundant": 2,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 318688,
+     "legal": 318688,
+     "accepts": 199422,
+     "accept_legal": 199422,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 1.9832987057258984
+   }
+  }
+ },
+ "E2+E3u": {
+  "rounded": {
+   "0": {
+    "model_card": {
+     "familiar": 0.9888888888888889,
+     "d4": 0.7240618101545254,
+     "d4l": 0.3292079207920792,
+     "v2": 0.25,
+     "truss": 0.85,
+     "long_red": 0.975,
+     "long_ind": 0.175,
+     "clutter": 0.7275
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.5384615384615384,
+      "false_redundant": 59,
+      "false_independent": 50
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.5828571428571429,
+      "false_redundant": 57,
+      "false_independent": 29
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 5,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.45161290322580644,
+      "false_redundant": 27,
+      "false_independent": 11
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.32142857142857145,
+      "false_redundant": 58,
+      "false_independent": 57
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.2814814814814815,
+      "false_redundant": 86,
+      "false_independent": 25
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.20833333333333334,
+      "false_redundant": 17,
+      "false_independent": 6
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.5555555555555556,
+      "false_redundant": 55,
+      "false_independent": 38
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.16666666666666666,
+      "false_redundant": 15,
+      "false_independent": 6
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.5575757575757576,
+      "false_redundant": 54,
+      "false_independent": 24
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.5238095238095238,
+      "false_redundant": 15,
+      "false_independent": 8
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.9769230769230769,
+      "false_redundant": 2,
+      "false_independent": 2
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.9080459770114943,
+      "false_redundant": 8,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 0.9333333333333333,
+      "false_redundant": 5,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 302424,
+     "legal": 302424,
+     "accepts": 194247,
+     "accept_legal": 194247,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 2.2233799251747017
+   },
+   "1": {
+    "model_card": {
+     "familiar": 0.9972222222222222,
+     "d4": 0.8852097130242825,
+     "d4l": 0.3589108910891089,
+     "v2": 0.25416666666666665,
+     "truss": 0.85,
+     "long_red": 0.975,
+     "long_ind": 0.425,
+     "clutter": 0.6675
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.5435897435897435,
+      "false_redundant": 49,
+      "false_independent": 52
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.5428571428571428,
+      "false_redundant": 65,
+      "false_independent": 22
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.0,
+      "false_redundant": 5,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.4032258064516129,
+      "false_redundant": 31,
+      "false_independent": 11
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.35,
+      "false_redundant": 48,
+      "false_independent": 58
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.35555555555555557,
+      "false_redundant": 74,
+      "false_independent": 23
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.16666666666666666,
+      "false_redundant": 15,
+      "false_independent": 8
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.6888888888888889,
+      "false_redundant": 29,
+      "false_independent": 29
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.4166666666666667,
+      "false_redundant": 11,
+      "false_independent": 4
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.8363636363636363,
+      "false_redundant": 14,
+      "false_independent": 13
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.6904761904761905,
+      "false_redundant": 11,
+      "false_independent": 2
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.9769230769230769,
+      "false_redundant": 3,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.9770114942528736,
+      "false_redundant": 2,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 310332,
+     "legal": 310332,
+     "accepts": 196443,
+     "accept_legal": 196443,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 2.1094468962411748
+   },
+   "2": {
+    "model_card": {
+     "familiar": 1.0,
+     "d4": 0.9183222958057395,
+     "d4l": 0.5123762376237624,
+     "v2": 0.4708333333333333,
+     "truss": 0.9,
+     "long_red": 0.925,
+     "long_ind": 0.825,
+     "clutter": 0.77
+    },
+    "pairs": {
+     "fresh:lattice@64": {
+      "pairs": 195,
+      "strict_pair_acc": 0.717948717948718,
+      "false_redundant": 36,
+      "false_independent": 23
+     },
+     "fresh:geometric@64": {
+      "pairs": 175,
+      "strict_pair_acc": 0.6914285714285714,
+      "false_redundant": 32,
+      "false_independent": 30
+     },
+     "fresh:braced_grid@64": {
+      "pairs": 5,
+      "strict_pair_acc": 0.4,
+      "false_redundant": 3,
+      "false_independent": 0
+     },
+     "fresh:laman_perturbed@64": {
+      "pairs": 62,
+      "strict_pair_acc": 0.3870967741935484,
+      "false_redundant": 30,
+      "false_independent": 16
+     },
+     "fresh:glued@64": {
+      "pairs": 140,
+      "strict_pair_acc": 0.42857142857142855,
+      "false_redundant": 46,
+      "false_independent": 48
+     },
+     "fresh:sparse_random@64": {
+      "pairs": 135,
+      "strict_pair_acc": 0.5333333333333333,
+      "false_redundant": 59,
+      "false_independent": 7
+     },
+     "strict48": {
+      "pairs": 24,
+      "strict_pair_acc": 0.375,
+      "false_redundant": 11,
+      "false_independent": 8
+     },
+     "fresh:lattice@32": {
+      "pairs": 180,
+      "strict_pair_acc": 0.8166666666666667,
+      "false_redundant": 25,
+      "false_independent": 9
+     },
+     "strict32": {
+      "pairs": 24,
+      "strict_pair_acc": 0.4583333333333333,
+      "false_redundant": 6,
+      "false_independent": 8
+     },
+     "fresh:geometric@32": {
+      "pairs": 165,
+      "strict_pair_acc": 0.8424242424242424,
+      "false_redundant": 18,
+      "false_independent": 8
+     },
+     "fresh:braced_grid@32": {
+      "pairs": 42,
+      "strict_pair_acc": 0.7619047619047619,
+      "false_redundant": 8,
+      "false_independent": 2
+     },
+     "fresh:lattice@16": {
+      "pairs": 130,
+      "strict_pair_acc": 0.9846153846153847,
+      "false_redundant": 2,
+      "false_independent": 0
+     },
+     "fresh:geometric@16": {
+      "pairs": 87,
+      "strict_pair_acc": 0.9770114942528736,
+      "false_redundant": 2,
+      "false_independent": 0
+     },
+     "fresh:braced_grid@16": {
+      "pairs": 75,
+      "strict_pair_acc": 1.0,
+      "false_redundant": 0,
+      "false_independent": 0
+     }
+    },
+    "transition_stats": {
+     "moves": 318688,
+     "legal": 318688,
+     "accepts": 199422,
+     "accept_legal": 199422,
+     "max_conservation_error": 0,
+     "non_integer": 0
+    },
+    "sec_per_query": 2.10779989034265
+   }
+  }
+ }
+}
