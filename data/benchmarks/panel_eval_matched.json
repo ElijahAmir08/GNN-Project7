@@ -1,0 +1,9443 @@
+{
+  "meta": {
+    "purpose": "evaluation_only",
+    "seed": 0,
+    "candidate_pool": "panel",
+    "min_matched_circuit_size": 6,
+    "per_class": 2,
+    "max_damage": 3,
+    "bases_per_config": 6,
+    "styles": [
+      "pratt",
+      "howe",
+      "warren"
+    ],
+    "panels": [
+      4,
+      6,
+      8
+    ],
+    "oracle": "numerical random-realization rank; PyRigi cross-check when recorded",
+    "pyrigi_cross_checked": true,
+    "source_sha256": {
+      "src/truss_generator.py": "73200b64c14559158c47fe433c8c0265b3cf39138f7846677f3727838d88db3d",
+      "src/oracle.py": "93d11303dba745c03814d8ba6d61357be700e65df1923e71399eaa5b7e09b162",
+      "src/hard_generator.py": "82e05a335960016b7fc9467e66faf720c50faeabf37379a3fcdc588537412dc9",
+      "src/laman_diagnostics.py": "3641c2cd190b33daf1bc22e57ba77c933000b7d5033d8316bada285973f478eb",
+      "src/truss_benchmark.py": "32bdefa4d5b1cb620da7a3daab185ca2825fbf8ba7c8e0873bd82487da547326",
+      "src/truss_validation.py": "e38908a3f1ca7806fa16ca0f8023db30e0ab4342e671db5d6ce49f4265029923",
+      "scripts/build_truss_eval.py": "03709cfd22e7b196024486b901bd8cda1a1c276d176c84e49d2677e61a87f178"
+    },
+    "geometry": "generic topology only; no fixed geometry, support, or structural-safety claim",
+    "pool_note": "Original panel-repair members",
+    "split_note": "All records routed to test; related source parents and isomorphic bases must stay grouped",
+    "variant": "matched"
+  },
+  "summary": [
+    {
+      "style": "howe",
+      "panels": 4,
+      "num_nodes": 10,
+      "label": 0,
+      "count": 2
+    },
+    {
+      "style": "howe",
+      "panels": 4,
+      "num_nodes": 10,
+      "label": 1,
+      "count": 2
+    },
+    {
+      "style": "howe",
+      "panels": 6,
+      "num_nodes": 14,
+      "label": 0,
+      "count": 1
+    },
+    {
+      "style": "howe",
+      "panels": 6,
+      "num_nodes": 14,
+      "label": 1,
+      "count": 1
+    },
+    {
+      "style": "howe",
+      "panels": 8,
+      "num_nodes": 18,
+      "label": 0,
+      "count": 2
+    },
+    {
+      "style": "howe",
+      "panels": 8,
+      "num_nodes": 18,
+      "label": 1,
+      "count": 2
+    },
+    {
+      "style": "pratt",
+      "panels": 4,
+      "num_nodes": 10,
+      "label": 0,
+      "count": 1
+    },
+    {
+      "style": "pratt",
+      "panels": 4,
+      "num_nodes": 10,
+      "label": 1,
+      "count": 1
+    },
+    {
+      "style": "pratt",
+      "panels": 6,
+      "num_nodes": 14,
+      "label": 0,
+      "count": 2
+    },
+    {
+      "style": "pratt",
+      "panels": 6,
+      "num_nodes": 14,
+      "label": 1,
+      "count": 2
+    },
+    {
+      "style": "pratt",
+      "panels": 8,
+      "num_nodes": 18,
+      "label": 0,
+      "count": 2
+    },
+    {
+      "style": "pratt",
+      "panels": 8,
+      "num_nodes": 18,
+      "label": 1,
+      "count": 2
+    },
+    {
+      "style": "warren",
+      "panels": 6,
+      "num_nodes": 14,
+      "label": 0,
+      "count": 2
+    },
+    {
+      "style": "warren",
+      "panels": 6,
+      "num_nodes": 14,
+      "label": 1,
+      "count": 2
+    },
+    {
+      "style": "warren",
+      "panels": 8,
+      "num_nodes": 18,
+      "label": 0,
+      "count": 3
+    },
+    {
+      "style": "warren",
+      "panels": 8,
+      "num_nodes": 18,
+      "label": 1,
+      "count": 3
+    }
+  ],
+  "isomorphic_base_groups": [
+    [
+      "truss_pratt_p4_s0_b1"
+    ],
+    [
+      "truss_pratt_p6_s0_b4"
+    ],
+    [
+      "truss_pratt_p6_s0_b5"
+    ],
+    [
+      "truss_pratt_p8_s0_b0"
+    ],
+    [
+      "truss_pratt_p8_s0_b1"
+    ],
+    [
+      "truss_howe_p4_s0_b0"
+    ],
+    [
+      "truss_howe_p4_s0_b3"
+    ],
+    [
+      "truss_howe_p6_s0_b4"
+    ],
+    [
+      "truss_howe_p8_s0_b0"
+    ],
+    [
+      "truss_howe_p8_s0_b4"
+    ],
+    [
+      "truss_warren_p6_s0_b1"
+    ],
+    [
+      "truss_warren_p6_s0_b3"
+    ],
+    [
+      "truss_warren_p8_s0_b0"
+    ],
+    [
+      "truss_warren_p8_s0_b1"
+    ],
+    [
+      "truss_warren_p8_s0_b3"
+    ]
+  ],
+  "records": [
+    {
+      "graph_id": "truss_pratt_p4_s0_b1_matched_c2-7",
+      "base_id": "truss_pratt_p4_s0_b1",
+      "source_id": "truss_pratt_p4_s0_b1",
+      "num_nodes": 10,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "candidate_edge": [
+        2,
+        7
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_pratt",
+      "truss_style": "pratt",
+      "panels": 4,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          2,
+          7
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_pratt_p4_s0_b1_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        10,
+        16,
+        1,
+        2,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 16,
+        "augmented_rank_numerical": 17,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 16,
+        "augmented_rank_exact": 17
+      }
+    },
+    {
+      "graph_id": "truss_pratt_p4_s0_b1_matched_c0-6",
+      "base_id": "truss_pratt_p4_s0_b1",
+      "source_id": "truss_pratt_p4_s0_b1",
+      "num_nodes": 10,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "candidate_edge": [
+        0,
+        6
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_pratt",
+      "truss_style": "pratt",
+      "panels": 4,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          2,
+          7
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_pratt_p4_s0_b1_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        10,
+        16,
+        1,
+        2,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 16,
+        "augmented_rank_numerical": 16,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 16,
+        "augmented_rank_exact": 16
+      }
+    },
+    {
+      "graph_id": "truss_pratt_p6_s0_b4_matched_c2-8",
+      "base_id": "truss_pratt_p6_s0_b4",
+      "source_id": "truss_pratt_p6_s0_b4",
+      "num_nodes": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "candidate_edge": [
+        2,
+        8
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_pratt",
+      "truss_style": "pratt",
+      "panels": 6,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          12
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_pratt_p6_s0_b4_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        14,
+        23,
+        2,
+        3,
+        3,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 23,
+        "augmented_rank_numerical": 24,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 23,
+        "augmented_rank_exact": 24
+      }
+    },
+    {
+      "graph_id": "truss_pratt_p6_s0_b4_matched_c2-10",
+      "base_id": "truss_pratt_p6_s0_b4",
+      "source_id": "truss_pratt_p6_s0_b4",
+      "num_nodes": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "candidate_edge": [
+        2,
+        10
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_pratt",
+      "truss_style": "pratt",
+      "panels": 6,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          12
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_pratt_p6_s0_b4_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        14,
+        23,
+        2,
+        3,
+        3,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 23,
+        "augmented_rank_numerical": 23,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 23,
+        "augmented_rank_exact": 23
+      }
+    },
+    {
+      "graph_id": "truss_pratt_p6_s0_b5_matched_c3-10",
+      "base_id": "truss_pratt_p6_s0_b5",
+      "source_id": "truss_pratt_p6_s0_b5",
+      "num_nodes": 14,
+      "edges": [
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "candidate_edge": [
+        3,
+        10
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_pratt",
+      "truss_style": "pratt",
+      "panels": 6,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_pratt_p6_s0_b5_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        14,
+        22,
+        3,
+        2,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 22,
+        "augmented_rank_numerical": 23,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 22,
+        "augmented_rank_exact": 23
+      }
+    },
+    {
+      "graph_id": "truss_pratt_p6_s0_b5_matched_c6-12",
+      "base_id": "truss_pratt_p6_s0_b5",
+      "source_id": "truss_pratt_p6_s0_b5",
+      "num_nodes": 14,
+      "edges": [
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "candidate_edge": [
+        6,
+        12
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_pratt",
+      "truss_style": "pratt",
+      "panels": 6,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_pratt_p6_s0_b5_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        14,
+        22,
+        3,
+        2,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 22,
+        "augmented_rank_numerical": 22,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 22,
+        "augmented_rank_exact": 22
+      }
+    },
+    {
+      "graph_id": "truss_pratt_p8_s0_b0_matched_c8-16",
+      "base_id": "truss_pratt_p8_s0_b0",
+      "source_id": "truss_pratt_p8_s0_b0",
+      "num_nodes": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "candidate_edge": [
+        8,
+        16
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_pratt",
+      "truss_style": "pratt",
+      "panels": 8,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          7,
+          17
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_pratt_p8_s0_b0_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        18,
+        32,
+        1,
+        2,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 32,
+        "augmented_rank_numerical": 33,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 32,
+        "augmented_rank_exact": 33
+      }
+    },
+    {
+      "graph_id": "truss_pratt_p8_s0_b0_matched_c0-10",
+      "base_id": "truss_pratt_p8_s0_b0",
+      "source_id": "truss_pratt_p8_s0_b0",
+      "num_nodes": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "candidate_edge": [
+        0,
+        10
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_pratt",
+      "truss_style": "pratt",
+      "panels": 8,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          7,
+          17
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_pratt_p8_s0_b0_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        18,
+        32,
+        1,
+        2,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 32,
+        "augmented_rank_numerical": 32,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 32,
+        "augmented_rank_exact": 32
+      }
+    },
+    {
+      "graph_id": "truss_pratt_p8_s0_b1_matched_c8-16",
+      "base_id": "truss_pratt_p8_s0_b1",
+      "source_id": "truss_pratt_p8_s0_b1",
+      "num_nodes": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "candidate_edge": [
+        8,
+        16
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_pratt",
+      "truss_style": "pratt",
+      "panels": 8,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          3,
+          11
+        ],
+        [
+          7,
+          17
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_pratt_p8_s0_b1_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        18,
+        31,
+        2,
+        2,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 31,
+        "augmented_rank_numerical": 32,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 31,
+        "augmented_rank_exact": 32
+      }
+    },
+    {
+      "graph_id": "truss_pratt_p8_s0_b1_matched_c0-10",
+      "base_id": "truss_pratt_p8_s0_b1",
+      "source_id": "truss_pratt_p8_s0_b1",
+      "num_nodes": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "candidate_edge": [
+        0,
+        10
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_pratt",
+      "truss_style": "pratt",
+      "panels": 8,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          3,
+          11
+        ],
+        [
+          7,
+          17
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_pratt_p8_s0_b1_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        18,
+        31,
+        2,
+        2,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 31,
+        "augmented_rank_numerical": 31,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 31,
+        "augmented_rank_exact": 31
+      }
+    },
+    {
+      "graph_id": "truss_howe_p4_s0_b0_matched_c1-5",
+      "base_id": "truss_howe_p4_s0_b0",
+      "source_id": "truss_howe_p4_s0_b0",
+      "num_nodes": 10,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "candidate_edge": [
+        1,
+        5
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_howe",
+      "truss_style": "howe",
+      "panels": 4,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          0,
+          6
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_howe_p4_s0_b0_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        10,
+        16,
+        1,
+        2,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 16,
+        "augmented_rank_numerical": 17,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 16,
+        "augmented_rank_exact": 17
+      }
+    },
+    {
+      "graph_id": "truss_howe_p4_s0_b0_matched_c3-9",
+      "base_id": "truss_howe_p4_s0_b0",
+      "source_id": "truss_howe_p4_s0_b0",
+      "num_nodes": 10,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "candidate_edge": [
+        3,
+        9
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            8,
+            9
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_howe",
+      "truss_style": "howe",
+      "panels": 4,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          0,
+          6
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_howe_p4_s0_b0_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        10,
+        16,
+        1,
+        2,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 16,
+        "augmented_rank_numerical": 16,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 16,
+        "augmented_rank_exact": 16
+      }
+    },
+    {
+      "graph_id": "truss_howe_p4_s0_b3_matched_c2-7",
+      "base_id": "truss_howe_p4_s0_b3",
+      "source_id": "truss_howe_p4_s0_b3",
+      "num_nodes": 10,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "candidate_edge": [
+        2,
+        7
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_howe",
+      "truss_style": "howe",
+      "panels": 4,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          2,
+          7
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_howe_p4_s0_b3_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        10,
+        15,
+        2,
+        2,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 15,
+        "augmented_rank_numerical": 16,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 15,
+        "augmented_rank_exact": 16
+      }
+    },
+    {
+      "graph_id": "truss_howe_p4_s0_b3_matched_c1-5",
+      "base_id": "truss_howe_p4_s0_b3",
+      "source_id": "truss_howe_p4_s0_b3",
+      "num_nodes": 10,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "candidate_edge": [
+        1,
+        5
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_howe",
+      "truss_style": "howe",
+      "panels": 4,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          2,
+          7
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_howe_p4_s0_b3_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        10,
+        15,
+        2,
+        2,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 15,
+        "augmented_rank_numerical": 15,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 15,
+        "augmented_rank_exact": 15
+      }
+    },
+    {
+      "graph_id": "truss_howe_p6_s0_b4_matched_c4-12",
+      "base_id": "truss_howe_p6_s0_b4",
+      "source_id": "truss_howe_p6_s0_b4",
+      "num_nodes": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "candidate_edge": [
+        4,
+        12
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_howe",
+      "truss_style": "howe",
+      "panels": 6,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          5,
+          11
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_howe_p6_s0_b4_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        14,
+        24,
+        1,
+        4,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 24,
+        "augmented_rank_numerical": 25,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 24,
+        "augmented_rank_exact": 25
+      }
+    },
+    {
+      "graph_id": "truss_howe_p6_s0_b4_matched_c2-8",
+      "base_id": "truss_howe_p6_s0_b4",
+      "source_id": "truss_howe_p6_s0_b4",
+      "num_nodes": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "candidate_edge": [
+        2,
+        8
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            8,
+            9
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_howe",
+      "truss_style": "howe",
+      "panels": 6,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          5,
+          11
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_howe_p6_s0_b4_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        14,
+        24,
+        1,
+        4,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 24,
+        "augmented_rank_numerical": 24,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 24,
+        "augmented_rank_exact": 24
+      }
+    },
+    {
+      "graph_id": "truss_howe_p8_s0_b0_matched_c4-14",
+      "base_id": "truss_howe_p8_s0_b0",
+      "source_id": "truss_howe_p8_s0_b0",
+      "num_nodes": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "candidate_edge": [
+        4,
+        14
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_howe",
+      "truss_style": "howe",
+      "panels": 8,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          5,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_howe_p8_s0_b0_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        18,
+        30,
+        3,
+        3,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 30,
+        "augmented_rank_numerical": 31,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 30,
+        "augmented_rank_exact": 31
+      }
+    },
+    {
+      "graph_id": "truss_howe_p8_s0_b0_matched_c5-15",
+      "base_id": "truss_howe_p8_s0_b0",
+      "source_id": "truss_howe_p8_s0_b0",
+      "num_nodes": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "candidate_edge": [
+        5,
+        15
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            14,
+            15
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_howe",
+      "truss_style": "howe",
+      "panels": 8,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          5,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_howe_p8_s0_b0_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        18,
+        30,
+        3,
+        3,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 30,
+        "augmented_rank_numerical": 30,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 30,
+        "augmented_rank_exact": 30
+      }
+    },
+    {
+      "graph_id": "truss_howe_p8_s0_b4_matched_c1-9",
+      "base_id": "truss_howe_p8_s0_b4",
+      "source_id": "truss_howe_p8_s0_b4",
+      "num_nodes": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "candidate_edge": [
+        1,
+        9
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_howe",
+      "truss_style": "howe",
+      "panels": 8,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          0,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          7,
+          16
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_howe_p8_s0_b4_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        18,
+        30,
+        3,
+        2,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 30,
+        "augmented_rank_numerical": 31,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 30,
+        "augmented_rank_exact": 31
+      }
+    },
+    {
+      "graph_id": "truss_howe_p8_s0_b4_matched_c4-14",
+      "base_id": "truss_howe_p8_s0_b4",
+      "source_id": "truss_howe_p8_s0_b4",
+      "num_nodes": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "candidate_edge": [
+        4,
+        14
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          13,
+          14
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            13,
+            14
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_howe",
+      "truss_style": "howe",
+      "panels": 8,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          0,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          7,
+          16
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_howe_p8_s0_b4_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        18,
+        30,
+        3,
+        2,
+        4,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 30,
+        "augmented_rank_numerical": 30,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 30,
+        "augmented_rank_exact": 30
+      }
+    },
+    {
+      "graph_id": "truss_warren_p6_s0_b1_matched_c1-9",
+      "base_id": "truss_warren_p6_s0_b1",
+      "source_id": "truss_warren_p6_s0_b1",
+      "num_nodes": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "candidate_edge": [
+        1,
+        9
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_warren",
+      "truss_style": "warren",
+      "panels": 6,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          10
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_warren_p6_s0_b1_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        14,
+        23,
+        2,
+        3,
+        3,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 23,
+        "augmented_rank_numerical": 24,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 23,
+        "augmented_rank_exact": 24
+      }
+    },
+    {
+      "graph_id": "truss_warren_p6_s0_b1_matched_c3-9",
+      "base_id": "truss_warren_p6_s0_b1",
+      "source_id": "truss_warren_p6_s0_b1",
+      "num_nodes": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "candidate_edge": [
+        3,
+        9
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_warren",
+      "truss_style": "warren",
+      "panels": 6,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          10
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_warren_p6_s0_b1_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        14,
+        23,
+        2,
+        3,
+        3,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 23,
+        "augmented_rank_numerical": 23,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 23,
+        "augmented_rank_exact": 23
+      }
+    },
+    {
+      "graph_id": "truss_warren_p6_s0_b3_matched_c5-13",
+      "base_id": "truss_warren_p6_s0_b3",
+      "source_id": "truss_warren_p6_s0_b3",
+      "num_nodes": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "candidate_edge": [
+        5,
+        13
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_warren",
+      "truss_style": "warren",
+      "panels": 6,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          2,
+          3
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_warren_p6_s0_b3_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        14,
+        23,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 23,
+        "augmented_rank_numerical": 24,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 23,
+        "augmented_rank_exact": 24
+      }
+    },
+    {
+      "graph_id": "truss_warren_p6_s0_b3_matched_c1-7",
+      "base_id": "truss_warren_p6_s0_b3",
+      "source_id": "truss_warren_p6_s0_b3",
+      "num_nodes": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "candidate_edge": [
+        1,
+        7
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_warren",
+      "truss_style": "warren",
+      "panels": 6,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          2,
+          3
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_warren_p6_s0_b3_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        14,
+        23,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 23,
+        "augmented_rank_numerical": 23,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 23,
+        "augmented_rank_exact": 23
+      }
+    },
+    {
+      "graph_id": "truss_warren_p8_s0_b0_matched_c5-13",
+      "base_id": "truss_warren_p8_s0_b0",
+      "source_id": "truss_warren_p8_s0_b0",
+      "num_nodes": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "candidate_edge": [
+        5,
+        13
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_warren",
+      "truss_style": "warren",
+      "panels": 8,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          4,
+          14
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_warren_p8_s0_b0_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        18,
+        32,
+        1,
+        3,
+        3,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 32,
+        "augmented_rank_numerical": 33,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 32,
+        "augmented_rank_exact": 33
+      }
+    },
+    {
+      "graph_id": "truss_warren_p8_s0_b0_matched_c1-11",
+      "base_id": "truss_warren_p8_s0_b0",
+      "source_id": "truss_warren_p8_s0_b0",
+      "num_nodes": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "candidate_edge": [
+        1,
+        11
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            10,
+            11
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_warren",
+      "truss_style": "warren",
+      "panels": 8,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          4,
+          14
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_warren_p8_s0_b0_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        18,
+        32,
+        1,
+        3,
+        3,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 32,
+        "augmented_rank_numerical": 32,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 32,
+        "augmented_rank_exact": 32
+      }
+    },
+    {
+      "graph_id": "truss_warren_p8_s0_b1_matched_c3-11",
+      "base_id": "truss_warren_p8_s0_b1",
+      "source_id": "truss_warren_p8_s0_b1",
+      "num_nodes": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "candidate_edge": [
+        3,
+        11
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_warren",
+      "truss_style": "warren",
+      "panels": 8,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          2,
+          12
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_warren_p8_s0_b1_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        18,
+        32,
+        1,
+        3,
+        3,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 32,
+        "augmented_rank_numerical": 33,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 32,
+        "augmented_rank_exact": 33
+      }
+    },
+    {
+      "graph_id": "truss_warren_p8_s0_b1_matched_c1-11",
+      "base_id": "truss_warren_p8_s0_b1",
+      "source_id": "truss_warren_p8_s0_b1",
+      "num_nodes": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "candidate_edge": [
+        1,
+        11
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            10,
+            11
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_warren",
+      "truss_style": "warren",
+      "panels": 8,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          2,
+          12
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_warren_p8_s0_b1_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        18,
+        32,
+        1,
+        3,
+        3,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 32,
+        "augmented_rank_numerical": 32,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 32,
+        "augmented_rank_exact": 32
+      }
+    },
+    {
+      "graph_id": "truss_warren_p8_s0_b3_matched_c1-11",
+      "base_id": "truss_warren_p8_s0_b3",
+      "source_id": "truss_warren_p8_s0_b3",
+      "num_nodes": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "candidate_edge": [
+        1,
+        11
+      ],
+      "label": 0,
+      "circuit_edges": null,
+      "certificates": null,
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_warren",
+      "truss_style": "warren",
+      "panels": 8,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          2,
+          10
+        ],
+        [
+          8,
+          17
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_warren_p8_s0_b3_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        18,
+        31,
+        2,
+        3,
+        3,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 31,
+        "augmented_rank_numerical": 32,
+        "base_independent": true,
+        "certificate_count": 0,
+        "pyrigi_checked": true,
+        "rank_exact": 31,
+        "augmented_rank_exact": 32
+      }
+    },
+    {
+      "graph_id": "truss_warren_p8_s0_b3_matched_c3-11",
+      "base_id": "truss_warren_p8_s0_b3",
+      "source_id": "truss_warren_p8_s0_b3",
+      "num_nodes": 18,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "candidate_edge": [
+        3,
+        11
+      ],
+      "label": 1,
+      "circuit_edges": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "certificates": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ]
+      ],
+      "certificates_exhaustive": false,
+      "base_dependent": false,
+      "family": "truss_warren",
+      "truss_style": "warren",
+      "panels": 8,
+      "candidate_pool": "panel",
+      "benchmark_variant": "matched",
+      "damaged": [
+        [
+          2,
+          10
+        ],
+        [
+          8,
+          17
+        ]
+      ],
+      "source_members": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "source_to_record": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "seed": 0,
+      "split": "test",
+      "pair_id": "truss_warren_p8_s0_b3_matched_panel",
+      "feature_matched": true,
+      "matched_features": [
+        18,
+        31,
+        2,
+        3,
+        3,
+        2,
+        2
+      ],
+      "validation": {
+        "rank_numerical": 31,
+        "augmented_rank_numerical": 31,
+        "base_independent": true,
+        "certificate_count": 1,
+        "pyrigi_checked": true,
+        "rank_exact": 31,
+        "augmented_rank_exact": 31
+      }
+    }
+  ]
+}
